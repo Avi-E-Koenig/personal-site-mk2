@@ -1,5 +1,5 @@
 export const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://koenig.co.il'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://avi-koenig.dev'
 
 /**
  * Builds canonical + hreflang alternates for a route.
