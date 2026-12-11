@@ -13,7 +13,7 @@ export default function PopNavFlag() {
     const onPopState = () => {
       root.dataset.nav = 'pop'
       clearTimeout(timer)
-      timer = setTimeout(() => delete root.dataset.nav, 600)
+      timer = setTimeout(() => delete root.dataset.nav, 800)
     }
     window.addEventListener('popstate', onPopState)
     return () => {
