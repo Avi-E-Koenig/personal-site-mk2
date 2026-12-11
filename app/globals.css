@@ -132,33 +132,33 @@
   to { background-position: -200% 0; }
 }
 
-/* Page crossfade on navigation (see components/PageTransition.tsx) */
+/* Page transition on navigation (see components/PageTransition.tsx):
+   the old page fades out completely, then the new page fades in. */
 :root {
-  --page-fade-out: 240ms;
-  --page-fade-in: 480ms;
-  --page-ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quint: soft landing */
+  --page-fade-out: 220ms;
+  --page-fade-in: 380ms;
 }
+/* No size/position morph between pages: just the two fades. */
 ::view-transition-group(.page-fade) {
-  animation-duration: var(--page-fade-in);
-  animation-timing-function: var(--page-ease);
+  animation: none;
 }
 ::view-transition-old(.page-fade) {
-  animation: var(--page-fade-out) ease-out both page-fade-out;
+  animation: var(--page-fade-out) cubic-bezier(0.4, 0, 1, 1) both page-fade-out;
 }
 ::view-transition-new(.page-fade) {
-  animation: var(--page-fade-in) var(--page-ease) 120ms both page-fade-in;
+  animation: var(--page-fade-in) cubic-bezier(0, 0, 0.2, 1) var(--page-fade-out) both page-fade-in;
 }
 
 @keyframes page-fade-out {
   to { opacity: 0; }
 }
 @keyframes page-fade-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; }
 }
 
 /* Back/Forward fallback: React skips View Transitions there */
 html[data-nav='pop'] .page-enter {
-  animation: var(--page-fade-in) var(--page-ease) both page-fade-in;
+  animation: var(--page-fade-in) cubic-bezier(0, 0, 0.2, 1) both page-fade-in;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 import { ViewTransition } from 'react'
 
 /**
- * Crossfades page content on route changes (links and Back/Forward) using the
+ * Fades the old page out, then the new page in, on link navigation, using the
  * browser View Transitions API. Unsupported browsers switch instantly.
  * Animation styles: `.page-fade` in globals.css.
  */
