@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
+import FadeInImage from '@/components/FadeInImage'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 // import { localizedCaseStudies } from '@/content/case-studies'
 import { localeAlternates } from '@/lib/seo'
@@ -74,12 +74,13 @@ export default async function Home({
             </div>
           </div>
           <div className="order-first md:order-none justify-self-start md:justify-self-end">
-            <Image
+            <FadeInImage
               src="/assets/profile-pic.jpg"
               alt={t('hero.name')}
               width={180}
               height={180}
-              className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl object-cover border border-border-default shadow-card"
+              wrapperClassName="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl border border-border-default shadow-card"
+              className="w-full h-full object-cover"
               priority
             />
           </div>

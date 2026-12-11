@@ -111,3 +111,53 @@
     @apply text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400;
   }
 }
+
+/* Image loading skeleton (see components/FadeInImage.tsx) */
+@layer components {
+  .skeleton {
+    @apply bg-background-secondary;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(var(--border-subtle)) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Page crossfade on navigation (see components/PageTransition.tsx) */
+::view-transition-old(.page-fade) {
+  animation: 150ms ease-in both page-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 280ms ease-out 80ms both page-fade-in;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Back/Forward fallback: React skips View Transitions there */
+html[data-nav='pop'] .page-enter {
+  animation: 280ms ease-out both page-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  html[data-nav='pop'] .page-enter { animation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
