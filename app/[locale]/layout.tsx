@@ -8,6 +8,8 @@ import '../globals.css'
 import { Providers } from '../providers'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import PageTransition from '@/components/PageTransition'
+import PopNavFlag from '@/components/PopNavFlag'
 import { baseUrl } from '@/lib/seo'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -46,9 +48,12 @@ export default async function LocaleLayout({
       <body className={`${inter.variable} ${heebo.variable} font-sans`}>
         <NextIntlClientProvider>
           <Providers>
+            <PopNavFlag />
             <div className="min-h-screen flex flex-col">
               <Navigation />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1">
+                <PageTransition>{children}</PageTransition>
+              </main>
               <Footer />
             </div>
           </Providers>
