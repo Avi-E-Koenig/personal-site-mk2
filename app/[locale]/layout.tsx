@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+import { SiteShell } from '@/app/SiteShell'
 import { routing } from '@/i18n/routing'
+import { siteUrl } from '@/lib/site'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+}
 
 // One static page per locale at build time (only 'en' today).
 export function generateStaticParams() {
@@ -15,9 +22,5 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   // the page statically prerendered.
   setRequestLocale(locale)
 
-  return (
-    <html lang={locale}>
-      <body>{children}</body>
-    </html>
-  )
+  return <SiteShell locale={locale}>{children}</SiteShell>
 }

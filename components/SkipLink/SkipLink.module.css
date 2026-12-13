@@ -1,0 +1,13 @@
+/* Off-screen until focused, then pinned at the top-left corner (inline-start) */
+.skip {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: -100px;
+  z-index: 5;
+  padding: 10px 14px;
+  background: var(--surface);
+}
+
+.skip:focus {
+  top: 8px;
+}
