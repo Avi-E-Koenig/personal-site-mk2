@@ -1,0 +1,81 @@
+/* Ported from the prototype's .pflow: hairline boxes, 1.5px rails. */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.step {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.step span {
+  margin-inline-start: 6px;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.strong {
+  border-width: 1.5px;
+  border-color: var(--forest);
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.rail {
+  position: relative;
+  height: 14px;
+  margin-inline-start: 20px;
+  border-inline-start: 1.5px solid var(--line);
+}
+
+/* only the rail's own border: border-style alone would switch on all four sides */
+.railDashed {
+  border-inline-start-style: dashed;
+}
+
+/* a gate on the rail: a small square and its label. The label is in the flow (not
+   absolutely placed, as in the prototype), so at large text sizes it wraps and the rail
+   grows instead of the label running off the card; one line keeps the prototype's 34px. */
+.gate {
+  height: auto;
+  min-height: 34px;
+  padding-block: 8px;
+  padding-inline-start: 16px;
+  border-inline-start-color: var(--forest-ink);
+}
+
+.gate::before {
+  position: absolute;
+  inset-inline-start: -7px;
+  top: 11px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--forest-ink);
+  background: var(--surface);
+  content: '';
+}
+
+.gate span {
+  display: block;
+  color: var(--forest-ink);
+  font: 500 0.9375rem/1.2 var(--sans);
+}
+
+@media (width > 56.25em) {
+  .step {
+    font-size: 0.9063rem;
+  }
+
+  .gate span {
+    font-size: 0.8438rem;
+  }
+}

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Featured } from '@/components/home/Featured'
 import { Hero } from '@/components/home/Hero'
 import { Impact } from '@/components/home/Impact'
+import { MoreWork } from '@/components/home/MoreWork'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params
@@ -24,6 +25,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       <Hero locale={locale} />
       <Impact locale={locale} />
       <Featured locale={locale} />
+      <MoreWork locale={locale} />
     </>
   )
 }

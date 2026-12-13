@@ -1,0 +1,41 @@
+/* Ported from the prototype's .cutsheet and .vis-head. */
+
+.head {
+  composes: mono from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--soft);
+}
+
+/* neutral on purpose: orange is kept for metrics and outcomes */
+.stamp {
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+}
+
+.sheet {
+  width: 100%;
+  height: auto;
+}
+
+.stock {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 1.25;
+}
+
+.part {
+  fill: color-mix(in srgb, var(--forest) 18%, var(--surface));
+  stroke: var(--forest-ink);
+  stroke-width: 1;
+}
+
+.waste {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}

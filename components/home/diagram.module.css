@@ -30,3 +30,12 @@
 .legend .dash {
   border-style: dashed;
 }
+
+.legend .part {
+  border-color: var(--forest-ink);
+  background: color-mix(in srgb, var(--forest) 18%, var(--surface));
+}
+
+.legend .waste {
+  border: 1.25px dashed var(--soft);
+}

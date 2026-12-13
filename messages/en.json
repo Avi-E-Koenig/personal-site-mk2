@@ -157,6 +157,62 @@
         }
       },
       "cta": "Read the case study"
+    },
+    "more": {
+      "sheet": "Sheet 04   More work",
+      "title": "Three pieces of the same system",
+      "cut": {
+        "number": "04.1",
+        "tag": "Manufacturing",
+        "title": "Cutting optimization on the factory floor",
+        "outcome": "12–17% less material waste",
+        "rest": ", measured. Operators scan an order and see a third-party optimized layout, synced with the ERP.",
+        "visual": {
+          "caption": "operator tablet, one order",
+          "stamp": "illustrative",
+          "label": "Illustration: parts nested on a stock sheet, with a small offcut left over",
+          "part": "part",
+          "offcut": "offcut"
+        },
+        "link": "Read the case study"
+      },
+      "ocr": {
+        "number": "04.2",
+        "tag": "Manufacturing",
+        "title": "Supplier documents, read into the ERP",
+        "outcome": "Seconds per document",
+        "rest": ", previously up to half a day of manual entry and cross-checking.",
+        "visual": {
+          "caption": "dozens to hundreds of line items",
+          "label": "Supplier document flow",
+          "document": "Supplier document",
+          "ocr": "OCR extraction",
+          "validation": "Validation",
+          "validationNote": "application + Priority",
+          "record": "Priority ERP record",
+          "recordNote": "submitted automatically",
+          "review": "Manager review",
+          "reviewNote": "afterwards, flags issues"
+        }
+      },
+      "ai": {
+        "number": "04.3",
+        "tag": "Applied AI",
+        "title": "Dynamic reports for management, from a Claude assistant",
+        "rest": "A production-grade Claude assistant. Managers ask a question and get a report built from live data, through a read-only MCP server.",
+        "visual": {
+          "caption": "question in, report back",
+          "label": "Management asks the assistant; the assistant queries the SQL database through a read-only, guardrailed MCP server; a report goes back",
+          "question": "Management question",
+          "assistant": "Claude assistant",
+          "mcp": "MCP server",
+          "mcpNote": "guardrailed",
+          "gate": "read-only, queries only",
+          "database": "SQL database",
+          "report": "Dynamic report",
+          "reportNote": "back to management"
+        }
+      }
     }
   },
   "notFound": {
