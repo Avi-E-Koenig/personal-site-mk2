@@ -1,4 +1,4 @@
-# The proxy owns every redirect: legacy locale prefixes and trailing slashes, one 308 each
+# The proxy owns every redirect: legacy locale prefixes, trailing slashes and old routes, one hop each
 
 **Status:** accepted
 
@@ -18,3 +18,20 @@ Consequences:
 - A URL with repeated slashes (`/en//x`) still takes two hops. Next's server answers any `//` with its own 308 before the proxy runs (`next/dist/server/base-server.js`, not configurable): `/en//x` → `/en/x` → `/x`. Old links don't have that form.
 - The redirect is built from `new URL(request.url)`, not `request.nextUrl.clone()`. NextURL puts the request's trailing slash back when serialised, which made `/x/` redirect to itself.
 - `e2e/redirects.spec.ts` pins each form with `maxRedirects: 0`, and checks that the target answers without a second redirect.
+
+## Addendum (2026-12-13, #43): the old site's routes
+
+The live site (`main`) serves five routes the rebuild doesn't have. So that old links and bookmarks don't 404 after the cutover, the proxy redirects them too (Avi decided each row):
+
+| Old route       | Goes to       | Status | Why this status                                                  |
+| --------------- | ------------- | ------ | ---------------------------------------------------------------- |
+| `/resume`       | `/resume.pdf` | 308    | The PDF is the résumé now; the move is final                     |
+| `/services`     | `/`           | 307    | A Services page is planned (#43); a 308 would be cached over it  |
+| `/mindset`      | `/#how`       | 307    | The Home section stands in until a Mindset page exists           |
+| `/contact`      | `/#contact`   | 307    | Same, for a Contact page                                         |
+| `/case-studies` | `/#work`      | 308    | Home's Work list is the index; no separate index page is planned |
+
+- The logic moved to `lib/redirects.ts` (`resolveRedirect`), a pure function with unit tests; `proxy.ts` only turns its answer into a response.
+- The route map applies after the prefix and trailing-slash strips, in the same pass, so `/en/services/` is still one hop. When a route matches, its status wins over the strip's 308: the final answer must not be cached as permanent if the target is temporary.
+- Old routes match as whole paths in any letter case, like the prefix. `/case-studies/cutting-optimization` is not `/case-studies`.
+- A fragment in `Location` is standard (RFC 9110 §10.2.2). `e2e/redirects.spec.ts` checks that Chromium, Firefox and WebKit all land on the section.
