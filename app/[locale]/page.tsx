@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // const caseStudies = localizedCaseStudies(locale)
 
   const stats = [
-    { value: '8+', label: t('stats.years') },
+    { value: '9+', label: t('stats.years') },
     { value: '~50', label: t('stats.people') },
     { value: '3', label: t('stats.databases') },
     { value: '100%', label: t('stats.remote') },

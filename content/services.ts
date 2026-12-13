@@ -53,7 +53,7 @@ export const services: ServicesLocaleContent = {
   headline: 'Custom software, integrations & practical AI for your business',
   lead: 'I help businesses replace manual work, connect disconnected systems, and build software their teams can rely on every day.',
   intro: [
-    "I'm a backend-focused full-stack developer with 8+ years of experience building and maintaining production software. I take projects all the way from understanding the business problem to architecture, development, deployment and ongoing support.",
+    "I'm a backend-focused full-stack developer with 9+ years of experience building and maintaining production software. I take projects all the way from understanding the business problem to architecture, development, deployment and ongoing support.",
     "I've worked in manufacturing, telecom, financial systems, order management and SaaS. I'm most useful when a project needs someone who understands how the business runs, can work across the whole technical stack, and owns the delivery.",
   ],
   helpWith: [
@@ -89,8 +89,8 @@ export const services: ServicesLocaleContent = {
         'I build the apps your production teams run on: production reporting, packing, pallet and stock tracking, label printing and dashboards. They work on a tablet at the machine, and they write straight to your ERP.',
       ],
       delivered: [
-        "For about 18 months I've led development of a manufacturer's custom software platform: management apps, production tools, backend services and Priority ERP integrations. Staff across the company use it every day, from management to production.",
-        "3,100+ commits across 13 repositories and about 20 production modules, released through a staging → production pipeline. That's part of 10,000+ GitHub contributions since 2019, most of them in private client repositories. I own it from requirements and architecture through deployment and live support.",
+        "From 2025 to September 2026 I led development of a manufacturer's custom software platform: management apps, production tools, backend services and Priority ERP integrations. Staff across the company used it every day, from management to production.",
+        "3,100+ commits across 13 repositories and about 20 production modules, released through a staging → production pipeline. That's part of 10,000+ GitHub contributions since 2019, most of them in private client repositories. I owned it from requirements and architecture through deployment and live support.",
       ],
     },
     ai: {

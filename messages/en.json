@@ -20,7 +20,7 @@
       "name": "Hi! I'm Avi Koenig",
       "title": "Senior Backend-Oriented Full-Stack Developer",
       "tagline": "I build and evolve production systems with a focus on correctness, maintainability, and predictable delivery under real-world constraints.",
-      "credibility": "8+ years across product teams and consulting, focused on internal systems and legacy modernization."
+      "credibility": "9+ years across product teams and consulting, focused on internal systems and legacy modernization."
     },
     "snapshot": {
       "title": "Quick Snapshot",
@@ -43,7 +43,7 @@
     },
     "stats": {
       "years": "Years building production systems",
-      "people": "People on the platform I built",
+      "people": "People used it daily",
       "databases": "Database ecosystems (Oracle · MSSQL · Mongo)",
       "remote": "Remote-ready"
     },
@@ -183,8 +183,8 @@
   "caseStudiesPage": {
     "eyebrow": "Selected work",
     "title": "Case Studies",
-    "intro": "A few representative engagements. All anonymized — described by the type of system and the work, not the client. Each follows the same shape: the situation, what I did, and the outcome.",
-    "metaDescription": "Selected, anonymized case studies: building and safely evolving production systems — from a factory-wide MES to legacy modernization and real-time platforms.",
+    "intro": "A few representative engagements. All anonymized — described by the type of system and the work, not the client.",
+    "metaDescription": "Selected, anonymized case studies: manufacturing systems connected to Priority ERP, cutting optimization, supplier-document OCR and an AI reporting assistant.",
     "fields": {
       "situation": "Situation",
       "approach": "Approach",
