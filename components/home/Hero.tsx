@@ -20,8 +20,9 @@ export async function Hero({ locale }: { locale: string }) {
 
           <div className={styles.titleBlock}>
             <div className={styles.portrait}>
-              {/* Above the fold: load it now instead of waiting for the lazy-load check */}
-              <Image src={portrait} alt={t('portraitAlt')} sizes="112px" loading="eager" />
+              {/* alt="": the name is the very next text, so a name here would be read twice
+                  (WAI images tutorial, redundant images). Above the fold: load it now. */}
+              <Image src={portrait} alt="" sizes="112px" loading="eager" />
             </div>
             <div className={styles.id}>
               <p className={styles.name}>{t('name')}</p>
