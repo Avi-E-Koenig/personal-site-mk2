@@ -9,6 +9,18 @@ const config = {
     'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
     'property-no-unknown': [true, { ignoreProperties: ['composes'] }],
   },
+  overrides: [
+    {
+      // CSS Module classes are read in TSX as styles.navList, so they're camelCase.
+      files: ['**/*.module.css'],
+      rules: {
+        'selector-class-pattern': [
+          '^[a-z][a-zA-Z0-9]*$',
+          { message: 'CSS Module classes are camelCase (styles.navList)' },
+        ],
+      },
+    },
+  ],
 }
 
 export default config
