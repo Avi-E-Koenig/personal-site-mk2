@@ -88,6 +88,53 @@
           "title": "Management app.",
           "text": "Production status and stock for the office."
         }
+      },
+      "flow": {
+        "hubNote": "Every flow on this map goes through here.",
+        "io": {
+          "erp": [
+            {
+              "verb": "sends",
+              "text": "orders, stock"
+            },
+            {
+              "verb": "gets",
+              "text": "production results"
+            }
+          ],
+          "db": [
+            {
+              "verb": "shares",
+              "text": "production status, stock levels"
+            }
+          ],
+          "nest": [
+            {
+              "verb": "gets",
+              "text": "production data"
+            },
+            {
+              "verb": "sends",
+              "text": "cutting plans"
+            }
+          ],
+          "floor": [
+            {
+              "verb": "sends",
+              "text": "order scans"
+            },
+            {
+              "verb": "gets",
+              "text": "cutting plans"
+            }
+          ],
+          "mgmt": [
+            {
+              "verb": "gets",
+              "text": "production status, stock"
+            }
+          ]
+        }
       }
     },
     "impact": {

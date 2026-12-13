@@ -51,3 +51,22 @@ for (const theme of themes) {
     await page.context().close()
   })
 }
+
+// Open state: a system-map node focused, its flows lit in signal (wide screens only; the
+// drawing isn't shown below 900px).
+for (const theme of themes) {
+  test(`axe: / with the hub node focused (${theme})`, async ({ browser }) => {
+    const page = await themedPage(browser, theme)
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.evaluate(() => document.fonts.ready)
+    await page.getByLabel('Backend / API services', { exact: true }).focus()
+    await page.waitForTimeout(600)
+    const results = await new AxeBuilder({ page }).withTags(tags).analyze()
+    const violations = results.violations.flatMap((v) =>
+      v.nodes.map((n) => `${v.id}: ${v.help} at ${n.target.join(' ')}`),
+    )
+    expect(violations).toEqual([])
+    await page.context().close()
+  })
+}

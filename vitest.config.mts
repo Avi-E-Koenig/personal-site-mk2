@@ -13,8 +13,5 @@ export default defineConfig({
     include: ['**/*.test.ts'],
     exclude: ['node_modules/**', '.next/**', 'e2e/**', 'design/**'],
     restoreMocks: true,
-    // The first unit seam (content → diagram model) lands in phase 3. Until then an empty
-    // run must not fail the pre-push gate. Remove this when the first test file exists.
-    passWithNoTests: true,
   },
 })

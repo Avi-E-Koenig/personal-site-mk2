@@ -1,20 +1,12 @@
+import { cutSheet } from '@/content/visuals'
+import { checkCutSheet } from '@/lib/visuals'
 import diagram from './diagram.module.css'
 import styles from './CutSheet.module.css'
 
-// Parts nested on one stock sheet, the prototype's illustration (static; phase 3 renders the
-// visuals from content data). No text inside the SVG, so it reads at any width: labels are
-// HTML (design-review-v3 P2).
-const parts = [
-  [6, 6, 104, 78],
-  [114, 6, 70, 78],
-  [188, 6, 88, 48],
-  [188, 58, 88, 26],
-  [280, 6, 34, 110],
-  [6, 88, 58, 78],
-  [68, 88, 116, 37],
-  [68, 129, 116, 37],
-  [188, 88, 88, 78],
-] as const
+// Parts nested on one stock sheet, the prototype's illustration, drawn from content data
+// (checked: inside the sheet, no overlaps). No text inside the SVG, so it reads at any
+// width: labels are HTML (design-review-v3 P2).
+const { stock, parts, offcut: waste } = checkCutSheet(cutSheet)
 
 type Props = { caption: string; stamp: string; label: string; part: string; offcut: string }
 
@@ -25,8 +17,13 @@ export function CutSheet({ caption, stamp, label, part, offcut }: Props) {
         <span>{caption}</span>
         <span className={styles.stamp}>{stamp}</span>
       </p>
-      <svg className={styles.sheet} viewBox="0 0 320 172" role="img" aria-label={label}>
-        <rect className={styles.stock} x="1" y="1" width="318" height="170" />
+      <svg
+        className={styles.sheet}
+        viewBox={`0 0 ${stock.w} ${stock.h}`}
+        role="img"
+        aria-label={label}
+      >
+        <rect className={styles.stock} x="1" y="1" width={stock.w - 2} height={stock.h - 2} />
         {parts.map(([x, y, width, height]) => (
           <rect
             key={`${x},${y}`}
@@ -37,7 +34,13 @@ export function CutSheet({ caption, stamp, label, part, offcut }: Props) {
             height={height}
           />
         ))}
-        <rect className={styles.waste} x="280" y="120" width="34" height="46" />
+        <rect
+          className={styles.waste}
+          x={waste[0]}
+          y={waste[1]}
+          width={waste[2]}
+          height={waste[3]}
+        />
       </svg>
       <p className={diagram.legend}>
         <span>
