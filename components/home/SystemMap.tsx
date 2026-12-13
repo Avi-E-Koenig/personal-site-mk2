@@ -132,7 +132,10 @@ export async function SystemMap({ locale }: { locale: string }) {
         <ul className={styles.captions}>
           {captions.map((c) => (
             <li key={c.id} id={c.id} data-e={c.ends}>
-              <b>{c.title}</b> {c.text}
+              {/* the space leads the text node: Chromium's description drops a
+                  whitespace-only node between <b> and the text ("floor.Operators") */}
+              <b>{c.title}</b>
+              {` ${c.text}`}
             </li>
           ))}
         </ul>

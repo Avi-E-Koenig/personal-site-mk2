@@ -34,6 +34,21 @@ test.describe('wide screens', () => {
     )
   })
 
+  test('Chromium keeps the space between a caption title and its text', async ({
+    page,
+    browserName,
+  }) => {
+    // Playwright's own accname keeps it either way; the browser's tree is what Orca reads
+    test.skip(browserName !== 'chromium', 'reads the browser tree through CDP')
+    await page.goto('/')
+    const cdp = await page.context().newCDPSession(page)
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree')
+    const floor = nodes.find((n) => n.name?.value === 'Factory-floor UI')
+    expect(floor?.description?.value).toBe(
+      'Factory floor. Operators scan an order number and get its cutting plan.',
+    )
+  })
+
   test('Tab walks the nodes in caption order, the hub last', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit only tabs to links with its Tab setting on')
     await page.goto('/')
