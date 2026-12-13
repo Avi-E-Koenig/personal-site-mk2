@@ -53,6 +53,12 @@ test('the breadcrumb leads back, and marks this page as current', async ({ page 
   await expect(crumb.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
   await expect(crumb.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/#work')
   await expect(crumb.locator('[aria-current="page"]')).toHaveText('Cutting optimization')
+  // 44px targets (our own bar), though "Home" and "Work" are narrower than that as text
+  for (const link of await crumb.getByRole('link').all()) {
+    const box = await link.boundingBox()
+    expect(box?.width).toBeGreaterThanOrEqual(44)
+    expect(box?.height).toBeGreaterThanOrEqual(44)
+  }
 })
 
 test('Home → case study → back to work, focus following each step', async ({ page }) => {

@@ -21,11 +21,14 @@
   content: '/' / '';
 }
 
-/* 44px targets (our own bar) */
+/* 44px targets (our own bar). "Home" and "Work" are narrower than 44px, so each link grows
+   6px on both sides and gives it back with a negative margin: a wider hit area, same layout. */
 .crumb a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding-inline: 6px;
+  margin-inline: -6px;
 }
 
 .grid {
