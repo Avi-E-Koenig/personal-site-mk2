@@ -1,0 +1,81 @@
+/*
+ * Design tokens, ported from the prototype (design/direction-h-en/style.css), whose names
+ * follow design-review-v2 section B. Light is the base. Dark applies with html.dark (a
+ * stored choice, set by the theme script before first paint), or follows the OS setting
+ * when nothing is stored (no class, or html.light to force light).
+ * One owner-approved change: dark --forest is #338061, not #2a6a51, so the hub node and
+ * legend swatch reach 3:1 against the surface (ADR 0008).
+ */
+
+:root {
+  --paper: #eef0ec;
+  --surface: #f8f9f6;
+  --ink: #1a2122;
+  --soft: #475254;
+  --rule: #b9c1bf; /* decorative hairlines only: never the only cue for a boundary */
+  --line: #6f7b78;
+  --forest: #1f5a43;
+  --forest-ink: #1f5a43;
+  --on-forest: #fff;
+  --deep: #12261e;
+  --deep-ink: #e5ebe8;
+  --deep-soft: #a9bdb5;
+  --deep-line: #5d7068;
+  --signal: #b23c0a;
+  --signal-deep: #f0743a;
+
+  /* next/font sets --font-* on <html>; the named fallbacks cover a failed font load */
+  --serif: var(--font-serif), 'Times New Roman', serif;
+  --sans: var(--font-sans), arial, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+
+  /* px on purpose: page margins must not grow with the text size (200% text at 320px) */
+  --max: 1200px;
+  --margin: 20px;
+  --section: 72px;
+
+  color-scheme: light;
+}
+
+@media (width > 56.25em) {
+  :root {
+    --margin: 48px;
+    --section: 112px;
+  }
+}
+
+/* The dark set appears twice: once for the stored choice, once for the OS setting.
+   CSS has no way to share one block between a class and a media query. */
+:root.dark {
+  --paper: #121917;
+  --surface: #1b2522;
+  --ink: #e5ebe8;
+  --soft: #a9b6b2;
+  --rule: #34423e;
+  --line: #7f8d89;
+  --forest: #338061;
+  --forest-ink: #8ecbaf;
+  --deep: #1a362c;
+  --deep-line: #6f8a7f;
+  --signal: #f0743a;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --paper: #121917;
+    --surface: #1b2522;
+    --ink: #e5ebe8;
+    --soft: #a9b6b2;
+    --rule: #34423e;
+    --line: #7f8d89;
+    --forest: #338061;
+    --forest-ink: #8ecbaf;
+    --deep: #1a362c;
+    --deep-line: #6f8a7f;
+    --signal: #f0743a;
+
+    color-scheme: dark;
+  }
+}
