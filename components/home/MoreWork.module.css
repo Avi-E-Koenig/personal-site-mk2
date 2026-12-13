@@ -1,0 +1,146 @@
+/* Ported from the prototype's detail sheets. Small screens: one column. From 900px: two
+   columns, the cutting card across the row (text beside its visual), OCR and AI below,
+   aligned row by row with subgrid. From 1100px: three cards side by side. */
+
+.section {
+  composes: section from '../../styles/layout.module.css';
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+
+/* --rule is decorative; on hover or focus the card edge turns --line (3:1, ADR 0008) */
+.card:hover,
+.card:focus-within {
+  border-color: var(--line);
+}
+
+.top {
+  composes: mono from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap; /* number and tag stack at large text sizes instead of overflowing */
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--soft);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 24px;
+}
+
+.body h3 {
+  font: 500 1.5rem/1.15 var(--serif);
+  text-wrap: balance;
+}
+
+.outcome {
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* the outcome phrase: one of the few places orange is allowed */
+.outcome b {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.visualHead {
+  composes: mono from '../../styles/type.module.css';
+  color: var(--soft);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (width > 56.25em) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* four rows (top, body, visual, link) shared across the cards in a row. A card without
+     a link keeps the fourth track empty, so its visual still lines up. */
+  .card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .body h3 {
+    font-size: 1.625rem;
+  }
+}
+
+/* Up to 1100px the cutting card's visual starts 20px down, as in the prototype's
+   max-width: 1100px rule, which also holds below 900px. */
+@media (width <= 68.75em) {
+  .cut .visual {
+    padding-block-start: 20px;
+  }
+}
+
+/* 900–1100px: the cutting card spans the row, its visual beside the text */
+@media (56.25em < width <= 68.75em) {
+  .cut {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .cut .top {
+    grid-column: 1 / -1;
+  }
+
+  .cut .body {
+    grid-area: 2 / 1;
+  }
+
+  .cut .link {
+    grid-area: 3 / 1;
+  }
+
+  .cut .visual {
+    grid-area: 2 / 2 / 4;
+    border-top: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+@media (width > 68.75em) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

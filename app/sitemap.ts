@@ -1,16 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { baseUrl } from '@/lib/seo'
+import { caseStudyPath, siteUrl } from '@/lib/site'
 
-const paths = ['', '/case-studies', '/services', '/mindset', '/resume', '/contact']
-
+/** English URLs only (spec #33). Add a page here when it ships. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
-    url: `${baseUrl}${path}`,
-    alternates: {
-      languages: {
-        en: `${baseUrl}${path}`,
-        he: `${baseUrl}/he${path}`,
-      },
-    },
-  }))
+  return [{ url: `${siteUrl}/` }, { url: `${siteUrl}${caseStudyPath}` }]
 }

@@ -1,228 +1,467 @@
 {
-  "nav": {
-    "home": "Home",
-    "caseStudies": "Case Studies",
-    "services": "Services",
+  "shell": {
+    "skip": "Skip to content",
+    "brand": "Avi Koenig",
+    "navLabel": "Main",
+    "work": "Work",
     "mindset": "Mindset",
-    "resume": "Resume",
-    "contact": "Contact"
-  },
-  "common": {
     "resume": "Résumé",
-    "getInTouch": "Get in touch",
-    "linkedin": "LinkedIn",
-    "viewAll": "View all",
-    "flagship": "Flagship",
-    "workWithMe": "Work with me"
+    "contact": "Contact",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "footerName": "Avi Koenig",
+    "footerDomain": "avi-koenig.dev"
   },
   "home": {
+    "metaTitle": "Avi Koenig, Backend & Integration Engineer",
+    "metaDescription": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
     "hero": {
-      "name": "Hi! I'm Avi Koenig",
-      "title": "Senior Backend-Oriented Full-Stack Developer",
-      "tagline": "I build and evolve production systems with a focus on correctness, maintainability, and predictable delivery under real-world constraints.",
-      "credibility": "8+ years across product teams and consulting, focused on internal systems and legacy modernization."
+      "title": "I connect the systems a business already runs on.",
+      "lead": "Built, shipped and kept running. Most recently: the ERP-connected production systems of a metal-cladding and CNC manufacturer, used every day by ~50 people.",
+      "name": "Avi Koenig",
+      "role": "Backend & Integration Engineer",
+      "tagline": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
+      "years": "9+ years building production systems",
+      "viewWork": "View work",
+      "contact": "Contact",
+      "resume": "Résumé (PDF)"
     },
-    "snapshot": {
-      "title": "Quick Snapshot",
-      "item1": "TypeScript / Node.js (NestJS, REST, GraphQL)",
-      "item2": "Database-heavy systems: Oracle PL/SQL, MSSQL, MongoDB",
-      "item3": "Internal products: CRMs, dashboards, operational tools",
-      "item4": "Strength: understanding existing systems quickly and improving them safely"
+    "map": {
+      "title": "Sheet 01   System map, metal-cladding and CNC manufacturer",
+      "svgLabel": "Diagram: five systems around the integration layer, each connection listed below",
+      "nodes": {
+        "erp": {
+          "name": "Priority ERP",
+          "sub": "company ERP"
+        },
+        "mgmt": {
+          "name": "Management app",
+          "sub": "office, managers"
+        },
+        "hub": {
+          "name": "Backend / API services",
+          "sub": "integration layer"
+        },
+        "db": {
+          "name": "Manufacturing database",
+          "sub": "production data"
+        },
+        "nest": {
+          "name": "Nesting engine",
+          "sub": "third-party"
+        },
+        "floor": {
+          "name": "Factory-floor UI",
+          "sub": "tablets, operators"
+        }
+      },
+      "edges": {
+        "erp": ["orders, stock", "write-back to ERP"],
+        "mgmt": ["production status", "stock"],
+        "db": ["production status", "stock levels"],
+        "nest": ["production data", "cutting plans"],
+        "floor": ["cutting plans", "order scans"]
+      },
+      "legend": {
+        "hub": "integration layer",
+        "company": "company system",
+        "external": "third-party service"
+      },
+      "captions": {
+        "erp": {
+          "title": "Priority ERP ⇄ backend.",
+          "text": "Orders and stock come in; production results are written back."
+        },
+        "db": {
+          "title": "Manufacturing database.",
+          "text": "Production status and stock levels."
+        },
+        "nest": {
+          "title": "Third-party nesting engine.",
+          "text": "Production data goes out; cutting plans come back."
+        },
+        "floor": {
+          "title": "Factory floor.",
+          "text": "Operators scan an order number and get its cutting plan."
+        },
+        "mgmt": {
+          "title": "Management app.",
+          "text": "Production status and stock for the office."
+        }
+      },
+      "flow": {
+        "hubNote": "Every flow on this map goes through here.",
+        "io": {
+          "erp": [
+            {
+              "verb": "sends",
+              "text": "orders, stock"
+            },
+            {
+              "verb": "gets",
+              "text": "production results"
+            }
+          ],
+          "db": [
+            {
+              "verb": "shares",
+              "text": "production status, stock levels"
+            }
+          ],
+          "nest": [
+            {
+              "verb": "gets",
+              "text": "production data"
+            },
+            {
+              "verb": "sends",
+              "text": "cutting plans"
+            }
+          ],
+          "floor": [
+            {
+              "verb": "sends",
+              "text": "order scans"
+            },
+            {
+              "verb": "gets",
+              "text": "cutting plans"
+            }
+          ],
+          "mgmt": [
+            {
+              "verb": "gets",
+              "text": "production status, stock"
+            }
+          ]
+        }
+      }
     },
-    "lookingFor": {
-      "title": "What I'm Looking For",
-      "item1": "Senior backend or backend-leaning full-stack roles",
-      "item2": "Teams working with existing systems, integrations, or operational complexity",
-      "item3": "Remote-friendly environments with clear ownership and collaboration"
+    "impact": {
+      "sheet": "Sheet 02   Selected impact",
+      "people": {
+        "value": "~50",
+        "label": "people used it daily",
+        "detail": "Across manufacturing, administration and management, at a metal-cladding and CNC manufacturer.",
+        "qualifier": "approximate"
+      },
+      "waste": {
+        "value": "12–17%",
+        "label": "less material waste from cutting optimization",
+        "detail": "Measured after optimized cutting layouts reached the factory floor.",
+        "qualifier": "measured"
+      },
+      "documents": {
+        "value": "Seconds",
+        "label": "per supplier document, previously up to half a day",
+        "detail": "OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.",
+        "qualifier": "process time, before and after"
+      }
     },
-    "howIWork": {
-      "title": "How I Work",
-      "item1": "Understand system behavior before refactoring",
-      "item2": "Improve incrementally with safeguards (tests, documentation, controlled change)",
-      "item3": "Balance technical quality with delivery constraints and long-term maintainability"
+    "featured": {
+      "sheet": "Sheet 03   Featured case study",
+      "title": "Manufacturing systems and Priority ERP",
+      "lead": "For a metal-cladding and CNC manufacturer, I built and connected the software production ran on: ERP integrations, factory-floor apps, cutting optimization and supplier-document automation.",
+      "body": "I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations.",
+      "facts": {
+        "client": {
+          "term": "Client",
+          "value": "A ~50-year-old metal-cladding and CNC manufacturer"
+        },
+        "dates": {
+          "term": "Dates",
+          "value": "2025 – September 2026"
+        },
+        "role": {
+          "term": "Role",
+          "value": "Full-Stack Engineer & Technical Lead"
+        },
+        "users": {
+          "term": "Users",
+          "value": "~50 people daily, across manufacturing, administration and management"
+        },
+        "team": {
+          "term": "Team",
+          "value": "Led a junior developer; coordinated Priority ERP developers, website and IT providers"
+        }
+      },
+      "parts": {
+        "erp": {
+          "title": "ERP integration",
+          "text": "Orders, stock and production status kept in step with Priority ERP."
+        },
+        "floor": {
+          "title": "Factory-floor apps",
+          "text": "Tablet screens for operators, a management app for the office."
+        },
+        "cutting": {
+          "title": "Cutting optimization",
+          "text": "Third-party nesting plans delivered to the floor by order number."
+        },
+        "documents": {
+          "title": "Supplier documents",
+          "text": "OCR extraction, validated and submitted to the ERP automatically."
+        }
+      },
+      "cta": "Read the case study"
     },
-    "stats": {
-      "years": "Years building production systems",
-      "people": "People on the platform I built",
-      "databases": "Database ecosystems (Oracle · MSSQL · Mongo)",
-      "remote": "Remote-ready"
-    },
-    "selectedWork": {
-      "eyebrow": "Selected work",
-      "title": "Case Studies"
-    }
-  },
-  "mindset": {
-    "title": "Mindset",
-    "subtitle": "Safe changes, clear reasoning, and systems that stay maintainable after delivery.",
-    "understanding": {
-      "title": "Understanding Before Changing",
-      "content1": "Most systems aren't greenfield. They're production systems with history, constraints, and business-critical behavior.",
-      "content2": "Before making changes, I focus on understanding how the system behaves today, which workflows matter most, and where assumptions are undocumented."
-    },
-    "behavior": {
-      "title": "Behavior Over Elegance",
-      "content1": "Correctness and stability matter more than elegance.",
-      "content2": "Refactoring without understanding behavior often creates subtle regressions that are expensive to detect and fix. Clean code matters when it supports reliability, clarity, and long-term maintainability."
-    },
-    "refactoring": {
-      "title": "Refactoring Safely and Incrementally",
-      "content": "I treat refactoring as a controlled process:",
-      "item1": "Capture existing behavior (often via tests)",
-      "item2": "Introduce safeguards before structural changes",
-      "item3": "Prefer small, reversible steps over large rewrites",
-      "item4": "Improve the system without disrupting production"
-    },
-    "ai": {
-      "title": "Using AI as a Supportive Tool",
-      "content1": "I use modern AI tools to reduce mechanical overhead and accelerate feedback, especially when exploring complex or unfamiliar codebases.",
-      "content2": "Examples include improving navigation through large systems, validating edge cases, drafting initial tests or documentation, and speeding up investigation cycles.",
-      "content3": "AI is a supportive tool, not a decision-maker. Responsibility for the final solution always remains with me."
-    },
-    "constraints": {
-      "title": "Working Within Real Constraints",
-      "content1": "Real systems come with constraints:",
-      "item1": "Legacy runtimes",
-      "item2": "Missing test coverage",
-      "item3": "Tight delivery timelines",
-      "item4": "Business priorities that limit ideal solutions",
-      "content2": "I make trade-offs explicit and focus on improvements that are realistic and sustainable for the team."
-    },
-    "ownership": {
-      "title": "Ownership and Handover",
-      "content": "I write code that others can confidently maintain:",
-      "item1": "Clear structure and naming",
-      "item2": "Documentation where context matters",
-      "item3": "Communication that explains decisions, not just implementation"
-    },
-    "adapting": {
-      "title": "Adapting to Teams and Technologies",
-      "content": "My strongest experience is in TypeScript-based backend systems, and I'm comfortable onboarding into new codebases and technologies when context, ownership, and collaboration are clear."
+    "more": {
+      "sheet": "Sheet 04   More work",
+      "title": "Three pieces of the same system",
+      "cut": {
+        "number": "04.1",
+        "tag": "Manufacturing",
+        "title": "Cutting optimization on the factory floor",
+        "outcome": "12–17% less material waste",
+        "rest": ", measured. Operators scan an order and see a third-party optimized layout, synced with the ERP.",
+        "visual": {
+          "caption": "operator tablet, one order",
+          "stamp": "illustrative",
+          "label": "Illustration: parts nested on a stock sheet, with a small offcut left over",
+          "part": "part",
+          "offcut": "offcut"
+        },
+        "link": "Read the case study"
+      },
+      "ocr": {
+        "number": "04.2",
+        "tag": "Manufacturing",
+        "title": "Supplier documents, read into the ERP",
+        "outcome": "Seconds per document",
+        "rest": ", previously up to half a day of manual entry and cross-checking.",
+        "visual": {
+          "caption": "dozens to hundreds of line items",
+          "label": "Supplier document flow",
+          "document": "Supplier document",
+          "ocr": "OCR extraction",
+          "validation": "Validation",
+          "validationNote": "application + Priority",
+          "record": "Priority ERP record",
+          "recordNote": "submitted automatically",
+          "review": "Manager review",
+          "reviewNote": "afterwards, flags issues"
+        }
+      },
+      "ai": {
+        "number": "04.3",
+        "tag": "Applied AI",
+        "title": "Dynamic reports for management, from a Claude assistant",
+        "rest": "A production-grade Claude assistant. Managers ask a question and get a report built from live data, through a read-only MCP server.",
+        "visual": {
+          "caption": "question in, report back",
+          "label": "Management asks the assistant; the assistant queries the SQL database through a read-only, guardrailed MCP server; a report goes back",
+          "question": "Management question",
+          "assistant": "Claude assistant",
+          "mcp": "MCP server",
+          "mcpNote": "guardrailed",
+          "gate": "read-only, queries only",
+          "database": "SQL database",
+          "report": "Dynamic report",
+          "reportNote": "back to management"
+        }
+      }
     },
     "experience": {
-      "title": "Experience Beyond the CV",
-      "intro": "Not all meaningful work fits into a one-page resume. Across product roles and consulting work, I've contributed to a wide range of systems, often already in production, undocumented, or constrained by legacy choices. Rather than listing clients, this page describes the kinds of environments I've worked in and how I approach them.",
-    "pattern1": {
-      "title": "Legacy Systems That Can't Be Rewritten",
-      "situation": {
-        "title": "Situation",
-        "content": "Outdated runtimes, missing tests, fragmented business logic, limited ability to upgrade."
+      "sheet": "Sheet 05   Experience",
+      "title": "Five roles since 2017",
+      "roles": {
+        "manufacturer": {
+          "dates": "2025 – Sep 2026",
+          "role": "Full-Stack Engineer & Technical Lead",
+          "org": "Metal-cladding and CNC manufacturer",
+          "line": "Business-critical systems, Priority ERP, factory operations, optimization, OCR, AI, infrastructure and technical leadership."
+        },
+        "flare": {
+          "dates": "2023 – 2024",
+          "role": "Backend Infrastructure Developer",
+          "org": "FLARE",
+          "line": "NestJS and GraphQL; direct NetSuite APIs; financial audit workflows for pre-IPO readiness, with Deloitte representatives."
+        },
+        "tictuk": {
+          "dates": "2021 – 2022",
+          "role": "Backend / Integrations Developer",
+          "org": "Tictuk",
+          "line": "Maintained Node.js and TypeScript services for sync, validation and data transfer, on MongoDB, Elasticsearch, Kafka and RabbitMQ."
+        },
+        "partner": {
+          "dates": "2020 – 2021",
+          "role": "Full-Stack Tech Lead",
+          "org": "Partner Telecom",
+          "line": "Modernization and developer enablement."
+        },
+        "eden": {
+          "dates": "2017 – 2020",
+          "role": "Full-Stack Developer",
+          "org": "Eden Internet Systems",
+          "line": "ERP dispatch and quoting workflows; legacy modernization."
+        }
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Understand behavior first, document workflows, add safeguards, improve incrementally."
+      "fit": {
+        "title": "Where I fit",
+        "integration": {
+          "title": "Integration",
+          "text": "ERPs, apps, databases and external services connected, with data that stays correct in both directions."
+        },
+        "backend": {
+          "title": "Backend",
+          "text": "TypeScript and Node.js services on database-heavy systems, built to be maintained by the next person."
+        },
+        "delivery": {
+          "title": "Implementation and delivery",
+          "text": "From requirements to daily use, working directly with management, providers and the people on the floor."
+        }
       },
-      "why": {
-        "title": "Why It Matters",
-        "content": "When rewrites aren't realistic, safe evolution is the highest-value skill."
+      "stack": {
+        "label": "Stack.",
+        "text": "TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; Elasticsearch; Kafka, RabbitMQ; Docker, CI/CD; Priority ERP, NetSuite APIs; Claude and MCP."
       }
     },
-    "pattern2": {
-      "title": "Database-Heavy Operational Systems",
-      "situation": {
-        "title": "Situation",
-        "content": "Business rules in the database, complex procedures/joins, downstream impact from small changes."
+    "how": {
+      "sheet": "Sheet 06   How I work",
+      "title": "I understand the system before I change it.",
+      "operation": {
+        "title": "Understand the operation",
+        "text": "I talk with the people who use a system and learn the real workflow before I change it."
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Treat the DB as first-class, reason about behavior over time, prioritize correctness and clarity."
+      "people": {
+        "title": "Build for the people using it",
+        "text": "Software should be useful where it is used: at the machine, in the office, in a manager's report."
       },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Many failures come from misunderstanding data behavior, not just \"bad code.\""
+      "outcome": {
+        "title": "Own the outcome",
+        "text": "I deliver, then stay with it: monitoring, supporting and refining systems in production."
       }
     },
-    "pattern3": {
-      "title": "Low-Context Environments",
-      "situation": {
-        "title": "Situation",
-        "content": "Missing documentation, original authors gone, fragmented context, pressure to deliver."
-      },
-      "approach": {
-        "title": "Approach",
-        "content": "Extract signal quickly, identify risk areas early, build a mental model, communicate clearly."
-      },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Strong onboarding and system understanding lowers risk and increases delivery confidence."
-      }
+    "about": {
+      "sheet": "Sheet 07   About",
+      "title": "I like understanding how things work. Especially when they don't.",
+      "support": "I came to software through support: six years in helpdesk and IT, from 2011, keeping business systems running. In 2017 I moved into development at the same company, and I still start where support taught me to, with how a system actually behaves.",
+      "instructor": "Before tech I was an IDF drill instructor, which taught me to explain things clearly. I use that every day with operators, managers and other developers. Hebrew and English native, French conversational."
     },
-    "pattern4": {
-      "title": "Stabilization and Debugging",
-      "situation": {
-        "title": "Situation",
-        "content": "Production issues, inconsistent behavior, accumulated debt."
+    "contact": {
+      "sheet": "Sheet 08   Contact",
+      "title": "Let's connect",
+      "looking": "Right now I'm looking for backend, integration and implementation roles that combine hands-on development with problem-solving and working with people.",
+      "reach": "If you'd like to discuss a role or collaboration, you can reach me via email, LinkedIn, WhatsApp, or phone. I usually respond within 24 hours.",
+      "email": {
+        "label": "Email",
+        "text": "owner@avi-koenig.dev"
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Trace end-to-end, fix root causes, make minimal meaningful changes, leave the system better."
+      "linkedin": {
+        "label": "LinkedIn",
+        "text": "in/avi-koenig"
       },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Reliability is a feature, especially in operational systems."
+      "github": {
+        "label": "GitHub",
+        "text": "Avi-E-Koenig"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "text": "+972 54-691-2072"
+      },
+      "phone": {
+        "label": "Phone",
+        "text": "+972 54-691-2072"
       }
-    },
-    "pattern5": {
-      "title": "Mentorship and Raising Standards",
-      "situation": {
-        "title": "Situation",
-        "content": "Gaps in fundamentals, weak practices, high pressure."
-      },
-      "approach": {
-        "title": "Approach",
-        "content": "Share context, introduce improvements incrementally, adapt to team culture."
-      },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Sustainable engineering comes from shared understanding."
-      }
-    },
-    "closing": "My focus is consistent: reduce risk, improve clarity, respect constraints, and leave systems and teams stronger than I found them."
     }
   },
-  "caseStudiesPage": {
-    "eyebrow": "Selected work",
-    "title": "Case Studies",
-    "intro": "A few representative engagements. All anonymized — described by the type of system and the work, not the client. Each follows the same shape: the situation, what I did, and the outcome.",
-    "metaDescription": "Selected, anonymized case studies: building and safely evolving production systems — from a factory-wide MES to legacy modernization and real-time platforms.",
-    "fields": {
-      "situation": "Situation",
-      "approach": "Approach",
-      "outcome": "Outcome"
-    }
+  "cutting": {
+    "metaTitle": "Cutting optimization on the factory floor · Avi Koenig",
+    "metaDescription": "Case study: getting optimized cutting layouts to operators at the machine, in step with Priority ERP. 12–17% less material waste, measured.",
+    "crumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "work": "Work",
+      "current": "Cutting optimization"
+    },
+    "sheet": "Sheet 04.1   Case study, manufacturing",
+    "title": "Cutting optimization on the factory floor",
+    "problem": "Most offcuts from a stock sheet get reused; the ones too small to use are waste the factory paid for. The problem was getting an optimized cutting layout for each order to the operator at the machine, and keeping it in step with the ERP.",
+    "scope": "The nesting engine is third-party. I built everything around it: the data integrations, two-way Priority ERP sync, the operator interface, layout rendering and the production workflow.",
+    "facts": {
+      "client": {
+        "term": "Client",
+        "value": "A ~50-year-old metal-cladding and CNC manufacturer"
+      },
+      "partOf": {
+        "term": "Part of",
+        "value": "Manufacturing systems and Priority ERP, 2025 – September 2026"
+      },
+      "role": {
+        "term": "Role",
+        "value": "Full-Stack Engineer & Technical Lead"
+      },
+      "team": {
+        "term": "Team",
+        "value": "Led a junior developer; coordinated Priority ERP developers"
+      },
+      "users": {
+        "term": "Used by",
+        "value": "Operators, on factory-floor tablets"
+      }
+    },
+    "process": {
+      "sheet": "Detail A",
+      "title": "How a cutting layout reaches the floor",
+      "steps": {
+        "order": "Order data",
+        "orderNote": "Production data for the order is pulled from the company's systems.",
+        "engine": "Third-party optimization",
+        "engineNote": "An external nesting engine calculates the layout.",
+        "layout": "Cutting layout",
+        "layoutNote": "The result is turned into a layout the floor can use.",
+        "tablet": "Operator tablet",
+        "tabletNote": "The operator scans the order number and sees the layout on a visual canvas.",
+        "sync": "ERP sync",
+        "syncNote": "Results go back to Priority ERP, and ERP changes flow in."
+      },
+      "built": "built by me",
+      "external": "third-party"
+    },
+    "figure": {
+      "sheet": "Detail B",
+      "title": "What the operator sees",
+      "caption": "operator tablet, one order",
+      "stamp": "illustrative, not project data",
+      "label": "Illustration: rectangular parts nested on a stock sheet to minimise offcut, with the remaining offcut outlined",
+      "stock": "stock sheet",
+      "part": "part",
+      "offcut": "offcut",
+      "note": "The real screen shows the layout for the scanned order. This drawing only explains the idea; shapes, sizes and the offcut are invented."
+    },
+    "role": {
+      "title": "My role",
+      "items": {
+        "architecture": "Architecture",
+        "integrations": "Integrations",
+        "erp": "ERP synchronization",
+        "ui": "Operator UI",
+        "delivery": "Delivery",
+        "support": "Production support"
+      },
+      "teamTitle": "Team",
+      "team": "I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations."
+    },
+    "results": {
+      "sheet": "Results",
+      "waste": {
+        "value": "12–17%",
+        "label": "less material waste",
+        "detail": "Measured after optimized layouts reached the floor.",
+        "qualifier": "measured"
+      },
+      "savings": {
+        "value": "₪20,000–30,000",
+        "label": "saved per month",
+        "detail": "Monthly saving in material, from the reduced waste.",
+        "qualifier": "estimated by company management"
+      }
+    },
+    "back": "Back to work"
   },
-  "contact": {
-    "title": "Let's connect!",
-    "body": "I'm currently open to remote developer roles in my stack.\n\nIf you'd like to discuss a role or collaboration, you can reach me via email, LinkedIn, WhatsApp, or phone. I usually respond within 24 hours.",
-    "linkedinProfile": "https://www.linkedin.com/in/avi-koenig/",
-    "email": "owner@avi-koenig.dev",
-    "emailLabel": "Email",
-    "emailAddress": "owner@avi-koenig.dev",
-    "linkedinLabel": "LinkedIn",
-    "githubLabel": "GitHub",
-    "whatsappLabel": "WhatsApp",
-    "whatsappMessage": "Hi, I'd like to discuss a potential role or collaboration.",
-    "phone": "+972 54-691-2072",
-    "phoneLabel": "Phone"
-  },
-  "resume": {
-    "title": "Resume",
-    "download": "Download PDF",
-    "openInNewTab": "Open in new tab"
-  },
-  "services": {
-    "metaTitle": "Services",
-    "eyebrow": "Services",
-    "helpWith": "What I can help you with",
-    "offerings": "Services, and where I've delivered them",
-    "delivered": "Delivered",
-    "caseStudyLink": "Case study",
-    "moduleName": "Module",
-    "moduleWhat": "What it does for the business",
-    "howIWork": "How I work",
-    "cicd": "CI/CD and testing",
-    "monitoring": "Logging and real-time monitoring",
-    "engagements": "Ways we can work together",
-    "ctaTitle": "Let's talk about what you need"
+  "notFound": {
+    "metaTitle": "Page not found · Avi Koenig",
+    "heading": "Page not found",
+    "body": "This page doesn't exist or has moved."
   }
 }

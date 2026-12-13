@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avi Koenig, Backend &amp; Integration Engineer</title>
+<!-- NEW COPY: owner to approve -->
+<meta name="description" content="Backend-leaning software engineer focused on business systems, integrations, and practical automation.">
+<script>
+(() => { try { const t = localStorage.getItem('wd-theme'); if (t) document.documentElement.classList.add(t) } catch {} })()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Avi Koenig</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#">Services</a>
+      <a href="#how">Mindset</a>
+      <a href="#">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button type="button" hidden data-theme-switch aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero: title block + system schematic -->
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <!-- NEW COPY: owner to approve -->
+      <h1 id="hero-title">I connect the systems a business already runs on.</h1>
+      <!-- NEW COPY: owner to approve -->
+      <p class="lead">Built, shipped and kept running. Most recently: the ERP-connected production systems of a metal-cladding and CNC manufacturer, used every day by ~50 people.</p>
+
+      <div class="title-block">
+        <div class="tb-portrait"><img src="profile-pic.jpg" width="400" height="400" alt="Avi Koenig"></div>
+        <div class="tb-id">
+          <p class="name">Avi Koenig</p>
+          <!-- NEW COPY: owner to approve -->
+          <p class="desc">Backend &amp; Integration Engineer</p>
+          <!-- NEW COPY: owner to approve -->
+          <p class="tagline">Backend-leaning software engineer focused on business systems, integrations, and practical automation.</p>
+          <!-- NEW COPY: owner to approve -->
+          <p class="meta2">9+ years building production systems</p>
+        </div>
+        <div class="tb-actions">
+          <div class="tb-buttons">
+            <!-- NEW COPY: owner to approve -->
+            <a class="btn btn-primary" href="#work">View work</a>
+            <a class="btn btn-secondary" href="#contact">Contact</a>
+          </div>
+          <!-- NEW COPY: owner to approve -->
+          <a class="cv-link" href="#">Résumé (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-map schematic" aria-labelledby="map-title">
+      <div class="schematic-frame">
+        <!-- NEW COPY: owner to approve -->
+        <p class="mono soft" id="map-title">Sheet 01 &nbsp; System map, metal-cladding and CNC manufacturer</p>
+        <svg viewBox="0 0 600 470" role="group" aria-labelledby="map-title">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" class="marker-line"/></marker>
+            <marker id="arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" class="marker-signal"/></marker>
+          </defs>
+          <!-- edges: labels are real data flows -->
+          <g class="edge" data-e="erp hub">
+            <path d="M104 94 V150 H260 V206"/>
+            <text class="elabel" x="116" y="118">orders, stock</text>
+            <text class="elabel" x="116" y="134">write-back to ERP</text>
+          </g>
+          <g class="edge" data-e="mgmt hub">
+            <path class="one-way" d="M340 206 V150 H496 V94"/>
+            <text class="elabel" x="484" y="118" text-anchor="end">production status</text>
+            <text class="elabel" x="484" y="134" text-anchor="end">stock</text>
+          </g>
+          <g class="edge" data-e="db hub">
+            <path d="M200 242 H104 V402"/>
+            <text class="elabel" x="116" y="310">production status</text>
+            <text class="elabel" x="116" y="326">stock levels</text>
+          </g>
+          <g class="edge" data-e="nest hub">
+            <path d="M300 278 V402"/>
+            <text class="elabel" x="310" y="352">production data</text>
+            <text class="elabel" x="310" y="368">cutting plans</text>
+          </g>
+          <g class="edge" data-e="floor hub">
+            <path d="M400 242 H496 V402"/>
+            <text class="elabel" x="484" y="310" text-anchor="end">cutting plans</text>
+            <text class="elabel" x="484" y="326" text-anchor="end">order scans</text>
+          </g>
+          <!-- nodes -->
+          <g class="node" data-n="erp" tabindex="0" role="button" aria-label="Priority ERP" aria-describedby="c-erp">
+            <rect x="12" y="34" width="184" height="60" rx="2"/>
+            <text class="nt" x="26" y="60">Priority ERP</text>
+            <text class="ns" x="26" y="78">company ERP</text>
+          </g>
+          <g class="node" data-n="mgmt" tabindex="0" role="button" aria-label="Management app" aria-describedby="c-mgmt">
+            <rect x="404" y="34" width="184" height="60" rx="2"/>
+            <text class="nt" x="418" y="60">Management app</text>
+            <text class="ns" x="418" y="78">office, managers</text>
+          </g>
+          <g class="node hub" data-n="hub" tabindex="0" role="button" aria-label="Backend and API services" aria-describedby="c-erp c-db c-nest c-floor c-mgmt">
+            <rect x="200" y="206" width="200" height="72" rx="2"/>
+            <text class="nt" x="214" y="236">Backend / API services</text>
+            <text class="ns" x="214" y="256">integration layer</text>
+          </g>
+          <g class="node" data-n="db" tabindex="0" role="button" aria-label="Manufacturing database" aria-describedby="c-db">
+            <rect x="12" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="26" y="428">Manufacturing database</text>
+            <text class="ns" x="26" y="446">production data</text>
+          </g>
+          <g class="node ext" data-n="nest" tabindex="0" role="button" aria-label="Third-party nesting engine" aria-describedby="c-nest">
+            <rect x="208" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="222" y="428">Nesting engine</text>
+            <text class="ns" x="222" y="446">third-party</text>
+          </g>
+          <g class="node" data-n="floor" tabindex="0" role="button" aria-label="Factory-floor UI on tablets" aria-describedby="c-floor">
+            <rect x="404" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="418" y="428">Factory-floor UI</text>
+            <text class="ns" x="418" y="446">tablets, operators</text>
+          </g>
+        </svg>
+
+        <p class="legend mono"><span><i class="fill"></i>integration layer</span><span><i></i>company system</span><span><i class="dash"></i>third-party service</span></p>
+
+        <!-- NEW COPY: owner to approve (captions) -->
+        <ul class="captions">
+          <li id="c-erp" data-e="erp hub"><b>Priority ERP ⇄ backend.</b> Orders and stock come in; production results are written back.</li>
+          <li id="c-db" data-e="db hub"><b>Manufacturing database.</b> Production status and stock levels.</li>
+          <li id="c-nest" data-e="nest hub"><b>Third-party nesting engine.</b> Production data goes out; cutting plans come back.</li>
+          <li id="c-floor" data-e="floor hub"><b>Factory floor.</b> Operators scan an order number and get its cutting plan.</li>
+          <li id="c-mgmt" data-e="mgmt hub"><b>Management app.</b> Production status and stock for the office.</li>
+        </ul>
+
+        <!-- Mobile: the same nodes as cards, data flows folded into each card. NEW COPY: owner to approve -->
+        <div class="flow">
+          <div class="fnode">
+            <p class="nt">Priority ERP <span class="ns">company ERP</span></p>
+            <p class="fio"><span>sends</span> orders, stock</p>
+            <p class="fio"><span>gets</span> production results</p>
+          </div>
+          <div class="fnode hub">
+            <p class="nt">Backend / API services <span class="ns">integration layer</span></p>
+            <p class="fio">Every flow on this map goes through here.</p>
+          </div>
+          <ul class="branches">
+            <li class="fnode">
+              <p class="nt">Manufacturing database</p>
+              <p class="fio"><span>shares</span> production status, stock levels</p>
+            </li>
+            <li class="fnode ext">
+              <p class="nt">Nesting engine <span class="ns">third-party</span></p>
+              <p class="fio"><span>gets</span> production data</p>
+              <p class="fio"><span>sends</span> cutting plans</p>
+            </li>
+            <li class="fnode">
+              <p class="nt">Factory-floor UI <span class="ns">tablets, operators</span></p>
+              <p class="fio"><span>sends</span> order scans</p>
+              <p class="fio"><span>gets</span> cutting plans</p>
+            </li>
+            <li class="fnode">
+              <p class="nt">Management app <span class="ns">office, managers</span></p>
+              <p class="fio"><span>gets</span> production status, stock</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Selected impact -->
+<section class="impact" aria-labelledby="impact-title">
+  <div class="wrap">
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="impact-title" class="sheet-label mono">Sheet 02 &nbsp; Selected impact</h2>
+    <dl class="metrics">
+      <div class="metric">
+        <dt class="what">people used it daily</dt>
+        <dd class="num">~50</dd>
+        <dd class="q">Across manufacturing, administration and management, at a metal-cladding and CNC manufacturer.<span class="mono">approximate</span></dd>
+      </div>
+      <div class="metric">
+        <dt class="what">less material waste from cutting optimization</dt>
+        <dd class="num">12–17%</dd>
+        <dd class="q">Measured after optimized cutting layouts reached the factory floor.<span class="mono">measured</span></dd>
+      </div>
+      <div class="metric">
+        <!-- NEW COPY: owner to approve -->
+        <dt class="what">per supplier document, previously up to half a day</dt>
+        <dd class="num">Seconds</dd>
+        <dd class="q">OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.<span class="mono">process time, before and after</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3. Featured case study -->
+<section class="section band" id="work" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="sheet-head">
+      <p class="sheet mono">Sheet 03 &nbsp; Featured case study</p>
+      <!-- NEW COPY: owner to approve -->
+      <h2 id="feat-title">Manufacturing systems and Priority ERP</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-text">
+        <!-- NEW COPY: owner to approve -->
+        <p class="lead">For a metal-cladding and CNC manufacturer, I built and connected the software production ran on: ERP integrations, factory-floor apps, cutting optimization and supplier-document automation.</p>
+        <!-- NEW COPY: owner to approve -->
+        <p>I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations.</p>
+      </div>
+      <dl class="feat-facts">
+        <!-- NEW COPY: owner to approve -->
+        <div><dt>Client</dt><dd>A ~50-year-old metal-cladding and CNC manufacturer</dd></div>
+        <div><dt>Dates</dt><dd>2025 – September 2026</dd></div>
+        <div><dt>Role</dt><dd>Full-Stack Engineer &amp; Technical Lead</dd></div>
+        <div><dt>Users</dt><dd>~50 people daily, across manufacturing, administration and management</dd></div>
+        <div><dt>Team</dt><dd>Led a junior developer; coordinated Priority ERP developers, website and IT providers</dd></div>
+      </dl>
+      <!-- NEW COPY: owner to approve -->
+      <ul class="feat-parts">
+        <li><b>ERP integration</b>Orders, stock and production status kept in step with Priority ERP.</li>
+        <li><b>Factory-floor apps</b>Tablet screens for operators, a management app for the office.</li>
+        <li><b>Cutting optimization</b>Third-party nesting plans delivered to the floor by order number.</li>
+        <li><b>Supplier documents</b>OCR extraction, validated and submitted to the ERP automatically.</li>
+      </ul>
+      <p class="feat-link"><a class="btn btn-secondary" href="#">Read the case study</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. More work: three cards, one anatomy (tag, title, outcome, visual, link) -->
+<section class="section wrap" aria-labelledby="more-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Sheet 04 &nbsp; More work</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="more-title">Three pieces of the same system</h2>
+  </div>
+  <div class="sheets">
+    <article class="dsheet ds-cut">
+      <p class="ds-top mono"><span>04.1</span><span>Manufacturing</span></p>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>Cutting optimization on the factory floor</h3>
+        <!-- NEW COPY: owner to approve -->
+        <p class="out"><b class="v">12–17% less material waste</b>, measured. Operators scan an order and see a third-party optimized layout, synced with the ERP.</p>
+      </div>
+      <div class="ds-visual">
+        <p class="vis-head"><span class="mono">operator tablet, one order</span><span class="stamp mono">illustrative</span></p>
+        <svg class="cutsheet" viewBox="0 0 320 172" role="img" aria-label="Illustration: parts nested on a stock sheet, with a small offcut left over">
+          <rect class="stock" x="1" y="1" width="318" height="170"/>
+          <rect class="part" x="6" y="6" width="104" height="78"/>
+          <rect class="part" x="114" y="6" width="70" height="78"/>
+          <rect class="part" x="188" y="6" width="88" height="48"/>
+          <rect class="part" x="188" y="58" width="88" height="26"/>
+          <rect class="part" x="280" y="6" width="34" height="110"/>
+          <rect class="part" x="6" y="88" width="58" height="78"/>
+          <rect class="part" x="68" y="88" width="116" height="37"/>
+          <rect class="part" x="68" y="129" width="116" height="37"/>
+          <rect class="part" x="188" y="88" width="88" height="78"/>
+          <rect class="waste" x="280" y="120" width="34" height="46"/>
+        </svg>
+        <p class="legend mono"><span><i class="part"></i>part</span><span><i class="waste"></i>offcut</span></p>
+      </div>
+      <a class="ds-link" href="case-study.html">Read the case study</a>
+    </article>
+
+    <article class="dsheet ds-ocr">
+      <p class="ds-top mono"><span>04.2</span><span>Manufacturing</span></p>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>Supplier documents, read into the ERP</h3>
+        <!-- NEW COPY: owner to approve -->
+        <p class="out"><b class="v">Seconds per document</b>, previously up to half a day of manual entry and cross-checking.</p>
+      </div>
+      <div class="ds-visual">
+        <p class="vis-head"><span class="mono">dozens to hundreds of line items</span></p>
+        <!-- NEW COPY: owner to approve -->
+        <ol class="pflow" aria-label="Supplier document flow">
+          <li class="n">Supplier document</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">OCR extraction</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">Validation <span>application + Priority</span></li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n strong">Priority ERP record <span>submitted automatically</span></li>
+          <li class="e after" aria-hidden="true"></li>
+          <li class="n dashed">Manager review <span>afterwards, flags issues</span></li>
+        </ol>
+      </div>
+      <a class="ds-link" href="#">How it works</a>
+    </article>
+
+    <article class="dsheet ds-ai">
+      <p class="ds-top mono"><span>04.3</span><span>Applied AI</span></p>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>Dynamic reports for management, from a Claude assistant</h3>
+        <!-- NEW COPY: owner to approve -->
+        <p class="out">A production-grade Claude assistant. Managers ask a question and get a report built from live data, through a read-only MCP server.</p>
+      </div>
+      <div class="ds-visual">
+        <p class="vis-head"><span class="mono">question in, report back</span></p>
+        <!-- NEW COPY: owner to approve -->
+        <ol class="pflow" aria-label="Management asks the assistant; the assistant queries the SQL database through a read-only, guardrailed MCP server; a report goes back">
+          <li class="n">Management question</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">Claude assistant</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">MCP server <span>guardrailed</span></li>
+          <li class="e gate" aria-hidden="true"><span>read-only, queries only</span></li>
+          <li class="n">SQL database</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n strong">Dynamic report <span>back to management</span></li>
+        </ol>
+      </div>
+      <a class="ds-link" href="#">How it works</a>
+    </article>
+  </div>
+</section>
+
+<!-- 5. Experience strip -->
+<section class="section wrap ruled" id="experience" aria-labelledby="exp-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Sheet 05 &nbsp; Experience</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="exp-title">Five roles since 2017</h2>
+  </div>
+  <!-- NEW COPY: owner to approve (role lines) -->
+  <ol class="exp">
+    <li>
+      <p class="x-date mono">2025 – Sep 2026</p>
+      <p class="x-role">Full-Stack Engineer &amp; Technical Lead</p>
+      <p class="x-org">Metal-cladding and CNC manufacturer</p>
+      <p class="x-line">Business-critical systems, Priority ERP, factory operations, optimization, OCR, AI, infrastructure and technical leadership.</p>
+    </li>
+    <li>
+      <p class="x-date mono">2023 – 2024</p>
+      <p class="x-role">Backend Infrastructure Developer</p>
+      <p class="x-org">FLARE</p>
+      <p class="x-line">NestJS and GraphQL; direct NetSuite APIs; financial audit workflows for pre-IPO readiness, with Deloitte representatives.</p>
+    </li>
+    <li>
+      <p class="x-date mono">2021 – 2022</p>
+      <p class="x-role">Backend / Integrations Developer</p>
+      <p class="x-org">Tictuk</p>
+      <p class="x-line">Maintained Node.js and TypeScript services for sync, validation and data transfer, on MongoDB, Elasticsearch, Kafka and RabbitMQ.</p>
+    </li>
+    <li>
+      <p class="x-date mono">2020 – 2021</p>
+      <p class="x-role">Full-Stack Tech Lead</p>
+      <p class="x-org">Partner Telecom</p>
+      <p class="x-line">Modernization and developer enablement.</p>
+    </li>
+    <li>
+      <p class="x-date mono">2017 – 2020</p>
+      <p class="x-role">Full-Stack Developer</p>
+      <p class="x-org">Eden Internet Systems</p>
+      <p class="x-line">ERP dispatch and quoting workflows; legacy modernization.</p>
+    </li>
+  </ol>
+  <!-- NEW COPY: owner to approve -->
+  <div class="caps">
+    <h3 class="caps-title">Where I fit</h3>
+    <ul class="roles">
+      <li><h4>Integration</h4><p>ERPs, apps, databases and external services connected, with data that stays correct in both directions.</p></li>
+      <li><h4>Backend</h4><p>TypeScript and Node.js services on database-heavy systems, built to be maintained by the next person.</p></li>
+      <li><h4>Implementation and delivery</h4><p>From requirements to daily use, working directly with management, providers and the people on the floor.</p></li>
+    </ul>
+    <p class="stack"><b>Stack.</b> TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; Elasticsearch; Kafka, RabbitMQ; Docker, CI/CD; Priority ERP, NetSuite APIs; Claude and MCP.</p>
+  </div>
+
+</section>
+
+<!-- 6. Roles & capabilities -->
+
+<!-- 7. How I work -->
+<section class="section wrap ruled" id="how" aria-labelledby="how-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Sheet 06 &nbsp; How I work</p>
+    <h2 id="how-title">I understand the system before I change it.</h2>
+  </div>
+  <!-- NEW COPY: owner to approve (three principles) -->
+  <div class="principles">
+    <ul>
+      <li><h3>Understand the operation</h3><p>I talk with the people who use a system and learn the real workflow before I change it.</p></li>
+      <li><h3>Build for the people using it</h3><p>Software should be useful where it is used: at the machine, in the office, in a manager's report.</p></li>
+      <li><h3>Own the outcome</h3><p>I deliver, then stay with it: monitoring, supporting and refining systems in production.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. About -->
+<section class="section wrap ruled" id="about" aria-labelledby="about-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Sheet 07 &nbsp; About</p>
+    <!-- owner-supplied heading -->
+    <h2 id="about-title">I like understanding how things work. Especially when they don't.</h2>
+  </div>
+  <!-- NEW COPY: owner to approve (cut from owner-supplied About) -->
+  <div class="about-text">
+    <p>I came to software through support: six years in helpdesk and IT, from 2011, keeping business systems running. In 2017 I moved into development at the same company, and I still start where support taught me to, with how a system actually behaves.</p>
+    <p>Before tech I was an IDF drill instructor, which taught me to explain things clearly. I use that every day with operators, managers and other developers. Hebrew and English native, French conversational.</p>
+  </div>
+</section>
+
+<!-- 9. Contact -->
+<section class="section wrap ruled" id="contact" aria-labelledby="contact-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Sheet 08 &nbsp; Contact</p>
+    <h2 id="contact-title">Let's connect</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="c-text">
+      <!-- NEW COPY: owner-confirmed 2026-12-13 -->
+      <p>Right now I'm looking for backend, integration and implementation roles that combine hands-on development with problem-solving and working with people.</p>
+      <p>If you'd like to discuss a role or collaboration, you can reach me via email, LinkedIn, WhatsApp, or phone. I usually respond within 24 hours.</p>
+    </div>
+    <ul class="contact-list">
+      <li><span class="k">Email</span><a href="mailto:owner@avi-koenig.dev">owner@avi-koenig.dev</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/avi-koenig/">in/avi-koenig</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/Avi-E-Koenig">Avi-E-Koenig</a></li>
+      <li><span class="k">WhatsApp</span><a href="https://wa.me/972546912072">+972 54-691-2072</a></li>
+      <li><span class="k">Phone</span><a href="tel:+972546912072">+972 54-691-2072</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap"><span>Avi Koenig</span><span class="mono">avi-koenig.dev</span></div>
+</footer>
+</body>
+</html>

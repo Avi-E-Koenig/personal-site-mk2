@@ -1,0 +1,74 @@
+/* Ported from the prototype's contact grid: from 900px, text in columns 4–7, the list in
+   8–12. */
+
+.section {
+  composes: section ruled from '../../styles/layout.module.css';
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.text p {
+  color: var(--soft);
+}
+
+.text p + p {
+  margin-block-start: 1em;
+}
+
+.list {
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: grid;
+
+  /* rem, not the prototype's px: the same 80/96px at default text, and wide enough for
+     "WhatsApp" when the text size grows */
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.key {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  overflow-wrap: anywhere; /* the email address at 200% text on a narrow screen */
+}
+
+/* the prototype's 420px step */
+@media (width > 26.25em) {
+  .list li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+@media (width > 56.25em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .text {
+    grid-column: 4 / 8;
+  }
+
+  .list {
+    grid-column: 8 / 13;
+  }
+
+  .key {
+    font-size: 0.875rem;
+  }
+}

@@ -1,6 +1,6 @@
 # Build v3 on the personal-site-mk2 codebase; treat the domain as portable
 
-**Status:** accepted
+**Status:** superseded in part by [0005](0005-rebuild-from-scratch-on-a-wiped-branch.md)
 
 We chose `personal-site-mk2` as the base for the v3 redesign over `introSite` (which was already deployed at koenig.co.il). mk2 holds the expensive, hard-to-recreate assets — complete bilingual EN/HE content with RTL, per-page SEO metadata, positioning docs, and a fuller information architecture — whereas introSite's only advantages were a handful of self-contained visual components (particles, typewriter, parallax tilt, GitHub contribution calendar) and its existing domain link. Porting those components into mk2 costs a few hours; rebuilding mk2's content, i18n, and SEO into introSite would be expensive and error-prone.
 

@@ -1,0 +1,34 @@
+/* The page column: content up to --max wide, with px side margins (they must not grow with
+   the text size). Shared by the header, footer and page sections through `composes`. */
+.wrap {
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* A Home sheet: the page column with the section rhythm (72px → 112px, from tokens.css). */
+.section {
+  composes: wrap;
+  position: relative;
+  padding-block: var(--section);
+}
+
+/* A sheet that opens with a hairline across the content width, closed by registration
+   ticks at both ends, as on a drawing. Decorative: the heading starts the section. */
+.ruled::before,
+.ruled::after {
+  position: absolute;
+  inset-inline: var(--margin);
+  top: 0;
+  content: '';
+}
+
+.ruled::before {
+  border-top: 1px solid var(--rule);
+}
+
+.ruled::after {
+  top: -4px;
+  height: 9px;
+  border-inline: 1px solid var(--line);
+}

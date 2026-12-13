@@ -1,0 +1,53 @@
+/* Ported from the prototype's .metric. The separating rule sits above each metric on small
+   screens and beside it from 900px; the parent list sets the layout. */
+
+.metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.value {
+  order: -1;
+  color: var(--signal);
+  font: 500 3.25rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+
+.label {
+  max-width: 24ch;
+  margin-block: 12px 6px;
+  font: 600 1.125rem/1.35 var(--sans);
+}
+
+.detail {
+  max-width: 34ch;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.qualifier {
+  composes: mono from '../../styles/type.module.css';
+  display: block;
+  margin-block-start: 6px;
+}
+
+/* the prototype's .cs-metrics .num: 40px below 900px. At large text sizes on a narrow screen
+   it is capped by the screen width instead, and may break after the en dash, never inside a
+   number (the base overflow-wrap and hyphens would split "20,000"). */
+.long {
+  font-size: min(2.5rem, 12.5vw);
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
+@media (width > 56.25em) {
+  .value {
+    font-size: 4.5rem;
+  }
+
+  .detail {
+    font-size: 0.9063rem;
+  }
+}

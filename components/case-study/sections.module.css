@@ -1,0 +1,43 @@
+/* The case study's plain sheets: the page column, the section rhythm and the ruled top. */
+
+.section {
+  composes: section ruled from '../../styles/layout.module.css';
+}
+
+/* Ported from the prototype's .cs-figure */
+.figure {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.figure > :first-child {
+  margin-block-end: 12px;
+}
+
+.figure figcaption {
+  max-width: 80ch;
+  margin-block-start: 16px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* the legend under the drawing */
+.figure svg + p {
+  margin-block-start: 8px;
+}
+
+.back {
+  composes: wrap from '../../styles/layout.module.css';
+  padding-block: 56px;
+}
+
+@media (width > 56.25em) {
+  .figure {
+    padding: 24px;
+  }
+
+  .figure figcaption {
+    font-size: 0.9063rem;
+  }
+}
