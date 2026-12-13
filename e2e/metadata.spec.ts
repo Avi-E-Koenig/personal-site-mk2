@@ -10,6 +10,11 @@ for (const { path, title } of pages) {
     const url = `https://avi-koenig.dev${path === '/' ? '' : path}`
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url)
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', url)
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+      'href',
+      url,
+    )
     expect(await meta('og:title')).toMatch(title)
     expect(await meta('og:title')).toBe(await page.title())
     expect(await meta('og:description')).toBe(
