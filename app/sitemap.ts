@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { siteUrl } from '@/lib/site'
+import { caseStudyPath, siteUrl } from '@/lib/site'
 
 /** English URLs only (spec #33). Add a page here when it ships. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl}/` }]
+  return [{ url: `${siteUrl}/` }, { url: `${siteUrl}${caseStudyPath}` }]
 }
