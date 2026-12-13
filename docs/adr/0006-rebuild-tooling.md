@@ -1,6 +1,6 @@
 # Rebuild tooling: Next 16 skeleton, checks in the repo, every PR gated
 
-**Status:** accepted
+**Status:** accepted; superseded in part by [0011](0011-cut-over-rebuild-replaces-main.md) (PRs, CI and the audit's base now target `main`)
 
 The rebuild (ADR 0005) gets its toolchain before any UI, so every later PR is checked from its first commit. The checks live in the repo, so the builder, the reviewer and CI run the same ones. They are the checks verified in PR #31 (ADR 0004), adapted to the new tree: no Tailwind, `design/` instead of `design-research/`, and `rebuild` as the integration branch.
 
