@@ -29,3 +29,16 @@ Node 24 (`.nvmrc`). `npm ci` also installs the pre-push hook.
 | `node scripts/commit-audit.mjs`                            | commit check: one concern, scope, "why" body                                                           |
 
 What runs where (pre-push, CI) and why: [ADR 0006](docs/adr/0006-rebuild-tooling.md).
+
+## Lighthouse
+
+Lighthouse 12.8.2 on a local production build (`npm run build && npm start`), Chromium headless, 2026-12-13. Mobile is the default (simulated throttling) and moves between 96 and 98 from run to run.
+
+| Page                                 | Preset  | Performance | Accessibility | Best practices | SEO |
+| ------------------------------------ | ------- | ----------- | ------------- | -------------- | --- |
+| `/`                                  | mobile  | 97          | 100           | 100            | 100 |
+| `/`                                  | desktop | 100         | 100           | 100            | 100 |
+| `/case-studies/cutting-optimization` | mobile  | 97          | 100           | 100            | 100 |
+| `/case-studies/cutting-optimization` | desktop | 100         | 100           | 100            | 100 |
+
+The 404 page has no score: Lighthouse refuses a page that answers 404.
