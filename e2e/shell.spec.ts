@@ -9,8 +9,10 @@ for (const { path, current } of [...pages, { path: notFoundPath, current: undefi
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Mindset', 'Résumé', 'Contact'])
     await expect(nav.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume.pdf')
     // Home and the 404 aren't in the nav, so nothing is marked current there; a case study
-    // marks Work.
-    await expect(nav.locator('[aria-current="page"]')).toHaveText(current ? [current] : [])
+    // marks Work as the current section ("true"), never as this page.
+    await expect(nav.locator('[aria-current]')).toHaveText(current ? [current] : [])
+    if (current)
+      await expect(nav.getByRole('link', { name: current })).toHaveAttribute('aria-current', 'true')
     await expect(page.getByRole('link', { name: 'Avi Koenig' })).toHaveAttribute('href', '/')
     await expect(page.getByRole('contentinfo')).toContainText('avi-koenig.dev')
 

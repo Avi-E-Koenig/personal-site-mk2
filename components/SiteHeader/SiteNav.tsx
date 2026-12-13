@@ -11,7 +11,8 @@ type Props = {
 
 /**
  * Main navigation. Work, Mindset and Contact are sections of Home; Résumé is the PDF
- * (app/resume.pdf). Work is the current page on any case study.
+ * (app/resume.pdf). On a case study, Work is marked current with aria-current="true", not
+ * "page": the link goes to Home's #work, not to the page being read (the breadcrumb marks that).
  * Plain next/link is enough with one unprefixed locale; a second locale would switch these
  * to next-intl's locale-aware Link (ADR 0007).
  */
@@ -25,7 +26,7 @@ export function SiteNav({ label, items }: Props) {
     <nav className={styles.nav} aria-label={label}>
       <ul className={styles.navList}>
         <li>
-          <Link href="/#work" aria-current={onCaseStudy ? 'page' : undefined}>
+          <Link href="/#work" aria-current={onCaseStudy ? 'true' : undefined}>
             {items.work}
           </Link>
         </li>

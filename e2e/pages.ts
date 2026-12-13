@@ -1,7 +1,7 @@
 import type { Browser } from '@playwright/test'
 
 /** Every route the site serves. Add a page here when it ships, and the suites cover it.
- *  `current` is the nav item marked aria-current="page" there, if any. */
+ *  `current` is the nav item marked aria-current there, if any. */
 export const pages: readonly { path: string; title: RegExp; current?: string }[] = [
   { path: '/', title: /Avi Koenig/ },
   {

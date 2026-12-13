@@ -49,7 +49,7 @@
   color: var(--forest-ink);
 }
 
-.navList a[aria-current='page'] {
+.navList a[aria-current] {
   color: var(--forest-ink);
   text-decoration: underline 2px;
   text-underline-offset: 0.5em;

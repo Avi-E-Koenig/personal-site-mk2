@@ -67,7 +67,7 @@ test('Home → case study → back to work, focus following each step', async ({
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
   await expect(
     page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }),
-  ).toHaveAttribute('aria-current', 'page')
+  ).toHaveAttribute('aria-current', 'true')
 
   await page.getByRole('link', { name: 'Back to work' }).click()
   await expect(page).toHaveURL(/\/#work$/)
