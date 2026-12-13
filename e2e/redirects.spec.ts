@@ -15,6 +15,8 @@ const cases = [
   ['/en/case-studies/cutting-optimization', '/case-studies/cutting-optimization'],
   ['/he/case-studies/cutting-optimization/?ref=old', '/case-studies/cutting-optimization?ref=old'],
   ['/en/?a=1&b=2', '/?a=1&b=2'],
+  ['/EN', '/'],
+  ['/He/x', '/x'],
 ] as const
 
 for (const [from, to] of cases) {

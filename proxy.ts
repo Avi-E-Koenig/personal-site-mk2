@@ -5,9 +5,10 @@ import { routing } from './i18n/routing'
 // next-intl's middleware maps unprefixed URLs to the default locale ('/' → [locale]=en).
 const intl = createMiddleware(routing)
 
-// The old site's locale prefixes. Hebrew is gone and English is unprefixed, so both lead to
-// the English page at the same path (spec #33, story 19).
-const legacyPrefix = /^\/(?:en|he)(?=\/|$)/
+// The old site's locale prefixes, in any case (next-intl would otherwise answer /EN with a
+// 307 of its own). Hebrew is gone and English is unprefixed, so both lead to the English page
+// at the same path (spec #33, story 19).
+const legacyPrefix = /^\/(?:en|he)(?=\/|$)/i
 
 /**
  * Next 16 calls middleware "proxy". Every redirect a visitor can meet is a single 308 here:
@@ -17,6 +18,8 @@ const legacyPrefix = /^\/(?:en|he)(?=\/|$)/
  */
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  // Repeated slashes never get here: Next's server answers /en//x with its own 308 to /en/x
+  // first (next/dist/server/base-server.js), so that rare form takes two hops.
   const target = pathname.replace(legacyPrefix, '').replace(/\/+$/, '') || '/'
 
   if (target !== pathname) {
