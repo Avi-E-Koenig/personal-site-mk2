@@ -89,6 +89,27 @@
           "text": "Production status and stock for the office."
         }
       }
+    },
+    "impact": {
+      "sheet": "Sheet 02   Selected impact",
+      "people": {
+        "value": "~50",
+        "label": "people used it daily",
+        "detail": "Across manufacturing, administration and management, at a metal-cladding and CNC manufacturer.",
+        "qualifier": "approximate"
+      },
+      "waste": {
+        "value": "12–17%",
+        "label": "less material waste from cutting optimization",
+        "detail": "Measured after optimized cutting layouts reached the factory floor.",
+        "qualifier": "measured"
+      },
+      "documents": {
+        "value": "Seconds",
+        "label": "per supplier document, previously up to half a day",
+        "detail": "OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.",
+        "qualifier": "process time, before and after"
+      }
     }
   },
   "notFound": {

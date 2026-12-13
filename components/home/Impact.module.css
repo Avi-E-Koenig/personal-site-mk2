@@ -1,0 +1,44 @@
+/* Ported from the prototype's .impact. Small screens: metrics stacked, a rule above each
+   but the first. From 900px: three columns, a rule before each but the first. */
+
+.impact {
+  padding-block: 56px;
+  border-block: 1px solid var(--rule);
+}
+
+.wrap {
+  composes: wrap from '../../styles/layout.module.css';
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.metrics > * + * {
+  padding-block-start: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (width > 56.25em) {
+  .impact {
+    padding-block: 72px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .metrics > * + * {
+    padding-block-start: 0;
+    padding-inline: 32px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .metrics > :first-child {
+    padding-inline-end: 32px;
+  }
+}
