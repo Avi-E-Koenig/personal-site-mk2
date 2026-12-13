@@ -290,6 +290,32 @@
       "title": "I like understanding how things work. Especially when they don't.",
       "support": "I came to software through support: six years in helpdesk and IT, from 2011, keeping business systems running. In 2017 I moved into development at the same company, and I still start where support taught me to, with how a system actually behaves.",
       "instructor": "Before tech I was an IDF drill instructor, which taught me to explain things clearly. I use that every day with operators, managers and other developers. Hebrew and English native, French conversational."
+    },
+    "contact": {
+      "sheet": "Sheet 08   Contact",
+      "title": "Let's connect",
+      "looking": "Right now I'm looking for backend, integration and implementation roles that combine hands-on development with problem-solving and working with people.",
+      "reach": "If you'd like to discuss a role or collaboration, you can reach me via email, LinkedIn, WhatsApp, or phone. I usually respond within 24 hours.",
+      "email": {
+        "label": "Email",
+        "text": "owner@avi-koenig.dev"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "text": "in/avi-koenig"
+      },
+      "github": {
+        "label": "GitHub",
+        "text": "Avi-E-Koenig"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "text": "+972 54-691-2072"
+      },
+      "phone": {
+        "label": "Phone",
+        "text": "+972 54-691-2072"
+      }
     }
   },
   "notFound": {
