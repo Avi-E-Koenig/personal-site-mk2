@@ -268,6 +268,22 @@
         "label": "Stack.",
         "text": "TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; Elasticsearch; Kafka, RabbitMQ; Docker, CI/CD; Priority ERP, NetSuite APIs; Claude and MCP."
       }
+    },
+    "how": {
+      "sheet": "Sheet 06   How I work",
+      "title": "I understand the system before I change it.",
+      "operation": {
+        "title": "Understand the operation",
+        "text": "I talk with the people who use a system and learn the real workflow before I change it."
+      },
+      "people": {
+        "title": "Build for the people using it",
+        "text": "Software should be useful where it is used: at the machine, in the office, in a manager's report."
+      },
+      "outcome": {
+        "title": "Own the outcome",
+        "text": "I deliver, then stay with it: monitoring, supporting and refining systems in production."
+      }
     }
   },
   "notFound": {
