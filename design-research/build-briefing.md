@@ -60,6 +60,7 @@ Turn the approved design into the real site in the repo `Avi-E-Koenig/personal-s
 
 ## Phases (each = branch + PR to main, Avi merges)
 
+T. **Tooling (first PR)**: approved dev dependencies, Prettier/Stylelint configs, Vitest setup (with next/font + next-intl test wrapper), Playwright + axe, `scripts/` (sweep, axe, commit-audit, figma-diff), simple-git-hooks pre-push, GitHub Actions workflow for PRs into `experimental/redesign`, tooling ADR. No visual change.
 0. **Content + cleanup**: Hebrew removal: 308 redirects, and also remove `he` from the sitemap, hreflang/alternates, the language switcher and the middleware matcher; `<html lang="en">`; e2e checks that `/he` and `/he/<page>` return 308 to the English URL. Then copy/data updates from the prototype into `content/` and `messages/en.json`, and fix the "single-handed/only developer" copy everywhere. One commit each for the redirect, the content and the copy fixes.
 1. **Foundations**: tokens, fonts, base typography, Button, SectionHeader (sheet label), Metric (qualifier required), focus styles; existing pages keep working. Include a contrast table for **both themes** (every text/background token pair, signal and forest on dark surfaces, focus ring on paper/forest/deep) in the PR description or an ADR; any failure goes to Avi as a decision before use.
 2. **Home**: all sections from the prototype with static diagrams.
