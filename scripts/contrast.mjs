@@ -1,8 +1,8 @@
 // Contrast table for the design tokens in both themes (WCAG 2.2: 1.4.3 text, 1.4.11 non-text).
 // Usage: node scripts/contrast.mjs   → prints a Markdown table; exit 1 if any pair fails.
 // Token values are read from styles/tokens.css (light = first :root block, dark = :root.dark),
-// so the table can't drift from the stylesheet. The dark band's local overrides come from
-// the prototype's .band rule and are listed here until the band's CSS module exists (phase 2).
+// so the table can't drift from the stylesheet. The dark band's own colours are the
+// --band-* tokens there too (components/home/Featured.module.css applies them).
 import { readFileSync } from 'node:fs'
 
 const css = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8')
@@ -16,8 +16,6 @@ const block = (selector) => {
 }
 const light = block(':root')
 const dark = { ...light, ...block(':root.dark') }
-// Inside the dark featured band (prototype .band): its own surface and text colours.
-const band = (t) => ({ ...t, bandPaper: '#182e25', bandLink: '#8ecbaf' })
 
 const hex = (h) => {
   const v = h.length === 4 ? [...h.slice(1)].map((c) => c + c).join('') : h.slice(1)
@@ -50,17 +48,17 @@ const pairs = [
   ['forest', 'surface', 3, 'hub node, legend swatch (1.4.11)'],
   ['deep-ink', 'deep', 4.5, 'band: text'],
   ['deep-soft', 'deep', 4.5, 'band: secondary text'],
-  ['bandLink', 'deep', 4.5, 'band: links'],
+  ['band-link', 'deep', 4.5, 'band: links'],
   ['signal-deep', 'deep', 3, 'band: focus ring (1.4.11)'],
   ['deep-line', 'deep', 3, 'band: lines (1.4.11)'],
-  ['deep-ink', 'bandPaper', 4.5, 'band: text on node cards'],
+  ['deep-ink', 'band-paper', 4.5, 'band: text on node cards'],
 ]
 
 let failures = 0
 console.log('| Pair | Use | Min | Light | Dark |')
 console.log('| --- | --- | --- | --- | --- |')
 for (const [fg, bg, min, use] of pairs) {
-  const cells = [band(light), band(dark)].map((t) => {
+  const cells = [light, dark].map((t) => {
     const r = ratio(t[fg], t[bg])
     if (r < min) failures++
     return `${r.toFixed(2)}${r < min ? ' **FAIL**' : ''} (${t[fg]} / ${t[bg]})`
