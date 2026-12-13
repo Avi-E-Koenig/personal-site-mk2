@@ -1,12 +1,11 @@
-# Checks for every PR into main (ADR 0011; spec #33 built the site on the rebuild branch, which
-# stays listed until the cutover PR from it is merged). All jobs block the merge.
+# Checks for every PR into main (ADR 0011). All jobs block the merge.
 # The pre-push hook already runs lint/typecheck/Vitest/Prettier locally; they run here too so
 # a push that skipped the hook can't skip them.
 name: PR checks
 
 on:
   pull_request:
-    branches: [main, rebuild]
+    branches: [main]
 
 concurrency:
   group: pr-checks-${{ github.event.pull_request.number }}
@@ -33,11 +32,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run format:check
-      # Not on the cutover PR (rebuild → main, ADR 0011): its range is every rebuild commit at
-      # once, so scopes that recur across PRs read as SPLIT. Each commit already passed this
-      # audit in its own PR into rebuild.
       - name: Commit audit
-        if: ${{ !(github.head_ref == 'rebuild' && github.base_ref == 'main') }}
         run: node scripts/commit-audit.mjs . origin/${{ github.base_ref }} ${{ github.event.pull_request.head.sha }}
 
   e2e:

@@ -14,17 +14,9 @@ zero=0000000000000000000000000000000000000000
 fail=0
 changed=()
 
-# For a new branch: the merge base with origin/main, the branch PRs go into (ADR 0011). Until
-# the cutover, origin/rebuild's instead when it is nearer (fewer commits to the pushed tip).
+# For a new branch: the merge base with origin/main, the branch PRs go into (ADR 0011).
 default_base() {
-  local best="" best_count="" ref mb count
-  for ref in origin/main origin/rebuild; do
-    git rev-parse -q --verify "$ref" >/dev/null || continue
-    mb="$(git merge-base "$ref" "$1" 2>/dev/null)" || continue
-    count="$(git rev-list --count "$mb..$1")"
-    if [[ -z "$best_count" || "$count" -lt "$best_count" ]]; then best="$mb" best_count="$count"; fi
-  done
-  echo "$best"
+  git rev-parse -q --verify origin/main >/dev/null && git merge-base origin/main "$1" 2>/dev/null
 }
 
 while read -r local_ref local_sha remote_ref remote_sha; do
