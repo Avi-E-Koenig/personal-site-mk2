@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { Featured } from '@/components/home/Featured'
 import { Hero } from '@/components/home/Hero'
 import { Impact } from '@/components/home/Impact'
 
@@ -22,6 +23,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     <>
       <Hero locale={locale} />
       <Impact locale={locale} />
+      <Featured locale={locale} />
     </>
   )
 }

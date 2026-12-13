@@ -110,6 +110,53 @@
         "detail": "OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.",
         "qualifier": "process time, before and after"
       }
+    },
+    "featured": {
+      "sheet": "Sheet 03   Featured case study",
+      "title": "Manufacturing systems and Priority ERP",
+      "lead": "For a metal-cladding and CNC manufacturer, I built and connected the software production ran on: ERP integrations, factory-floor apps, cutting optimization and supplier-document automation.",
+      "body": "I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations.",
+      "facts": {
+        "client": {
+          "term": "Client",
+          "value": "A ~50-year-old metal-cladding and CNC manufacturer"
+        },
+        "dates": {
+          "term": "Dates",
+          "value": "2025 – September 2026"
+        },
+        "role": {
+          "term": "Role",
+          "value": "Full-Stack Engineer & Technical Lead"
+        },
+        "users": {
+          "term": "Users",
+          "value": "~50 people daily, across manufacturing, administration and management"
+        },
+        "team": {
+          "term": "Team",
+          "value": "Led a junior developer; coordinated Priority ERP developers, website and IT providers"
+        }
+      },
+      "parts": {
+        "erp": {
+          "title": "ERP integration",
+          "text": "Orders, stock and production status kept in step with Priority ERP."
+        },
+        "floor": {
+          "title": "Factory-floor apps",
+          "text": "Tablet screens for operators, a management app for the office."
+        },
+        "cutting": {
+          "title": "Cutting optimization",
+          "text": "Third-party nesting plans delivered to the floor by order number."
+        },
+        "documents": {
+          "title": "Supplier documents",
+          "text": "OCR extraction, validated and submitted to the ERP automatically."
+        }
+      },
+      "cta": "Read the case study"
     }
   },
   "notFound": {
