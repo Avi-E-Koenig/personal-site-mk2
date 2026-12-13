@@ -2,5 +2,10 @@
   "home": {
     "metaTitle": "Avi Koenig",
     "heading": "Avi Koenig"
+  },
+  "notFound": {
+    "metaTitle": "Page not found · Avi Koenig",
+    "heading": "Page not found",
+    "body": "This page doesn't exist or has moved."
   }
 }

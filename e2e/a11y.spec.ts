@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { pages, themedPage, themes } from './pages'
+import { notFoundPath, pages, themedPage, themes } from './pages'
 
 // WCAG 2.0–2.2 A/AA plus axe best practices, the same set as scripts/axe.mjs. axe covers a
 // subset of WCAG and can be wrong: the keyboard and screen-reader passes still apply.
@@ -10,7 +10,7 @@ const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 // phase that removes it.
 
 for (const theme of themes) {
-  for (const { path } of pages) {
+  for (const path of [...pages.map((p) => p.path), notFoundPath]) {
     test(`axe: ${path} (${theme})`, async ({ browser }) => {
       const page = await themedPage(browser, theme)
       await page.goto(path, { waitUntil: 'networkidle' })

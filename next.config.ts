@@ -35,6 +35,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // app/global-not-found.tsx answers every unmatched URL. Next's documented fix when the
+    // root layout sits under a dynamic segment (app/[locale]/layout.tsx): a not-found page
+    // inside that layout is only rendered client-side. Avi approved the flag (PR #35).
+    globalNotFound: true,
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

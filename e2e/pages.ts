@@ -3,6 +3,9 @@ import type { Browser } from '@playwright/test'
 /** Every route the site serves. Add a page here when it ships, and the suites cover it. */
 export const pages = [{ path: '/', title: /Avi Koenig/ }] as const
 
+/** An unmatched URL: the 404 page gets the same journey and axe checks as a real page. */
+export const notFoundPath = '/no-such-page'
+
 export const themes = ['light', 'dark'] as const
 export type Theme = (typeof themes)[number]
 
