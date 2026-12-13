@@ -36,7 +36,11 @@ export default function Navigation() {
       <div className="container-wide">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Brand */}
-          <Link href="/" className="font-semibold text-text-primary tracking-tight shrink-0" onClick={closeMenu}>
+          <Link
+            href="/"
+            className="font-semibold text-text-primary tracking-tight shrink-0"
+            onClick={closeMenu}
+          >
             Avi Koenig
           </Link>
 
@@ -50,14 +54,14 @@ export default function Navigation() {
                   'relative text-sm transition-colors duration-200',
                   isActive(item.href)
                     ? 'text-text-primary font-semibold'
-                    : 'text-text-secondary hover:text-text-primary'
+                    : 'text-text-secondary hover:text-text-primary',
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
                     'absolute -bottom-1 left-0 h-0.5 bg-accent-500 transition-all duration-300 ease-in-out',
-                    isActive(item.href) ? 'w-full' : 'w-0'
+                    isActive(item.href) ? 'w-full' : 'w-0',
                   )}
                 />
               </Link>
@@ -76,8 +80,20 @@ export default function Navigation() {
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
             >
-              <svg className="w-6 h-6" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
-                {isMenuOpen ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                {isMenuOpen ? (
+                  <path d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                )}
               </svg>
             </button>
           </div>
@@ -96,7 +112,7 @@ export default function Navigation() {
                     'block px-4 py-3 rounded-md text-base font-medium transition-colors duration-200',
                     isActive(item.href)
                       ? 'text-text-primary font-semibold bg-background-secondary'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-background-secondary'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-background-secondary',
                   )}
                 >
                   {item.label}

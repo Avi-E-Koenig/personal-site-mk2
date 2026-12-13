@@ -30,11 +30,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-export default async function CaseStudiesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function CaseStudiesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'caseStudiesPage' })

@@ -22,11 +22,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function Mindset({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function Mindset({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'mindset' })
@@ -38,9 +34,7 @@ export default async function Mindset({
           <h1 className="text-h1 md:text-h1-md text-text-primary font-semibold mb-4">
             {t('title')}
           </h1>
-          <p className="text-lg sm:text-xl text-text-secondary">
-            {t('subtitle')}
-          </p>
+          <p className="text-lg sm:text-xl text-text-secondary">{t('subtitle')}</p>
         </header>
 
         <div className="space-y-section-tight">
@@ -91,15 +85,9 @@ export default async function Mindset({
               <SectionHeadingMarker />
               {t('ai.title')}
             </h2>
-            <p className="text-base text-text-secondary leading-relaxed mb-4">
-              {t('ai.content1')}
-            </p>
-            <p className="text-base text-text-secondary leading-relaxed mb-4">
-              {t('ai.content2')}
-            </p>
-            <p className="text-base text-text-secondary leading-relaxed">
-              {t('ai.content3')}
-            </p>
+            <p className="text-base text-text-secondary leading-relaxed mb-4">{t('ai.content1')}</p>
+            <p className="text-base text-text-secondary leading-relaxed mb-4">{t('ai.content2')}</p>
+            <p className="text-base text-text-secondary leading-relaxed">{t('ai.content3')}</p>
           </section>
 
           <section className="card p-5 sm:p-7">
@@ -141,9 +129,7 @@ export default async function Mindset({
               <SectionHeadingMarker />
               {t('adapting.title')}
             </h2>
-            <p className="text-base text-text-secondary leading-relaxed">
-              {t('adapting.content')}
-            </p>
+            <p className="text-base text-text-secondary leading-relaxed">{t('adapting.content')}</p>
           </section>
 
           {/* Experience Patterns Section */}
@@ -329,13 +315,10 @@ export default async function Mindset({
 
           {/* Closing */}
           <section className="card p-5 sm:p-7">
-            <p className="text-lg text-text-secondary leading-relaxed">
-              {t('experience.closing')}
-            </p>
+            <p className="text-lg text-text-secondary leading-relaxed">{t('experience.closing')}</p>
           </section>
         </div>
       </div>
     </div>
   )
 }
-

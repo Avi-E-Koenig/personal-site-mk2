@@ -1,0 +1,12 @@
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.shots/
+design-research/
+package-lock.json
+public/
+next-env.d.ts
+ai-context/
+.vscode/

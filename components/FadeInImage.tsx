@@ -10,7 +10,13 @@ type FadeInImageProps = ImageProps & {
 }
 
 /** next/image with a shimmer skeleton that fades out as the image fades in. */
-export default function FadeInImage({ wrapperClassName, className, onLoad, alt, ...props }: FadeInImageProps) {
+export default function FadeInImage({
+  wrapperClassName,
+  className,
+  onLoad,
+  alt,
+  ...props
+}: FadeInImageProps) {
   const [loaded, setLoaded] = useState(false)
 
   return (

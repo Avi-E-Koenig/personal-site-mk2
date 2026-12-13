@@ -22,11 +22,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function Resume({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function Resume({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'resume' })
@@ -52,7 +48,11 @@ export default async function Resume({
             </div>
           </div>
           <div className="w-full h-[60vh] sm:h-[70vh] md:h-[calc(100vh-12rem)] border border-border-default rounded-md overflow-hidden">
-            <iframe src="/resume.pdf#toolbar=0" className="w-full h-full border-0" title={t('title')} />
+            <iframe
+              src="/resume.pdf#toolbar=0"
+              className="w-full h-full border-0"
+              title={t('title')}
+            />
           </div>
         </div>
       </div>

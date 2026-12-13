@@ -6,9 +6,7 @@ interface ContactLinksProps {
   variant?: 'footer' | 'page'
 }
 
-export default function ContactLinks({
-  variant = 'page'
-}: ContactLinksProps) {
+export default function ContactLinks({ variant = 'page' }: ContactLinksProps) {
   const t = useTranslations('contact')
 
   const phoneDigits = t('phone').replace(/[\s-]/g, '') // e.g. "+972 54-691-2072" -> "+972546912072"
@@ -16,23 +14,38 @@ export default function ContactLinks({
   const whatsappUrl = `https://wa.me/${phoneDigits.replace('+', '')}?text=${whatsappMessage}`
   const phoneUrl = `tel:${phoneDigits}`
 
-  const linkClasses = variant === 'footer'
-    ? 'link text-text-secondary hover:text-text-primary transition-colors text-sm'
-    : 'link text-base text-text-secondary hover:text-text-primary transition-colors'
+  const linkClasses =
+    variant === 'footer'
+      ? 'link text-text-secondary hover:text-text-primary transition-colors text-sm'
+      : 'link text-base text-text-secondary hover:text-text-primary transition-colors'
 
-  const separatorClasses = variant === 'footer'
-    ? 'text-text-muted hidden sm:inline'
-    : 'text-text-muted'
+  const separatorClasses =
+    variant === 'footer' ? 'text-text-muted hidden sm:inline' : 'text-text-muted'
 
-  const containerClasses = variant === 'footer'
-    ? 'flex flex-col sm:flex-row items-center justify-center gap-4'
-    : 'flex flex-col gap-4'
+  const containerClasses =
+    variant === 'footer'
+      ? 'flex flex-col sm:flex-row items-center justify-center gap-4'
+      : 'flex flex-col gap-4'
 
   const links = [
-    { href: t('linkedinProfile'), label: t('linkedinLabel'), title: 'LinkedIn profile', external: true },
-    { href: 'https://github.com/Avi-E-Koenig', label: t('githubLabel'), title: 'GitHub profile', external: true },
+    {
+      href: t('linkedinProfile'),
+      label: t('linkedinLabel'),
+      title: 'LinkedIn profile',
+      external: true,
+    },
+    {
+      href: 'https://github.com/Avi-E-Koenig',
+      label: t('githubLabel'),
+      title: 'GitHub profile',
+      external: true,
+    },
     { href: whatsappUrl, label: t('whatsappLabel'), title: 'Chat on WhatsApp', external: true },
-    { href: `mailto:${t('email')}`, label: `${t('emailLabel')}: ${t('email')}`, title: 'Send email' },
+    {
+      href: `mailto:${t('email')}`,
+      label: `${t('emailLabel')}: ${t('email')}`,
+      title: 'Send email',
+    },
     { href: phoneUrl, label: `${t('phoneLabel')}: ${t('phone')}`, title: 'Call phone' },
   ]
 
@@ -55,4 +68,3 @@ export default function ContactLinks({
     </div>
   )
 }
-

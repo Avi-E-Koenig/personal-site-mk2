@@ -102,82 +102,82 @@
     "experience": {
       "title": "Experience Beyond the CV",
       "intro": "Not all meaningful work fits into a one-page resume. Across product roles and consulting work, I've contributed to a wide range of systems, often already in production, undocumented, or constrained by legacy choices. Rather than listing clients, this page describes the kinds of environments I've worked in and how I approach them.",
-    "pattern1": {
-      "title": "Legacy Systems That Can't Be Rewritten",
-      "situation": {
-        "title": "Situation",
-        "content": "Outdated runtimes, missing tests, fragmented business logic, limited ability to upgrade."
+      "pattern1": {
+        "title": "Legacy Systems That Can't Be Rewritten",
+        "situation": {
+          "title": "Situation",
+          "content": "Outdated runtimes, missing tests, fragmented business logic, limited ability to upgrade."
+        },
+        "approach": {
+          "title": "Approach",
+          "content": "Understand behavior first, document workflows, add safeguards, improve incrementally."
+        },
+        "why": {
+          "title": "Why It Matters",
+          "content": "When rewrites aren't realistic, safe evolution is the highest-value skill."
+        }
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Understand behavior first, document workflows, add safeguards, improve incrementally."
+      "pattern2": {
+        "title": "Database-Heavy Operational Systems",
+        "situation": {
+          "title": "Situation",
+          "content": "Business rules in the database, complex procedures/joins, downstream impact from small changes."
+        },
+        "approach": {
+          "title": "Approach",
+          "content": "Treat the DB as first-class, reason about behavior over time, prioritize correctness and clarity."
+        },
+        "why": {
+          "title": "Why It Matters",
+          "content": "Many failures come from misunderstanding data behavior, not just \"bad code.\""
+        }
       },
-      "why": {
-        "title": "Why It Matters",
-        "content": "When rewrites aren't realistic, safe evolution is the highest-value skill."
-      }
-    },
-    "pattern2": {
-      "title": "Database-Heavy Operational Systems",
-      "situation": {
-        "title": "Situation",
-        "content": "Business rules in the database, complex procedures/joins, downstream impact from small changes."
+      "pattern3": {
+        "title": "Low-Context Environments",
+        "situation": {
+          "title": "Situation",
+          "content": "Missing documentation, original authors gone, fragmented context, pressure to deliver."
+        },
+        "approach": {
+          "title": "Approach",
+          "content": "Extract signal quickly, identify risk areas early, build a mental model, communicate clearly."
+        },
+        "why": {
+          "title": "Why It Matters",
+          "content": "Strong onboarding and system understanding lowers risk and increases delivery confidence."
+        }
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Treat the DB as first-class, reason about behavior over time, prioritize correctness and clarity."
+      "pattern4": {
+        "title": "Stabilization and Debugging",
+        "situation": {
+          "title": "Situation",
+          "content": "Production issues, inconsistent behavior, accumulated debt."
+        },
+        "approach": {
+          "title": "Approach",
+          "content": "Trace end-to-end, fix root causes, make minimal meaningful changes, leave the system better."
+        },
+        "why": {
+          "title": "Why It Matters",
+          "content": "Reliability is a feature, especially in operational systems."
+        }
       },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Many failures come from misunderstanding data behavior, not just \"bad code.\""
-      }
-    },
-    "pattern3": {
-      "title": "Low-Context Environments",
-      "situation": {
-        "title": "Situation",
-        "content": "Missing documentation, original authors gone, fragmented context, pressure to deliver."
+      "pattern5": {
+        "title": "Mentorship and Raising Standards",
+        "situation": {
+          "title": "Situation",
+          "content": "Gaps in fundamentals, weak practices, high pressure."
+        },
+        "approach": {
+          "title": "Approach",
+          "content": "Share context, introduce improvements incrementally, adapt to team culture."
+        },
+        "why": {
+          "title": "Why It Matters",
+          "content": "Sustainable engineering comes from shared understanding."
+        }
       },
-      "approach": {
-        "title": "Approach",
-        "content": "Extract signal quickly, identify risk areas early, build a mental model, communicate clearly."
-      },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Strong onboarding and system understanding lowers risk and increases delivery confidence."
-      }
-    },
-    "pattern4": {
-      "title": "Stabilization and Debugging",
-      "situation": {
-        "title": "Situation",
-        "content": "Production issues, inconsistent behavior, accumulated debt."
-      },
-      "approach": {
-        "title": "Approach",
-        "content": "Trace end-to-end, fix root causes, make minimal meaningful changes, leave the system better."
-      },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Reliability is a feature, especially in operational systems."
-      }
-    },
-    "pattern5": {
-      "title": "Mentorship and Raising Standards",
-      "situation": {
-        "title": "Situation",
-        "content": "Gaps in fundamentals, weak practices, high pressure."
-      },
-      "approach": {
-        "title": "Approach",
-        "content": "Share context, introduce improvements incrementally, adapt to team culture."
-      },
-      "why": {
-        "title": "Why It Matters",
-        "content": "Sustainable engineering comes from shared understanding."
-      }
-    },
-    "closing": "My focus is consistent: reduce risk, improve clarity, respect constraints, and leave systems and teams stronger than I found them."
+      "closing": "My focus is consistent: reduce risk, improve clarity, respect constraints, and leave systems and teams stronger than I found them."
     }
   },
   "caseStudiesPage": {

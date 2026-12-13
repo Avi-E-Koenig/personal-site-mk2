@@ -26,11 +26,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'home' })
@@ -68,7 +64,12 @@ export default async function Home({
               <Link href="/services" className="btn-secondary">
                 {tc('workWithMe')}
               </Link>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
                 {tc('linkedin')}
               </a>
             </div>
@@ -150,7 +151,10 @@ export default async function Home({
             <ul className="space-y-2 text-text-secondary">
               {['snapshot.item1', 'snapshot.item2', 'snapshot.item3', 'snapshot.item4'].map((k) => (
                 <li key={k} className="flex gap-2">
-                  <span className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+                  <span
+                    className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500"
+                    aria-hidden="true"
+                  />
                   <span>{t(k)}</span>
                 </li>
               ))}
@@ -158,11 +162,16 @@ export default async function Home({
           </div>
 
           <div className="card p-6">
-            <h2 className="text-h3 md:text-h3-md text-text-primary mb-4">{t('lookingFor.title')}</h2>
+            <h2 className="text-h3 md:text-h3-md text-text-primary mb-4">
+              {t('lookingFor.title')}
+            </h2>
             <ul className="space-y-2 text-text-secondary">
               {['lookingFor.item1', 'lookingFor.item2', 'lookingFor.item3'].map((k) => (
                 <li key={k} className="flex gap-2">
-                  <span className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+                  <span
+                    className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500"
+                    aria-hidden="true"
+                  />
                   <span>{t(k)}</span>
                 </li>
               ))}
@@ -174,7 +183,10 @@ export default async function Home({
             <ul className="space-y-2 text-text-secondary">
               {['howIWork.item1', 'howIWork.item2', 'howIWork.item3'].map((k) => (
                 <li key={k} className="flex gap-2">
-                  <span className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+                  <span
+                    className="text-accent-500 mt-1.5 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500"
+                    aria-hidden="true"
+                  />
                   <span>{t(k)}</span>
                 </li>
               ))}

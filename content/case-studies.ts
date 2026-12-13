@@ -43,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
       headline: 'Digitized a 50-year-old factory, single-handed',
       role: 'Sole developer — end-to-end owner',
       situation:
-        "A 50-year metal-cladding and CNC manufacturer ran production and inventory on manual, disconnected processes. Business data lived in a Priority ERP on SQL Server, but the production data that existed was effectively trapped — there was no way to use it to actually run the floor. There was no engineering team; I was the only developer.",
+        'A 50-year metal-cladding and CNC manufacturer ran production and inventory on manual, disconnected processes. Business data lived in a Priority ERP on SQL Server, but the production data that existed was effectively trapped — there was no way to use it to actually run the floor. There was no engineering team; I was the only developer.',
       approach:
         'Over roughly 18 months I built a Priority-ERP-integrated Manufacturing Execution System as the sole engineer: a Next.js/React management app, a real-time Vue 3 shop-floor PWA (live station monitoring, offline support, full Hebrew/RTL for factory tablets), and typed Node/Express services over SQL Server. I led a full JavaScript → TypeScript modernization, integrated CNC sheet-nesting optimization with automated write-back into the ERP, and shipped supporting services — a Python/FastAPI OCR microservice and a React Native barcode-scanner app — plus end-to-end auth/RBAC and Docker + GitHub Actions CI/CD.',
       outcome:

@@ -52,6 +52,7 @@
   .link {
     @apply text-accent-600 dark:text-accent-400 underline-offset-4 transition-colors duration-200;
   }
+
   .link:hover {
     @apply underline;
   }
@@ -80,6 +81,7 @@
     @apply bg-background-paper border border-border-default rounded-xl shadow-card;
     @apply transition-all duration-200;
   }
+
   .card-hover {
     @apply hover:shadow-card-hover hover:border-border-accent;
   }
@@ -94,6 +96,7 @@
   .section {
     @apply py-10 md:py-14 lg:py-section-normal;
   }
+
   .section-tight {
     @apply py-6 md:py-8 lg:py-section-tight;
   }
@@ -102,6 +105,7 @@
   .container-content {
     @apply max-w-content mx-auto px-4 sm:px-6;
   }
+
   .container-wide {
     @apply max-w-wide mx-auto px-4 sm:px-6;
   }
@@ -116,6 +120,7 @@
 @layer components {
   .skeleton {
     @apply bg-background-secondary;
+
     background-image: linear-gradient(
       90deg,
       transparent 0%,
@@ -128,8 +133,13 @@
 }
 
 @keyframes skeleton-shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
 }
 
 /* Page transition on navigation (see components/PageTransition.tsx):
@@ -138,22 +148,30 @@
   --page-fade-out: 220ms;
   --page-fade-in: 380ms;
 }
+
 /* No size/position morph between pages: just the two fades. */
 ::view-transition-group(.page-fade) {
   animation: none;
 }
+
 ::view-transition-old(.page-fade) {
   animation: var(--page-fade-out) cubic-bezier(0.4, 0, 1, 1) both page-fade-out;
 }
+
 ::view-transition-new(.page-fade) {
   animation: var(--page-fade-in) cubic-bezier(0, 0, 0.2, 1) var(--page-fade-out) both page-fade-in;
 }
 
 @keyframes page-fade-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
+
 @keyframes page-fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 /* Back/Forward fallback: React skips View Transitions there */
@@ -162,8 +180,14 @@ html[data-nav='pop'] .page-enter {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
-  html[data-nav='pop'] .page-enter { animation: none; }
+  .skeleton {
+    animation: none;
+  }
+
+  html[data-nav='pop'] .page-enter {
+    animation: none;
+  }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
