@@ -18,12 +18,22 @@ export async function Contact({ locale }: { locale: string }) {
           <p>{t('reach')}</p>
         </div>
         {/* Each link sits beside its visible label in the same item, which gives it its
-            purpose in context (WCAG 2.4.4). Same tab: no target="_blank". */}
+            purpose in context (WCAG 2.4.4). The label also starts the link's name, so a
+            Tab user hears "WhatsApp +972…" and "Phone +972…", not the same number twice;
+            the visible text stays in the name (2.5.3). Same tab: no target="_blank". */}
         <ul className={styles.list}>
           {channels.map((key) => (
             <li key={key}>
-              <span className={styles.key}>{t(`${key}.label`)}</span>
-              <a href={contact[key]}>{t(`${key}.text`)}</a>
+              <span className={styles.key} id={`contact-${key}-label`}>
+                {t(`${key}.label`)}
+              </span>
+              <a
+                href={contact[key]}
+                id={`contact-${key}`}
+                aria-labelledby={`contact-${key}-label contact-${key}`}
+              >
+                {t(`${key}.text`)}
+              </a>
             </li>
           ))}
         </ul>

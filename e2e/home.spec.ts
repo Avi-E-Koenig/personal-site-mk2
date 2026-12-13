@@ -57,18 +57,18 @@ test('outbound links: case study, résumé and the five contact channels', async
   // OCR and AI pages aren't designed yet, so their cards have no link (phase 5 follow-up).
   await expect(page.getByRole('link', { name: 'How it works' })).toHaveCount(0)
 
+  // Each link's name starts with its visible key, so WhatsApp and Phone (same number) differ
+  // when tabbed to, and the visible text stays in the name (WCAG 2.5.3).
   const contact = page.getByRole('region', { name: "Let's connect" })
   const expected = [
-    ['owner@avi-koenig.dev', 'mailto:owner@avi-koenig.dev'],
-    ['in/avi-koenig', 'https://www.linkedin.com/in/avi-koenig/'],
-    ['Avi-E-Koenig', 'https://github.com/Avi-E-Koenig'],
+    ['Email owner@avi-koenig.dev', 'mailto:owner@avi-koenig.dev'],
+    ['LinkedIn in/avi-koenig', 'https://www.linkedin.com/in/avi-koenig/'],
+    ['GitHub Avi-E-Koenig', 'https://github.com/Avi-E-Koenig'],
+    ['WhatsApp +972 54-691-2072', 'https://wa.me/972546912072'],
+    ['Phone +972 54-691-2072', 'tel:+972546912072'],
   ] as const
   for (const [name, href] of expected) {
-    await expect(contact.getByRole('link', { name })).toHaveAttribute('href', href)
+    await expect(contact.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
   }
-  const phone = contact.getByRole('link', { name: '+972 54-691-2072' })
-  await expect(phone).toHaveCount(2)
-  await expect(phone.first()).toHaveAttribute('href', 'https://wa.me/972546912072')
-  await expect(phone.last()).toHaveAttribute('href', 'tel:+972546912072')
   await expect(contact.locator('a[target]')).toHaveCount(0)
 })
