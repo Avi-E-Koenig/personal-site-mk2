@@ -45,7 +45,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # Browsers are cached per Playwright version; system packages still install every run.
+      - id: pw-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw-version.outputs.version }}
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium firefox webkit
+      - if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium firefox webkit
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -55,11 +66,23 @@ jobs:
           retention-days: 14
 
   sweep:
-    name: Responsive sweep
+    name: Responsive sweep ${{ matrix.path }}
     runs-on: ubuntu-latest
     # Report-only until phase 1 (Avi, 2026-12-13): today's px breakpoints overflow at 20/32px text.
     # Phase 1 moves screens to em and removes this line so the sweep blocks.
     continue-on-error: true
+    # One job per page, in parallel: a page is ~45s of checks (6 engine setups x 20 sizes),
+    # so running them one after another took ~5 minutes.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { path: /, slug: home }
+          - { path: /services, slug: services }
+          - { path: /case-studies, slug: case-studies }
+          - { path: /mindset, slug: mindset }
+          - { path: /resume, slug: resume }
+          - { path: /contact, slug: contact }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -67,29 +90,36 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # Browsers are cached per Playwright version; system packages still install every run.
+      - id: pw-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw-version.outputs.version }}
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium firefox webkit
+      - if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium firefox webkit
       - run: npm run build
-      - name: Sweep every page
+      - name: Sweep ${{ matrix.path }}
+        env:
+          PAGE_PATH: ${{ matrix.path }}
         run: |
           npm run start -- --port 3100 &
           timeout 60 bash -c 'until curl -sf http://localhost:3100 >/dev/null; do sleep 1; done'
-          fail=0
-          for path in / /services /case-studies /mindset /resume /contact; do
-            echo "::group::sweep $path"
-            node scripts/sweep.mjs "http://localhost:3100$path" 'main > *' | tee sweep.log || true
-            echo "::endgroup::"
-            # Flags surface as PR annotations and in the run summary, even while report-only.
-            if ! grep -q '^No problems flagged' sweep.log; then
-              fail=1
-              echo "::warning title=Sweep $path::$(tail -1 sweep.log)"
-              { echo "### Sweep $path"; echo '```'; grep -E '^(chromium|webkit|firefox)|OVERFLOW|UNREACHABLE|OFFSCREEN|COVERED' sweep.log | sed -E 's/ h1=.*//'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-            fi
-          done
-          exit $fail
+          node scripts/sweep.mjs "http://localhost:3100$PAGE_PATH" 'main > *' | tee sweep.log || true
+          # Flags surface as PR annotations and in the run summary, even while report-only.
+          if ! grep -q '^No problems flagged' sweep.log; then
+            echo "::warning title=Sweep $PAGE_PATH::$(tail -1 sweep.log)"
+            { echo "### Sweep $PAGE_PATH"; echo '```'; grep -E '^(chromium|webkit|firefox)|OVERFLOW|UNREACHABLE|OFFSCREEN|COVERED' sweep.log | sed -E 's/ h1=.*//'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: sweep-screenshots
+          name: sweep-screenshots-${{ matrix.slug }}
           path: .shots/
           include-hidden-files: true # .shots/ is a dot folder; v4+ skips those by default
           retention-days: 14
