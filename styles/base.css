@@ -116,6 +116,14 @@ a:focus-visible {
   }
 }
 
+/* Under 20em of width (never at default text: 320px is 20em) the columns are narrow enough
+   that overflow-wrap splits words; hyphenate them properly instead (lang="en" is set). */
+@media (width < 20em) {
+  body {
+    hyphens: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
