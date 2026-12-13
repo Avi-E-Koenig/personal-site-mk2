@@ -26,8 +26,10 @@
     padding-block: 72px;
   }
 
+  /* never narrower than the longest word: at 1024px "Seconds" (72px) needs more than a
+     third, and the prototype's 1fr columns grow to fit it rather than break it */
   .metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
     gap: 0;
   }
 
