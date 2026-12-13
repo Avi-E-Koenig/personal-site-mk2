@@ -213,6 +213,61 @@
           "reportNote": "back to management"
         }
       }
+    },
+    "experience": {
+      "sheet": "Sheet 05   Experience",
+      "title": "Five roles since 2017",
+      "roles": {
+        "manufacturer": {
+          "dates": "2025 – Sep 2026",
+          "role": "Full-Stack Engineer & Technical Lead",
+          "org": "Metal-cladding and CNC manufacturer",
+          "line": "Business-critical systems, Priority ERP, factory operations, optimization, OCR, AI, infrastructure and technical leadership."
+        },
+        "flare": {
+          "dates": "2023 – 2024",
+          "role": "Backend Infrastructure Developer",
+          "org": "FLARE",
+          "line": "NestJS and GraphQL; direct NetSuite APIs; financial audit workflows for pre-IPO readiness, with Deloitte representatives."
+        },
+        "tictuk": {
+          "dates": "2021 – 2022",
+          "role": "Backend / Integrations Developer",
+          "org": "Tictuk",
+          "line": "Maintained Node.js and TypeScript services for sync, validation and data transfer, on MongoDB, Elasticsearch, Kafka and RabbitMQ."
+        },
+        "partner": {
+          "dates": "2020 – 2021",
+          "role": "Full-Stack Tech Lead",
+          "org": "Partner Telecom",
+          "line": "Modernization and developer enablement."
+        },
+        "eden": {
+          "dates": "2017 – 2020",
+          "role": "Full-Stack Developer",
+          "org": "Eden Internet Systems",
+          "line": "ERP dispatch and quoting workflows; legacy modernization."
+        }
+      },
+      "fit": {
+        "title": "Where I fit",
+        "integration": {
+          "title": "Integration",
+          "text": "ERPs, apps, databases and external services connected, with data that stays correct in both directions."
+        },
+        "backend": {
+          "title": "Backend",
+          "text": "TypeScript and Node.js services on database-heavy systems, built to be maintained by the next person."
+        },
+        "delivery": {
+          "title": "Implementation and delivery",
+          "text": "From requirements to daily use, working directly with management, providers and the people on the floor."
+        }
+      },
+      "stack": {
+        "label": "Stack.",
+        "text": "TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; Elasticsearch; Kafka, RabbitMQ; Docker, CI/CD; Priority ERP, NetSuite APIs; Claude and MCP."
+      }
     }
   },
   "notFound": {

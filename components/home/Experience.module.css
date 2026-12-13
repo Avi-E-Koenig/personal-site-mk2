@@ -1,0 +1,153 @@
+/* Ported from the prototype's experience strip and capabilities row. Small screens: each
+   role stacked. 900–1100px: three columns, the company under the role. From 1100px: four
+   columns. */
+
+.section {
+  composes: section ruled from '../../styles/layout.module.css';
+}
+
+.roles {
+  border-top: 1px solid var(--line);
+}
+
+.roles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  align-items: baseline;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.date {
+  composes: mono from '../../styles/type.module.css';
+  margin-block-end: 2px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.role {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.org {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.line {
+  margin-block-start: 4px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---- where I fit ---- */
+.caps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-block-start: 56px;
+}
+
+.capsTitle {
+  font: 600 1.25rem/1.3 var(--sans);
+}
+
+.fits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.fits li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+/* 1.33em on top is the browser's h4 default, which the prototype keeps; written out so it
+   doesn't depend on the browser */
+.fits h4 {
+  margin-block: 1.33em 6px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.fits p {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.stack {
+  max-width: 90ch;
+  margin-block-start: 40px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.stack b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (width > 56.25em) {
+  .roles li {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 3fr) minmax(0, 4.6fr);
+    grid-template-rows: auto 1fr;
+    gap: 2px 24px;
+    padding-block: 16px;
+  }
+
+  .date,
+  .line {
+    margin: 0;
+  }
+
+  .org {
+    grid-area: 2 / 2;
+  }
+
+  .line {
+    grid-area: 1 / 3 / 3;
+  }
+
+  .caps {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .capsTitle {
+    grid-column: 1 / 4;
+  }
+
+  .fits {
+    grid-column: 4 / 13;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stack {
+    grid-column: 4 / 13;
+  }
+}
+
+@media (width > 68.75em) {
+  .roles li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2.4fr) minmax(0, 4.6fr);
+    grid-template-rows: none;
+  }
+
+  .org {
+    grid-area: auto;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .line {
+    grid-area: auto;
+  }
+}
