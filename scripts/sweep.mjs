@@ -8,7 +8,8 @@
 // Text size comes from Firefox's default-font pref, never an injected html{font-size}: em media
 // queries ignore that, so it gives false results.
 // Flags: OVERFLOW (sideways scroll), UNREACHABLE (block above/left of the page), OFFSCREEN-RIGHT,
-// COVERED (something sits on top of a visible link/button). Exit 1 on any flag.
+// COVERED (something sits on top of a visible link/button; one kept off-screen until focused,
+// like a skip link, is focused first). Exit 1 on any flag.
 // Screenshots in .shots/: firefox-20 at every width, firefox-32 at 320/1280, chromium at short sizes.
 // The sweep doesn't judge looks: open the screenshots.
 import { chromium, firefox, webkit } from '@playwright/test'
@@ -81,11 +82,17 @@ for (const engine of engines) {
       if (rects.some((b) => b.top + scrollY < -1 || b.left + scrollX < -1))
         flags.push('UNREACHABLE')
       if (rects.some((b) => b.right > doc.clientWidth + 1)) flags.push('OFFSCREEN-RIGHT')
+      const offscreen = (b) =>
+        b.bottom < 0 || b.right < 0 || b.top > innerHeight || b.left > innerWidth
       const covered = [...document.querySelectorAll('a[href], button')].filter((e) => {
         if (getComputedStyle(e).visibility === 'hidden' || !e.getClientRects().length) return false
         e.scrollIntoView({ block: 'center', behavior: 'instant' })
+        // Positioned off-screen until focused (a skip link): check it where it appears.
+        const focusFirst = offscreen(e.getClientRects()[0])
+        if (focusFirst) e.focus()
         const box = e.getClientRects()[0] // first line box: a wrapped link has a hollow middle
         const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        if (focusFirst) e.blur()
         return !e.contains(hit)
       })
       scrollTo({ top: 0, behavior: 'instant' })

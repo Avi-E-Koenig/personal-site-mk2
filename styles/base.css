@@ -1,0 +1,123 @@
+/*
+ * Element defaults and type scale, ported from the prototype's base section. Mobile first:
+ * the base is the small-screen layout, and (width > 56.25em) adds the 900px+ layout in em
+ * so it follows the browser's text size. Big headings scale fluidly between the
+ * prototype's mobile and desktop sizes and stop there.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* 38px at 375px wide → 64px from 1200px (prototype mobile and desktop sizes) */
+h1 {
+  font-size: clamp(2.375rem, 1.636rem + 3.15vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* 30px at 375px → 40px from 1200px */
+h2 {
+  font-size: clamp(1.875rem, 1.591rem + 1.212vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+a {
+  color: var(--forest-ink);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* Hover thickens the underline; focus shows the same, plus the ring */
+a:hover,
+a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* Signal orange: 5.2:1 on paper (light), 6.2:1 (dark), and the band swaps in its own
+   --signal, so the ring passes 3:1 everywhere (ADR 0008). Never removed without a
+   replacement. */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (width > 56.25em) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  h1 {
+    line-height: 1.05;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

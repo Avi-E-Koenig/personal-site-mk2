@@ -1,6 +1,20 @@
 {
+  "shell": {
+    "skip": "Skip to content",
+    "brand": "Avi Koenig",
+    "navLabel": "Main",
+    "work": "Work",
+    "mindset": "Mindset",
+    "resume": "Résumé",
+    "contact": "Contact",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "footerName": "Avi Koenig",
+    "footerDomain": "avi-koenig.dev"
+  },
   "home": {
-    "metaTitle": "Avi Koenig",
+    "metaTitle": "Avi Koenig, Backend & Integration Engineer",
+    "metaDescription": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
     "heading": "Avi Koenig"
   },
   "notFound": {

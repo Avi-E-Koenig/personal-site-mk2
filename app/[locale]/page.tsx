@@ -1,22 +1,26 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import styles from '../page.module.css'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'home' })
-  return { title: t('metaTitle') }
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    alternates: { canonical: '/' },
+  }
 }
 
-// Empty page for the tooling phase: one landmark and one h1, so the e2e and axe suites
-// have something real to check. Phase 2 builds the Home page here.
+// Placeholder until phase 2 builds the Home sections here: one h1 inside the shell.
 export default async function Home({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'home' })
 
   return (
-    <main>
+    <div className={styles.page}>
       <h1>{t('heading')}</h1>
-    </main>
+    </div>
   )
 }

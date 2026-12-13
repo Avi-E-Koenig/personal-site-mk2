@@ -1,0 +1,99 @@
+/* Ported from the prototype's header. Small screens: name and toggle on the first row, the
+   nav as a full-width second row. From 900px (56.25em): one row, nav pushed to the end. */
+
+.head {
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar {
+  composes: wrap from '../../styles/layout.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+
+.brand {
+  padding-block: 14px;
+  color: var(--ink);
+  font: 600 1rem/1 var(--sans);
+  text-decoration: none;
+}
+
+.nav {
+  order: 3;
+  width: 100%;
+  margin-inline: -8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.navList {
+  display: flex;
+  flex-wrap: wrap; /* large browser text on a narrow screen: a second row, not overflow */
+  justify-content: space-between;
+}
+
+.navList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--ink);
+  font: 500 0.9375rem/1 var(--sans);
+  text-decoration: none;
+}
+
+.navList a:hover,
+.navList a:focus-visible {
+  color: var(--forest-ink);
+}
+
+.navList a[aria-current='page'] {
+  color: var(--forest-ink);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.5em;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+@media (width > 56.25em) {
+  .bar {
+    flex-wrap: nowrap;
+    gap: 32px;
+    min-height: 64px;
+    padding-block: 0;
+  }
+
+  .nav {
+    order: 0;
+    width: auto;
+    margin-inline: auto 0;
+    border-top: 0;
+  }
+
+  .navList {
+    gap: 4px;
+  }
+
+  .navList a {
+    padding-inline: 8px;
+  }
+
+  .tools {
+    margin-inline-start: 0;
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+@media (width > 68.75em) {
+  .navList a {
+    padding-inline: 10px;
+  }
+}

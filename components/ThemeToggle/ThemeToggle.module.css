@@ -1,0 +1,24 @@
+/* 44×44px target (our bar, above WCAG's 24px) */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Hover and keyboard focus give the same cue */
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--forest-ink);
+}
+
+/* `hidden` must win over display: inline-flex above */
+.toggle[hidden] {
+  display: none;
+}

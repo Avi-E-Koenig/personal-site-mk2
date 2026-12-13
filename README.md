@@ -15,16 +15,17 @@ Next.js 16 (App Router, static prerendering), React 19.2, TypeScript strict, nex
 
 Node 24 (`.nvmrc`). `npm ci` also installs the pre-push hook.
 
-| Command                                                    | What it does                                                     |
-| ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| `npm run dev`                                              | dev server                                                       |
-| `npm run build && npm start`                               | production build and server (what every check runs against)      |
-| `npm run lint` / `lint:css` / `typecheck` / `format:check` | ESLint, Stylelint, `tsc`, Prettier                               |
-| `npm test`                                                 | Vitest unit tests                                                |
-| `npm run test:e2e`                                         | Playwright journeys (3 engines), security headers, axe per theme |
-| `node scripts/sweep.mjs <url> 'main > *'`                  | responsive sweep: widths, short screens, zoom, browser text size |
-| `node scripts/axe.mjs <url> [--theme=dark] [--click=…]`    | axe on one page in one state                                     |
-| `node scripts/figma-diff.mjs <base-url>`                   | pixel diff against the prototype (same route, width, theme)      |
-| `node scripts/commit-audit.mjs`                            | commit check: one concern, scope, "why" body                     |
+| Command                                                    | What it does                                                                                           |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                                              | dev server                                                                                             |
+| `npm run build && npm start`                               | production build and server (what every check runs against)                                            |
+| `npm run lint` / `lint:css` / `typecheck` / `format:check` | ESLint, Stylelint, `tsc`, Prettier                                                                     |
+| `npm test`                                                 | Vitest unit tests                                                                                      |
+| `npm run test:e2e`                                         | Playwright journeys (3 engines), security headers, axe per theme                                       |
+| `node scripts/sweep.mjs <url> 'main > *'`                  | responsive sweep: widths, short screens, zoom, browser text size                                       |
+| `node scripts/axe.mjs <url> [--theme=dark] [--click=…]`    | axe on one page in one state                                                                           |
+| `node scripts/figma-diff.mjs <base-url>`                   | pixel diff against the prototype (same route, width, theme)                                            |
+| `node scripts/contrast.mjs`                                | contrast of the token pairs, both themes ([ADR 0008](docs/adr/0008-foundations-tokens-theme-shell.md)) |
+| `node scripts/commit-audit.mjs`                            | commit check: one concern, scope, "why" body                                                           |
 
 What runs where (pre-push, CI) and why: [ADR 0006](docs/adr/0006-rebuild-tooling.md).

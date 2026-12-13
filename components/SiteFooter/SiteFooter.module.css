@@ -1,0 +1,29 @@
+.foot {
+  padding-block: 24px;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.bar {
+  composes: wrap from '../../styles/layout.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Metadata stays at 15px on small screens (design-review-v3 P2), 12.5px from 900px */
+.mono {
+  font-family: var(--mono);
+}
+
+@media (width > 56.25em) {
+  .foot {
+    font-size: 0.875rem;
+  }
+
+  .mono {
+    font-size: 0.7813rem;
+  }
+}
