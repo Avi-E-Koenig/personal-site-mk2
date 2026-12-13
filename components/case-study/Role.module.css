@@ -1,0 +1,60 @@
+/* Ported from the prototype's .role-grid, .role-box and .role-text. Small screens: the box,
+   then the team text. From 900px: box in columns 1–5, text in 7–11. */
+
+.section {
+  composes: section ruled from '../../styles/layout.module.css';
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.box {
+  padding: 20px 24px 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.box h2 {
+  margin-block-end: 12px;
+  font-size: 1.875rem;
+}
+
+.box li {
+  padding-block: 8px;
+  border-top: 1px solid var(--rule);
+  font-weight: 500;
+  break-inside: avoid;
+}
+
+.text h3 {
+  margin-block-end: 8px;
+}
+
+.text p {
+  max-width: 56ch;
+  color: var(--soft);
+}
+
+@media (width > 56.25em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .box {
+    grid-column: 1 / 6;
+  }
+
+  .box ul {
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .text {
+    grid-column: 7 / 12;
+    padding-block-start: 20px;
+  }
+}
