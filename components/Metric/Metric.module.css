@@ -33,6 +33,15 @@
   margin-block-start: 6px;
 }
 
+/* the prototype's .cs-metrics .num: 40px below 900px. At large text sizes on a narrow screen
+   it is capped by the screen width instead, and may break after the en dash, never inside a
+   number (the base overflow-wrap and hyphens would split "20,000"). */
+.long {
+  font-size: min(2.5rem, 12.5vw);
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
 @media (width > 56.25em) {
   .value {
     font-size: 4.5rem;

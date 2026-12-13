@@ -10,6 +10,8 @@ type Props = {
   /** how the number is known ("measured", "approximate"…). Required: no bare numbers
    *  (spec #33, user story 8). */
   qualifier: string
+  /** a long number ("₪20,000–30,000"): set smaller on small screens so it fits the line */
+  long?: boolean
 }
 
 /**
@@ -17,11 +19,11 @@ type Props = {
  * details. The number shows first (CSS order), but reads after its label, so a screen
  * reader hears "less material waste…, 12–17%, … measured".
  */
-export function Metric({ value, label, detail, qualifier }: Props) {
+export function Metric({ value, label, detail, qualifier, long }: Props) {
   return (
     <div className={styles.metric}>
       <dt className={styles.label}>{label}</dt>
-      <dd className={styles.value}>{value}</dd>
+      <dd className={`${styles.value} ${long ? styles.long : ''}`}>{value}</dd>
       <dd className={styles.detail}>
         {detail}
         <span className={styles.qualifier}>{qualifier}</span>
