@@ -47,6 +47,14 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  async redirects() {
+    // Hebrew was removed (ADR 0005). Old /he links land on the English page instead of a 404.
+    // permanent: true answers 308, which keeps the method and tells crawlers the move is final.
+    return [
+      { source: '/he', destination: '/', permanent: true },
+      { source: '/he/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
   async rewrites() {
     return {
       // beforeFiles so this wins even if a static /public/resume.pdf ever reappears.

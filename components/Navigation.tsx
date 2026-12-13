@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import LanguageSwitcher from './LanguageSwitcher'
 import ThemeSwitcher from './ThemeSwitcher'
 import { cn } from '@/lib/utils/cn'
 
@@ -71,7 +70,6 @@ export default function Navigation() {
           {/* Controls */}
           <div className="flex items-center gap-1 sm:gap-2">
             <ThemeSwitcher />
-            <LanguageSwitcher />
 
             {/* Hamburger (mobile) */}
             <button

@@ -44,7 +44,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   return (
-    <html lang={locale} dir={locale === 'he' ? 'rtl' : 'ltr'} suppressHydrationWarning>
+    <html lang={locale} dir="ltr" suppressHydrationWarning>
       <body className={`${inter.variable} ${heebo.variable} font-sans`}>
         <NextIntlClientProvider>
           <Providers>

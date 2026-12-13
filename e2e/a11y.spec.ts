@@ -8,19 +8,7 @@ const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 
 // Known violations on today's site, waived by rule + exact node so nothing else slips through.
 // Each entry names the phase that removes it; delete the entry in that phase.
-const knownIssues: { rule: string; target: string; until: string }[] = [
-  // EN/HE switcher: visible "EN"/"HE" isn't part of "Switch to English/Hebrew" (WCAG 2.5.3).
-  {
-    rule: 'label-content-name-mismatch',
-    target: 'button[aria-current="true"]',
-    until: 'phase 0 (Hebrew removal)',
-  },
-  {
-    rule: 'label-content-name-mismatch',
-    target: 'button[aria-label="Switch to Hebrew"]',
-    until: 'phase 0 (Hebrew removal)',
-  },
-]
+const knownIssues: { rule: string; target: string; until: string }[] = []
 const isKnown = (rule: string, target: string) =>
   knownIssues.some((k) => k.rule === rule && k.target === target)
 
