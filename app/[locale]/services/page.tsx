@@ -5,7 +5,7 @@ import ContactLinks from '@/components/ContactLinks'
 import SectionHeadingMarker from '@/components/SectionHeadingMarker'
 import { localizedCaseStudies } from '@/content/case-studies'
 import {
-  localizedServices,
+  services,
   offeringCaseStudySlugs,
   offeringOrder,
   type TitledText,
@@ -19,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'services' })
-  const content = localizedServices(locale)
+  const content = services
   const title = `${t('metaTitle')} - Avi Koenig`
   const description = content.lead
 
@@ -79,7 +79,7 @@ export default async function Services({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'services' })
-  const content = localizedServices(locale)
+  const content = services
   const caseStudyHeadlines = new Map(
     localizedCaseStudies(locale).map((cs) => [cs.slug, cs.headline]),
   )
