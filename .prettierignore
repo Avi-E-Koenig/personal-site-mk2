@@ -1,0 +1,11 @@
+# Design reference: kept byte-identical to the approved prototype and reviews
+design/
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.shots/
+.frames/
+package-lock.json
+next-env.d.ts
