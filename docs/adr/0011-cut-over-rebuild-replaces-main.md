@@ -26,7 +26,7 @@ Rejected:
 
 ## Follow-up: the rebuild cleanup
 
-Once the cutover PR is merged:
+Done after the cutover (#47, merge commit 4ab5b15, 2026-12-13):
 
 - drop `rebuild` from `pr-checks.yml`'s branches
 - remove the commit-audit skip
