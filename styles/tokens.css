@@ -29,8 +29,10 @@
   --band-rule: #2b3d35;
   --band-link: #8ecbaf;
 
-  /* next/font sets --font-* on <html>; the named fallbacks cover a failed font load */
-  --serif: var(--font-serif), 'Times New Roman', serif;
+  /* next/font sets --font-* on <html>; the named fallbacks cover a failed font load. The
+     serif's Latin Extended face comes first: it covers only its own range (₪), so Latin text
+     passes through to the preloaded Latin face (app/fonts.ts). */
+  --serif: var(--font-serif-ext), var(--font-serif), 'Times New Roman', serif;
   --sans: var(--font-sans), arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
 
