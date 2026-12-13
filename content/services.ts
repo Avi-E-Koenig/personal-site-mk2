@@ -92,7 +92,7 @@ export const services: { en: ServicesLocaleContent; he: ServicesLocaleContent } 
         ],
         delivered: [
           "For about 18 months I've led development of a manufacturer's custom software platform: management apps, production tools, backend services and Priority ERP integrations. Staff across the company use it every day, from management to production.",
-          '3,100+ commits across 13 repositories and about 20 production modules, released through a staging → production pipeline. That\'s part of 10,000+ GitHub contributions since 2019, most of them in private client repositories. I own it from requirements and architecture through deployment and live support.',
+          "3,100+ commits across 13 repositories and about 20 production modules, released through a staging → production pipeline. That's part of 10,000+ GitHub contributions since 2019, most of them in private client repositories. I own it from requirements and architecture through deployment and live support.",
         ],
       },
       ai: {
@@ -270,7 +270,7 @@ export const services: { en: ServicesLocaleContent; he: ServicesLocaleContent } 
       ai: {
         title: 'עוזר AI מעל נתוני העסק',
         description: [
-          'אני יכול להוסיף למערכות שלכם עוזר צ\'אט. המנהלים שואלים בשפה טבעית על נתוני ה-ERP ומסדי הנתונים ומורידים דוחות עם גרפים, בלי לחכות למפתח.',
+          "אני יכול להוסיף למערכות שלכם עוזר צ'אט. המנהלים שואלים בשפה טבעית על נתוני ה-ERP ומסדי הנתונים ומורידים דוחות עם גרפים, בלי לחכות למפתח.",
         ],
         delivered: [
           'העליתי ל-Production עוזר כזה, מבוסס Claude ו-MCP, בתוך אפליקציה עסקית. הגישה לנתונים היא לקריאה בלבד, ההרשאות מבוססות תפקידים, וכל שאילתה נרשמת ב-audit log.',
@@ -328,7 +328,7 @@ export const services: { en: ServicesLocaleContent; he: ServicesLocaleContent } 
         },
         {
           title: 'זהירות עם נתוני Production',
-          text: 'אבחון נעשה בקריאה בלבד, כתיבת נתונים מתבצעת רק דרך קוד שעבר Code Review אנושי, ושום דבר לא עולה ל-Production בלי אישור. פיצ\'רים חדשים ומסוכנים עולים כבויים ומופעלים באופן מכוון, כך שטעות בהגדרות לא יכולה להפעיל אותם בטעות.',
+          text: "אבחון נעשה בקריאה בלבד, כתיבת נתונים מתבצעת רק דרך קוד שעבר Code Review אנושי, ושום דבר לא עולה ל-Production בלי אישור. פיצ'רים חדשים ומסוכנים עולים כבויים ומופעלים באופן מכוון, כך שטעות בהגדרות לא יכולה להפעיל אותם בטעות.",
         },
         {
           title: 'החלטות מתועדות',

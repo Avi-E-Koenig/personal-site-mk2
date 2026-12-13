@@ -46,7 +46,10 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-2 text-text-secondary">
       {items.map((item) => (
         <li key={item} className="flex gap-2">
-          <span className="mt-2 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+          <span
+            className="mt-2 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500"
+            aria-hidden="true"
+          />
           <span>{item}</span>
         </li>
       ))}
@@ -59,7 +62,10 @@ function TitledList({ items }: { items: TitledText[] }) {
     <ul className="space-y-3 text-text-secondary">
       {items.map((item) => (
         <li key={item.title} className="flex gap-2">
-          <span className="mt-2 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+          <span
+            className="mt-2 shrink-0 h-1.5 w-1.5 rounded-full bg-accent-500"
+            aria-hidden="true"
+          />
           <span>
             <strong className="text-text-primary font-semibold">{item.title}:</strong> {item.text}
           </span>
@@ -69,17 +75,13 @@ function TitledList({ items }: { items: TitledText[] }) {
   )
 }
 
-export default async function Services({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function Services({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'services' })
   const content = localizedServices(locale)
   const caseStudyHeadlines = new Map(
-    localizedCaseStudies(locale).map((cs) => [cs.slug, cs.headline])
+    localizedCaseStudies(locale).map((cs) => [cs.slug, cs.headline]),
   )
 
   return (
@@ -132,7 +134,10 @@ export default async function Services({
                         <ul className="mt-3 space-y-1">
                           {slugs.map((slug) => (
                             <li key={slug}>
-                              <Link href={`/case-studies#${slug}`} className="link text-sm font-medium">
+                              <Link
+                                href={`/case-studies#${slug}`}
+                                className="link text-sm font-medium"
+                              >
                                 {t('caseStudyLink')}: {caseStudyHeadlines.get(slug)} →
                               </Link>
                             </li>
@@ -148,7 +153,10 @@ export default async function Services({
                           <dd>{t('moduleWhat')}</dd>
                         </div>
                         {content.modules.map((m) => (
-                          <div key={m.title} className="grid gap-1 md:grid-cols-[13rem_1fr] md:gap-4 py-3">
+                          <div
+                            key={m.title}
+                            className="grid gap-1 md:grid-cols-[13rem_1fr] md:gap-4 py-3"
+                          >
                             <dt className="font-semibold text-text-primary">{m.title}</dt>
                             <dd className="text-sm text-text-secondary">{m.text}</dd>
                           </div>
@@ -164,19 +172,25 @@ export default async function Services({
           <section className="card p-5 sm:p-7">
             <SectionHeading>{t('howIWork')}</SectionHeading>
             <p className="text-lg text-text-primary font-medium mb-3">{content.howIWork.lead}</p>
-            <p className="text-base text-text-secondary leading-relaxed mb-4">{content.howIWork.body}</p>
+            <p className="text-base text-text-secondary leading-relaxed mb-4">
+              {content.howIWork.body}
+            </p>
             <TitledList items={content.howIWork.points} />
           </section>
 
           <section className="card p-5 sm:p-7">
             <SectionHeading>{t('cicd')}</SectionHeading>
-            <p className="text-base text-text-secondary leading-relaxed mb-4">{content.cicd.lead}</p>
+            <p className="text-base text-text-secondary leading-relaxed mb-4">
+              {content.cicd.lead}
+            </p>
             <TitledList items={content.cicd.points} />
           </section>
 
           <section className="card p-5 sm:p-7">
             <SectionHeading>{t('monitoring')}</SectionHeading>
-            <p className="text-base text-text-secondary leading-relaxed mb-4">{content.monitoring.lead}</p>
+            <p className="text-base text-text-secondary leading-relaxed mb-4">
+              {content.monitoring.lead}
+            </p>
             <TitledList items={content.monitoring.points} />
           </section>
 

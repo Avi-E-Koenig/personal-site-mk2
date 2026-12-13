@@ -22,8 +22,8 @@ npm run lint    # ESLint (next core-web-vitals + typescript)
 
 ### Environment
 
-| Variable | Purpose | Default |
-|---|---|---|
+| Variable               | Purpose                                                    | Default                |
+| ---------------------- | ---------------------------------------------------------- | ---------------------- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical base URL for metadata, hreflang, sitemap, robots | `https://koenig.co.il` |
 
 Production also sets it explicitly; previews and local builds use the default.
