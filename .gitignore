@@ -26,3 +26,6 @@ next-env.d.ts
 *:Zone.Identifier
 *.pem
 npm-debug.log*
+
+# written by next dev (Next 16.4+): agent rules pointing at the bundled docs
+AGENTS.md
