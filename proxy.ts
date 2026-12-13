@@ -1,32 +1,28 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextResponse, type NextRequest } from 'next/server'
 import { routing } from './i18n/routing'
+import { resolveRedirect } from './lib/redirects'
 
 // next-intl's middleware maps unprefixed URLs to the default locale ('/' → [locale]=en).
 const intl = createMiddleware(routing)
 
-// The old site's locale prefixes, in any case (next-intl would otherwise answer /EN with a
-// 307 of its own). Hebrew is gone and English is unprefixed, so both lead to the English page
-// at the same path (spec #33, story 19).
-const legacyPrefix = /^\/(?:en|he)(?=\/|$)/i
-
 /**
- * Next 16 calls middleware "proxy". Every redirect a visitor can meet is a single 308 here:
- * the legacy /en and /he prefixes, and a trailing slash. next.config.ts turns off Next's own
- * trailing-slash redirect (skipTrailingSlashRedirect), because it runs first and would chain
- * with these: /en/ → /en → /.
+ * Next 16 calls middleware "proxy". Every redirect a visitor can meet is a single hop, decided
+ * by resolveRedirect (lib/redirects.ts, ADR 0010): the legacy /en and /he prefixes, a trailing
+ * slash, and the old site's routes. next.config.ts turns off Next's own trailing-slash redirect
+ * (skipTrailingSlashRedirect), because it runs first and would chain with these: /en/ → /en → /.
  */
 export default function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl
   // Repeated slashes never get here: Next's server answers /en//x with its own 308 to /en/x
   // first (next/dist/server/base-server.js), so that rare form takes two hops.
-  const target = pathname.replace(legacyPrefix, '').replace(/\/+$/, '') || '/'
+  const redirect = resolveRedirect(request.nextUrl.pathname)
 
-  if (target !== pathname) {
+  if (redirect) {
     // a plain URL: NextURL (request.nextUrl) puts the request's trailing slash back on output
     const url = new URL(request.url)
-    url.pathname = target
-    return NextResponse.redirect(url, 308)
+    url.pathname = redirect.pathname
+    url.hash = redirect.hash
+    return NextResponse.redirect(url, redirect.status)
   }
   return intl(request)
 }
