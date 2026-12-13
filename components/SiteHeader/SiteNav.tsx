@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useSelectedLayoutSegment } from 'next/navigation'
 import styles from './SiteHeader.module.css'
 
 type Props = {
@@ -11,13 +11,15 @@ type Props = {
 
 /**
  * Main navigation. Work, Mindset and Contact are sections of Home; Résumé is the PDF
- * (served from phase 4). Work is the current page on any case study.
+ * (app/resume.pdf). Work is the current page on any case study.
  * Plain next/link is enough with one unprefixed locale; a second locale would switch these
  * to next-intl's locale-aware Link (ADR 0007).
  */
 export function SiteNav({ label, items }: Props) {
-  const pathname = usePathname()
-  const onCaseStudy = pathname.startsWith('/case-studies')
+  // The first route segment under the [locale] layout, which renders this nav. Not
+  // usePathname(): next-intl rewrites '/case-studies/…' to '/en/case-studies/…' internally,
+  // and the prerendered page sees that path.
+  const onCaseStudy = useSelectedLayoutSegment() === 'case-studies'
 
   return (
     <nav className={styles.nav} aria-label={label}>
