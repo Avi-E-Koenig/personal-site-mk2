@@ -21,7 +21,11 @@ export async function SystemMap({ locale }: { locale: string }) {
     // caption list below carries every connection as text.
     <figure className={styles.map}>
       <figcaption className={styles.title}>{t('title')}</figcaption>
-      <svg className={styles.svg} viewBox="0 0 600 470" role="img" aria-label={t('svgLabel')}>
+      {/* A group, not an img: an img's children are hidden, and the nodes must be reachable.
+          Each node is a graphics-symbol (an image to screen readers) named by its box and
+          described by its caption items; the edges are drawing only, since the captions
+          already say every connection in words. */}
+      <svg className={styles.svg} viewBox="0 0 600 470" role="group" aria-label={t('svgLabel')}>
         <defs>
           <marker
             id="map-arrow"
@@ -34,9 +38,20 @@ export async function SystemMap({ locale }: { locale: string }) {
           >
             <path d="M0,1.5 L9,5 L0,8.5 z" className={styles.arrow} />
           </marker>
+          <marker
+            id="map-arrow-lit"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0,1.5 L9,5 L0,8.5 z" className={styles.arrowLit} />
+          </marker>
         </defs>
         {edges.map((e) => (
-          <g key={e.node} className={styles.edge}>
+          <g key={e.node} className={styles.edge} data-e={e.ends} aria-hidden="true">
             <path d={e.d} className={e.oneWay ? styles.oneWay : undefined} />
             {e.label.lines.map((line, i) => (
               <text
@@ -52,7 +67,25 @@ export async function SystemMap({ locale }: { locale: string }) {
           </g>
         ))}
         {nodes.map(({ rect: { x, y, w, h }, ...n }) => (
-          <g key={n.id} className={`${styles.node} ${kindClass[n.kind]}`}>
+          <g
+            key={n.id}
+            className={`${styles.node} ${kindClass[n.kind]}`}
+            data-n={n.id}
+            tabIndex={0}
+            role="graphics-symbol"
+            aria-label={n.name}
+            aria-describedby={n.describedBy.join(' ')}
+          >
+            {/* the focus ring: drawn 6 units outside the box, on the surface, so it keeps its
+                contrast next to the hub's forest fill too */}
+            <rect
+              className={styles.ring}
+              x={x - 6}
+              y={y - 6}
+              width={w + 12}
+              height={h + 12}
+              rx="5"
+            />
             <rect x={x} y={y} width={w} height={h} rx="2" />
             <text className={styles.nodeName} x={x + 14} y={y + (n.kind === 'hub' ? 30 : 26)}>
               {n.name}
@@ -81,7 +114,7 @@ export async function SystemMap({ locale }: { locale: string }) {
 
       <ul className={styles.captions}>
         {captions.map((c) => (
-          <li key={c.id} id={c.id}>
+          <li key={c.id} id={c.id} data-e={c.ends}>
             <b>{c.title}</b> {c.text}
           </li>
         ))}
