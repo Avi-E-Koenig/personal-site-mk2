@@ -3,7 +3,8 @@
 //   node ~/workspace/frontend-mentor/scripts/screen-reader.mjs http://localhost:3402/ \
 //     scripts/screen-reader-flows/journeys.mjs
 // Checks: the skip link, the theme toggle naming its action, the case-study link, the new page's
-// title and h1 after a client-side navigation, the breadcrumb's current page, and the way back.
+// title and h1 after a client-side navigation, focus back on the link after browser Back, the
+// breadcrumb's current page, and the way back.
 export default [
   { name: 'home', goto: './' },
   { name: 'skip link', keys: 'Tab', says: ['Skip to content', 'link'] },
@@ -25,7 +26,10 @@ export default [
     says: ['Cutting optimization on the factory floor'],
   },
   { name: 'next stop after the heading', keys: 'Tab', says: ['Back to work', 'link'] },
-  { name: 'browser back', back: true, says: ['Avi Koenig'] },
+  // Back returns focus to the link the visitor left by (#43), so Tab carries on from there
+  { name: 'browser back', back: true, says: ['Read the case study', 'link', 'Avi Koenig'] },
+  // from the featured card's link to the next one, the More work card's: not back to the top
+  { name: 'next stop after back', keys: 'Tab', says: ['Read the case study', 'link'] },
   { name: 'case study again', goto: './case-studies/cutting-optimization' },
   // skip, logo, nav (4), toggle, then the breadcrumb
   {

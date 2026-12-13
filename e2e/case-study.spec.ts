@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 // The cutting case study as a reader meets it, and the trip there from Home and back.
 
@@ -80,4 +80,61 @@ test('Home → case study → back to work, focus following each step', async ({
   const work = page.locator('#work')
   await expect(work).toBeFocused()
   await expect(work).toBeInViewport()
+})
+
+// Back and Forward return focus to the link the visitor left by (#43), with its ring: the
+// next Tab carries on from there instead of from the top of the page.
+const caseLinks = (page: Page) => page.locator(`main a[href="${path}"]`)
+const expectRingOn = async (link: Locator) => {
+  await expect(link).toBeFocused()
+  expect(await link.evaluate((a) => a.matches(':focus-visible'))).toBe(true)
+  await expect(link).toBeInViewport()
+}
+
+test('Back returns focus to the second of two links to the same page', async ({ page }) => {
+  await page.goto('/')
+  await expect(caseLinks(page)).toHaveCount(2)
+  await caseLinks(page).nth(1).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+
+  await page.goBack()
+  await expectRingOn(caseLinks(page).nth(1))
+})
+
+test('Back returns focus to a link followed with Enter', async ({ page }) => {
+  await page.goto('/')
+  await caseLinks(page).first().focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+
+  await page.goBack()
+  await expectRingOn(caseLinks(page).first())
+})
+
+test('Forward returns focus too, on each page of the way', async ({ page }) => {
+  await page.goto('/')
+  await caseLinks(page).first().click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  const backToWork = page.getByRole('link', { name: 'Back to work' })
+  await backToWork.click()
+  await expect(page.locator('#work')).toBeFocused()
+
+  await page.goBack() // to the case study
+  await expectRingOn(backToWork)
+  await page.goBack() // to Home
+  await expectRingOn(caseLinks(page).first())
+  await page.goForward() // to the case study again
+  await expectRingOn(backToWork)
+})
+
+test('Back falls back to the h1 when the remembered link is gone', async ({ page }) => {
+  await page.goto('/')
+  await caseLinks(page).first().click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  await page.evaluate(() =>
+    sessionStorage.setItem('route-focus:/', JSON.stringify({ href: `${origin}/gone`, index: 0 })),
+  )
+
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
 })
