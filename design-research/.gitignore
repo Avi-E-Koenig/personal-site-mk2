@@ -1,9 +1,0 @@
-# The repo is public. These show other people's sites and a third-party Figma file: keep them local.
-screenshots/devjoys/
-screenshots/figma/
-screenshots/magnusmanske/
-screenshots/paduraru/
-screenshots/serhatdundar/
-
-# Captures are large (~55 MB) and re-creatable from the prototypes with scripts/capture.mjs.
-screenshots/
