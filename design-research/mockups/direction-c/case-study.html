@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitized a 50-year-old factory, single-handed | Avi Koenig</title>
+<script>
+/* Theme choice and first-load cut, set before first paint. Without JS: OS theme, static drawing. */
+(function(h){try{var s=localStorage.getItem('c-theme')}catch(e){}
+h.classList.add(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+try{if(!sessionStorage.getItem('c-cut')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){h.classList.add('cut');setTimeout(function(){h.classList.remove('cut')},2400)}sessionStorage.setItem('c-cut','1')}catch(e){}})(document.documentElement)
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans:wght@400..700&family=Saira:wdth,wght@50..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="brand" href="index.html"><bdi dir="ltr">avi-koenig.dev</bdi></a>
+  <nav class="nav-wide" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="https://avi-koenig.dev/case-studies" aria-current="page">Case Studies</a></li><li><a href="https://avi-koenig.dev/services">Services</a></li><li><a href="https://avi-koenig.dev/mindset">Mindset</a></li><li><a href="https://avi-koenig.dev/resume">Resume</a></li><li><a href="https://avi-koenig.dev/contact">Contact</a></li></ul></nav>
+  <div class="tools">
+    <a class="lang" href="https://avi-koenig.dev/he/case-studies#factory-mes" lang="he" hreflang="he">עברית</a>
+    <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="https://avi-koenig.dev/case-studies" aria-current="page">Case Studies</a></li><li><a href="https://avi-koenig.dev/services">Services</a></li><li><a href="https://avi-koenig.dev/mindset">Mindset</a></li><li><a href="https://avi-koenig.dev/resume">Resume</a></li><li><a href="https://avi-koenig.dev/contact">Contact</a></li></ul></nav></details>
+  </div>
+</header>
+<main id="main" class="case">
+<article>
+<header class="case-head wrap">
+  <div>
+    <p class="crumb"><a href="https://avi-koenig.dev/case-studies">Case Studies</a></p>
+    <h1>Digitized a 50-year-old factory, single-handed</h1>
+    <p class="lead">Sole developer, end-to-end owner</p>
+  </div>
+  <div class="figure">
+    <p class="dim"><span>~18 months</span></p>
+    <p class="dim v"><span>~50 people</span></p>
+    <svg viewBox="584 12 700 550" aria-hidden="true" focusable="false"><path class="face" fill-rule="evenodd" d="M586,14H1238L1282,58V372H1150V322H1010V372H930V530A30,30 0 0 1 900,560H646L586,500Z M1016,66H1232A16,16 0 0 1 1248,82V274A16,16 0 0 1 1232,290H1016A16,16 0 0 1 1000,274V82A16,16 0 0 1 1016,66Z"/><path class="hole" d="M1249,66a7,7 0 1,0 14,0a7,7 0 1,0 -14,0ZM605,40a7,7 0 1,0 14,0a7,7 0 1,0 -14,0ZM1249,346a7,7 0 1,0 14,0a7,7 0 1,0 -14,0ZM897,534a7,7 0 1,0 14,0a7,7 0 1,0 -14,0ZM657,534a7,7 0 1,0 14,0a7,7 0 1,0 -14,0ZM1172,339h48a7,7 0 0,1 0,14h-48a7,7 0 0,1 0,-14Z"/><path class="edge" d="M586,14H1238L1282,58V372H1150V322H1010V372H930V530A30,30 0 0 1 900,560H646L586,500Z M1016,66H1232A16,16 0 0 1 1248,82V274A16,16 0 0 1 1232,290H1016A16,16 0 0 1 1000,274V82A16,16 0 0 1 1016,66Z"/></svg>
+    <!-- NEW COPY: owner to approve --><p class="in"><strong>1 system of record</strong><span>for production and inventory</span></p>
+  </div>
+</header>
+<div class="prose wrap">
+  <section aria-labelledby="s"><h2 id="s">Situation</h2><div>
+    <p>A 50-year metal-cladding and CNC manufacturer ran production and inventory on manual, disconnected processes. Business data lived in a Priority ERP on SQL Server, but the production data that existed was effectively trapped: there was no way to use it to actually run the floor.</p>
+    <p>There was no engineering team; I was the only developer.</p></div></section>
+  <section aria-labelledby="a"><h2 id="a">Approach</h2><div>
+    <p>Over roughly 18 months I built a Priority-ERP-integrated Manufacturing Execution System as the sole engineer:</p>
+    <ul>
+      <li>A Next.js/React management app</li>
+      <li>A real-time Vue 3 shop-floor PWA: live station monitoring, offline support, full Hebrew/RTL for factory tablets</li>
+      <li>Typed Node/Express services over SQL Server</li>
+      <li>Supporting services: a Python/FastAPI OCR microservice and a React Native barcode-scanner app</li>
+      <li>End-to-end auth/RBAC and Docker + GitHub Actions CI/CD</li>
+    </ul>
+    <p>I led a full JavaScript to TypeScript modernization.</p>
+    <p class="key">I integrated CNC sheet-nesting optimization with automated <span class="nb">write-back</span> into the ERP.</p></div></section>
+  <section aria-labelledby="o"><h2 id="o">Outcome</h2><div>
+    <p class="strong">Adopted across the entire company: roughly 50 people, from management and planners to inventory managers and the shop floor (everyone but accounting).</p>
+    <p>It became the single system of record that made production and inventory measurable and actionable for the first time: live order status, real inventory counts, traceability, and material/CNC visibility the business simply could not see before.</p></div></section>
+  <section aria-labelledby="k"><h2 id="k">Stack</h2><div><ul class="stack"><li>Next.js</li><li>React</li><li>Vue 3</li><li>Node/Express</li><li>TypeScript</li><li>MS SQL Server</li><li>Priority ERP</li><li>Python/FastAPI</li><li>React Native</li><li>Docker</li></ul></div></section>
+</div>
+</article>
+<nav class="more wrap" aria-labelledby="more-h"><!-- NEW COPY: owner to approve --><h2 id="more-h">More Case Studies</h2>
+  <ul><li><a href="https://avi-koenig.dev/case-studies#realtime-orders"><strong>Kept a high-volume order platform fast under real-time load</strong><span>Backend / Integrations Developer</span></a></li>
+  <li><a href="https://avi-koenig.dev/case-studies#legacy-dotnet-to-node"><strong>Led a national telecom off legacy C#/.NET + PL/SQL onto Node.js</strong><span>Full-Stack Tech Lead</span></a></li></ul>
+</nav>
+
+<section class="contact wrap" id="contact" aria-labelledby="con-h">
+  <div class="con-text"><h2 id="con-h">Let's connect!</h2><p>I'm currently open to remote developer roles in my stack.</p><p>Have a manual process taking too much time, or systems that need to talk to each other? Send me a short description of the problem or idea.</p><p>I usually respond within 24 hours.</p></div>
+  <address class="label">
+    <dl>
+      <div class="f-name"><dt>Name</dt><dd>Avi Koenig</dd></div>
+      <div class="f-role"><dt>Role</dt><dd>Senior Backend-Oriented <span class="nb">Full-Stack</span> Developer</dd></div>
+      <div class="f-mail"><dt>Email</dt><dd><a href="mailto:owner@avi-koenig.dev"><bdi dir="ltr">owner@avi-koenig.dev</bdi></a></dd></div>
+      <div class="f-tel"><dt>Phone</dt><dd><a href="tel:+972546912072"><bdi dir="ltr">+972 54-691-2072</bdi></a></dd></div>
+      <div class="f-net"><!-- NEW COPY: owner to approve --><dt>Online</dt><dd><a href="https://www.linkedin.com/in/avi-koenig/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Avi-E-Koenig" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/972546912072" target="_blank" rel="noopener noreferrer">WhatsApp</a></dd></div>
+    </dl>
+  </address>
+</section>
+</main>
+</body>
+</html>

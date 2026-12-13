@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- NEW COPY: owner to approve -->
+<title>אבי קוניג, מהנדס Backend ואינטגרציות</title>
+<!-- NEW COPY: owner to approve -->
+<meta name="description" content="אינטגרציות ERP, תוכנה לייצור ואוטומציה: נבנות, עולות לאוויר וממשיכות לעבוד.">
+<script>
+(() => { try { const t = localStorage.getItem('wd-theme'); if (t) document.documentElement.classList.add(t) } catch {} })()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.he.html">אבי קוניג</a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="#work">עבודות</a>
+      <a href="#">שירותים</a>
+      <a href="#how">גישה</a>
+      <a href="#">קורות חיים</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+    <div class="tools">
+      <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-current="true">HE</span>
+      <button type="button" hidden data-theme-switch aria-label="החלפת תצוגה">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <!-- NEW COPY: owner to approve -->
+      <h1 id="hero-title">אני מחבר בין המערכות שהעסק כבר עובד איתן.</h1>
+      <!-- NEW COPY: owner to approve -->
+      <p class="lead">אינטגרציות <bdi>ERP</bdi>, תוכנה לייצור ואוטומציה: נבנות, עולות לאוויר וממשיכות לעבוד. לאחרונה במפעל שבו כ-50 אנשים משתמשים בהן מדי יום.</p>
+
+      <div class="title-block">
+        <div class="tb-portrait"><img src="profile-pic.jpg" width="400" height="400" alt="אבי קוניג"></div>
+        <div class="tb-id">
+          <p class="name">אבי קוניג</p>
+          <!-- NEW COPY: owner to approve -->
+          <p class="desc">מהנדס <bdi>Backend</bdi> ואינטגרציות</p>
+          <!-- NEW COPY: owner to approve -->
+          <p class="meta mono"><span>אינטגרציות <bdi>ERP</bdi> ·</span> <span>מערכות ייצור ·</span> <span><bdi>AI</bdi> יישומי</span></p>
+          <p class="meta2"><bdi dir="ltr">9+</bdi> שנות ניסיון בבניית מערכות ייצור</p>
+        </div>
+        <div class="tb-actions">
+          <a class="btn btn-primary" href="#">קורות חיים</a>
+          <!-- NEW COPY: owner to approve -->
+          <a class="btn btn-secondary" href="#contact">לשיחה על תפקיד או פרויקט</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-map schematic" aria-labelledby="map-title">
+      <div class="schematic-frame">
+        <!-- NEW COPY: owner to approve -->
+        <p class="mono soft" id="map-title">גיליון 01 &nbsp; מפת מערכות, מפעל לחיפוי מתכת ו-<bdi>CNC</bdi></p>
+        <!-- RTL re-layout: coordinates mirrored by hand (x' = 600 - x), text is not flipped. ERP sits at the inline start (right). -->
+        <svg viewBox="0 0 600 470" role="group" aria-labelledby="map-title" style="direction: rtl">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" class="marker-line"/></marker>
+            <marker id="arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" class="marker-signal"/></marker>
+          </defs>
+          <g class="edge" data-e="erp hub">
+            <path d="M496 94 V150 H340 V206"/>
+            <text class="elabel" x="484" y="118">הזמנות, מלאי</text>
+            <text class="elabel" x="484" y="134">עדכון חזרה ל-ERP</text>
+          </g>
+          <g class="edge" data-e="mgmt hub">
+            <path class="one-way" d="M260 206 V150 H104 V94"/>
+            <text class="elabel" x="116" y="118" text-anchor="end">סטטוס ייצור</text>
+            <text class="elabel" x="116" y="134" text-anchor="end">מלאי</text>
+          </g>
+          <g class="edge" data-e="db hub">
+            <path d="M400 242 H496 V402"/>
+            <text class="elabel" x="484" y="310">סטטוס ייצור</text>
+            <text class="elabel" x="484" y="326">רמות מלאי</text>
+          </g>
+          <g class="edge" data-e="nest hub">
+            <path d="M300 278 V402"/>
+            <text class="elabel" x="290" y="352">נתוני ייצור</text>
+            <text class="elabel" x="290" y="368">תוכניות חיתוך</text>
+          </g>
+          <g class="edge" data-e="floor hub">
+            <path d="M200 242 H104 V402"/>
+            <text class="elabel" x="116" y="310" text-anchor="end">תוכניות חיתוך</text>
+            <text class="elabel" x="116" y="326" text-anchor="end">סריקות הזמנה</text>
+          </g>
+          <g class="node" data-n="erp" tabindex="0" role="button" aria-label="Priority ERP" aria-describedby="c-erp">
+            <rect x="404" y="34" width="184" height="60" rx="2"/>
+            <text class="nt" x="574" y="60">Priority ERP</text>
+            <text class="ns" x="574" y="78">ה-ERP של החברה</text>
+          </g>
+          <g class="node" data-n="mgmt" tabindex="0" role="button" aria-label="אפליקציית ניהול" aria-describedby="c-mgmt">
+            <rect x="12" y="34" width="184" height="60" rx="2"/>
+            <text class="nt" x="182" y="60">אפליקציית ניהול</text>
+            <text class="ns" x="182" y="78">משרד ומנהלים</text>
+          </g>
+          <g class="node hub" data-n="hub" tabindex="0" role="button" aria-label="שירותי Backend ו-API" aria-describedby="c-erp c-db c-nest c-floor c-mgmt">
+            <rect x="200" y="206" width="200" height="72" rx="2"/>
+            <text class="nt" x="386" y="236">שירותי Backend / API</text>
+            <text class="ns" x="386" y="256">שכבת האינטגרציה</text>
+          </g>
+          <g class="node" data-n="db" tabindex="0" role="button" aria-label="מסד נתוני הייצור" aria-describedby="c-db">
+            <rect x="404" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="574" y="428">מסד נתוני הייצור</text>
+            <text class="ns" x="574" y="446">נתוני ייצור</text>
+          </g>
+          <g class="node ext" data-n="nest" tabindex="0" role="button" aria-label="מנוע Nesting חיצוני" aria-describedby="c-nest">
+            <rect x="208" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="378" y="428">מנוע Nesting</text>
+            <text class="ns" x="378" y="446">אופטימיזציה חיצונית</text>
+          </g>
+          <g class="node" data-n="floor" tabindex="0" role="button" aria-label="ממשק רצפת הייצור בטאבלטים" aria-describedby="c-floor">
+            <rect x="12" y="402" width="184" height="60" rx="2"/>
+            <text class="nt" x="182" y="428">ממשק רצפת הייצור</text>
+            <text class="ns" x="182" y="446">טאבלטים, מפעילים</text>
+          </g>
+        </svg>
+
+        <p class="legend mono"><span><i class="fill"></i>שכבת אינטגרציה</span><span><i></i>מערכת של החברה</span><span><i class="dash"></i>שירות חיצוני</span></p>
+
+        <!-- NEW COPY: owner to approve (captions) -->
+        <ul class="captions">
+          <li id="c-erp" data-e="erp hub"><b><bdi>Priority ERP</bdi> ⇄ <bdi>Backend</bdi>.</b> הזמנות ומלאי נכנסים; תוצאות הייצור נכתבות חזרה.</li>
+          <li id="c-db" data-e="db hub"><b>מסד נתוני הייצור.</b> סטטוס ייצור ורמות מלאי.</li>
+          <li id="c-nest" data-e="nest hub"><b>מנוע <bdi>Nesting</bdi>.</b> נתוני ייצור יוצאים; תוכניות חיתוך חוזרות.</li>
+          <li id="c-floor" data-e="floor hub"><b>רצפת הייצור.</b> המפעיל סורק מספר הזמנה ומקבל את תוכנית החיתוך שלה.</li>
+          <li id="c-mgmt" data-e="mgmt hub"><b>אפליקציית ניהול.</b> סטטוס ייצור ומלאי עבור המשרד.</li>
+        </ul>
+
+        <div class="flow" aria-hidden="true">
+          <div class="fnode"><span class="nt"><bdi>Priority ERP</bdi></span><span class="ns">ה-<bdi>ERP</bdi> של החברה</span></div>
+          <p class="fedge">הזמנות ומלאי נכנסים · עדכון חזרה ל-<bdi>ERP</bdi></p>
+          <div class="fnode hub"><span class="nt">שירותי <bdi>Backend / API</bdi></span><span class="ns">שכבת האינטגרציה</span></div>
+          <ul class="branches">
+            <li><p class="fedge">סטטוס ייצור, רמות מלאי</p><div class="fnode"><span class="nt">מסד נתוני הייצור</span></div></li>
+            <li><p class="fedge">נתוני ייצור יוצאים, תוכניות חיתוך חוזרות</p><div class="fnode ext"><span class="nt">מנוע <bdi>Nesting</bdi></span><span class="ns">אופטימיזציה חיצונית</span></div></li>
+            <li><p class="fedge">תוכניות חיתוך, סריקות הזמנה</p><div class="fnode"><span class="nt">ממשק רצפת הייצור</span><span class="ns">טאבלטים, מפעילים</span></div></li>
+            <li><p class="fedge">סטטוס ייצור, מלאי</p><div class="fnode"><span class="nt">אפליקציית ניהול</span><span class="ns">משרד ומנהלים</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Impact -->
+<section class="impact" aria-labelledby="impact-title">
+  <div class="wrap">
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="impact-title" class="sheet-label">גיליון 02 &nbsp; השפעה נבחרת</h2>
+    <dl class="metrics">
+      <div class="metric">
+        <dt class="what">אנשים משתמשים בה מדי יום</dt>
+        <dd class="num"><bdi dir="ltr">~50</bdi></dd>
+        <dd class="q">בייצור, במנהלה ובהנהלה, במפעל לחיפוי מתכת ו-<bdi>CNC</bdi>.<span class="mono">מספר משוער</span></dd>
+      </div>
+      <div class="metric">
+        <dt class="what">פחות פחת חומר בזכות אופטימיזציית חיתוך</dt>
+        <dd class="num"><bdi dir="ltr">12–17%</bdi></dd>
+        <dd class="q">נמדד לאחר שפריסות חיתוך מותאמות הגיעו לרצפת הייצור.<span class="mono">נמדד</span></dd>
+      </div>
+      <div class="metric">
+        <dt class="what">לכל מסמך ספק, במקום עד חצי יום</dt>
+        <dd class="num">שניות</dd>
+        <dd class="q">חילוץ <bdi>OCR</bdi> ואימות מחליפים הקלדה ידנית והצלבה; מנהל עדיין בודק.<span class="mono">זמן תהליך, לפני ואחרי</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3. Featured -->
+<section class="section band" id="work" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="sheet-head">
+      <p class="sheet mono">גיליון 03 &nbsp; הפרויקט המרכזי</p>
+      <!-- NEW COPY: owner to approve -->
+      <h2 id="feat-title">מערכות ייצור ו-<bdi>Priority ERP</bdi></h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-text">
+        <!-- NEW COPY: owner to approve -->
+        <p class="lead">עבור מפעל לחיפוי מתכת ו-<bdi>CNC</bdi> בניתי וחיברתי את התוכנה שהייצור נשען עליה: אינטגרציות <bdi>ERP</bdi>, אפליקציות לרצפת הייצור, אופטימיזציית חיתוך ואוטומציה של מסמכי ספקים.</p>
+        <!-- NEW COPY: owner to approve (spec section C copy fix) -->
+        <p>הייתי אחראי על העבודה הטכנית מקצה לקצה: ארכיטקטורה, <bdi>Backend</bdi>, אינטגרציות ואספקה. הובלתי מפתח ג׳וניור, תיאמתי את מפתחי <bdi>Priority ERP</bdi>, ועבדתי עם ספקי <bdi>IT</bdi> ואתרים חיצוניים ועם ההנהלה.</p>
+      </div>
+      <!-- NEW COPY: owner to approve -->
+      <dl class="feat-facts">
+        <div><dt>לקוח</dt><dd>מפעל בן כ-50 שנה לחיפוי מתכת ו-<bdi>CNC</bdi></dd></div>
+        <div><dt>משך</dt><dd>כ-18 חודשים</dd></div>
+        <div><dt>משתמשים</dt><dd>כ-50 איש מדי יום, בייצור, במנהלה ובהנהלה</dd></div>
+        <div><dt>תפקיד</dt><dd>אחראי טכני מקצה לקצה</dd></div>
+        <div><dt>צוות</dt><dd>הובלת מפתח ג׳וניור; תיאום מפתחי <bdi>Priority ERP</bdi>, ספקי <bdi>IT</bdi> ואתרים חיצוניים</dd></div>
+      </dl>
+      <!-- NEW COPY: owner to approve -->
+      <ul class="feat-parts">
+        <li><b>אינטגרציית <bdi>ERP</bdi></b>הזמנות, מלאי וסטטוס ייצור מסונכרנים עם <bdi>Priority ERP</bdi>.</li>
+        <li><b>אפליקציות לרצפת הייצור</b>מסכי טאבלט למפעילים, אפליקציית ניהול למשרד.</li>
+        <li><b>אופטימיזציית חיתוך</b>תוכניות <bdi>Nesting</bdi> מגיעות לרצפה לפי מספר הזמנה.</li>
+        <li><b>מסמכי ספקים</b>חילוץ <bdi>OCR</bdi>, אימות והזנה ל-<bdi>ERP</bdi>.</li>
+      </ul>
+      <p class="feat-link"><a class="btn btn-secondary" href="#">לקריאת העבודה</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. More work -->
+<section class="section wrap" aria-labelledby="more-title">
+  <div class="sheet-head">
+    <p class="sheet mono">גיליון 04 &nbsp; עבודות נוספות</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="more-title">שלושה חלקים של אותה מערכת, ותפקידים קודמים</h2>
+  </div>
+  <div class="sheets">
+    <article class="dsheet ds-cut">
+      <div class="ds-top mono"><span>04.1</span><span>ייצור</span></div>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>אופטימיזציית חיתוך ברצפת הייצור</h3>
+        <p class="role"><bdi>Backend</bdi> ואינטגרציה, מקצה לקצה</p>
+        <p class="out">נתוני הייצור נשלחים למנוע <bdi>Nesting</bdi> חיצוני; המפעיל סורק מספר הזמנה ורואה את פריסת החיתוך המותאמת על קנבס חזותי, בסנכרון דו-כיווני עם ה-<bdi>ERP</bdi>.</p>
+        <div class="inline-metrics">
+          <div><p class="v"><bdi dir="ltr">12–17%</bdi></p><p class="k">פחות פחת חומר, נמדד</p></div>
+          <div><p class="v"><bdi dir="ltr">₪20,000–30,000</bdi></p><p class="k">בחודש, הערכת הנהלה</p></div>
+        </div>
+        <a class="ds-link" href="case-study.html" hreflang="en">לקריאה: אופטימיזציית חיתוך (באנגלית)</a>
+      </div>
+      <div class="ds-visual">
+        <span class="stamp mono">להמחשה בלבד, לא נתוני פרויקט</span>
+        <svg class="cutsheet" viewBox="0 0 560 240" role="img" aria-label="המחשה: חלקים משובצים על גיליון גלם, עם שארית קטנה">
+          <rect class="stock" x="10" y="30" width="540" height="200"/>
+          <rect class="part" x="368" y="36" width="176" height="92"/>
+          <rect class="part" x="248" y="36" width="116" height="92"/>
+          <rect class="part" x="84" y="36" width="160" height="58"/>
+          <rect class="part" x="84" y="98" width="160" height="30"/>
+          <rect class="part" x="16" y="36" width="64" height="130"/>
+          <rect class="part" x="446" y="132" width="98" height="92"/>
+          <rect class="part" x="248" y="132" width="194" height="44"/>
+          <rect class="part" x="248" y="180" width="194" height="44"/>
+          <rect class="part" x="84" y="132" width="160" height="92"/>
+          <rect class="waste" x="16" y="170" width="64" height="54"/>
+          <path class="dim" d="M10 18 H550 M10 13 V23 M550 13 V23"/>
+          <text x="540" y="13" style="direction: rtl">גיליון גלם</text>
+        </svg>
+      </div>
+    </article>
+
+    <article class="dsheet ds-ocr">
+      <div class="ds-top mono"><span>04.2</span><span>ייצור</span></div>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>מסמכי ספקים, ישר ל-<bdi>ERP</bdi></h3>
+        <p class="out">מסמכים עם עשרות עד מאות שורות: חילוץ <bdi>OCR</bdi>, אימות, ואז הזנה ל-<bdi>Priority ERP</bdi> דרך ה-<bdi>API</bdi>.</p>
+        <div class="ba" aria-label="לפני ואחרי">
+          <div class="ba-row"><span class="lab">לפני</span><div class="ba-track"><div class="ba-bar"></div><span class="ba-steps">הקלדה ידנית והצלבה, עד חצי יום</span></div></div>
+          <div class="ba-row"><span class="lab">אחרי</span><div class="ba-track"><div class="ba-bar after"></div><span class="ba-steps"><bdi>OCR</bdi> ← אימות ← <bdi>ERP</bdi>, בשניות; ואז בדיקת מנהל</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="dsheet ds-ai">
+      <div class="ds-top mono"><span>04.3</span><span><bdi>AI</bdi> יישומי</span></div>
+      <div class="ds-body">
+        <!-- NEW COPY: owner to approve -->
+        <h3>דוחות דינמיים להנהלה, מעוזר <bdi>Claude</bdi></h3>
+        <!-- NEW COPY: owner to approve -->
+        <p class="out">עוזר <bdi>Claude</bdi> ברמת פרודקשן, שההנהלה משתמשת בו לדוחות דינמיים. הוא ניגש למסד הנתונים <bdi>SQL</bdi> של החברה רק דרך שרת <bdi>MCP</bdi> עם מנגנוני הגנה, בקריאה בלבד: הוא יכול להריץ שאילתות, ותו לא.</p>
+        <ol class="ai-flow" aria-label="ההנהלה שואלת את העוזר; העוזר מריץ שאילתות על מסד הנתונים דרך שרת MCP מוגן, בקריאה בלבד">
+          <li class="n">הנהלה</li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">עוזר <bdi>Claude</bdi></li>
+          <li class="e" aria-hidden="true"></li>
+          <li class="n">שרת <bdi>MCP</bdi></li>
+          <li class="e gate"><span>מנגנון הגנה: קריאה בלבד, שאילתות בלבד</span></li>
+          <li class="n">מסד נתונים <bdi>SQL</bdi></li>
+        </ol>
+      </div>
+    </article>
+
+    <div class="earlier">
+      <h3 class="sub">תפקידים קודמים</h3>
+      <div class="row">
+        <p class="r-role">מפתח <bdi>Backend</bdi> / אינטגרציות</p>
+        <p class="r-head">שמירה על ביצועים גבוהים בפלטפורמת הזמנות בזמן אמת</p>
+        <p class="r-stack mono" dir="ltr" lang="en">Node.js · TypeScript · MongoDB · ElasticSearch</p>
+      </div>
+      <div class="row">
+        <p class="r-role">ראש צוות <bdi>Full-Stack</bdi></p>
+        <p class="r-head">הובלת מעבר של חברת תקשורת ארצית מ-<bdi dir="ltr">C#/.NET + PL/SQL</bdi> אל <bdi dir="ltr">Node.js</bdi></p>
+        <p class="r-stack mono" dir="ltr" lang="en">Node.js · Docker · CI/CD · Oracle PL/SQL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Roles -->
+<section class="section wrap ruled" aria-labelledby="roles-title">
+  <div class="sheet-head">
+    <p class="sheet mono">גיליון 05 &nbsp; תפקידים</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="roles-title">איפה אני משתלב בצוות</h2>
+  </div>
+  <!-- NEW COPY: owner to approve -->
+  <ul class="roles">
+    <li><h3>אינטגרציה</h3><p>חיבור <bdi>ERP</bdi> לאפליקציות, למסדי הנתונים ולשירותים החיצוניים שסביבו, עם נתונים שנשארים נכונים בשני הכיוונים.</p><a class="ev" href="#work">דוגמה: אינטגרציות <bdi>Priority ERP</bdi></a></li>
+    <li><h3><bdi>Backend</bdi></h3><p>שירותי <bdi>TypeScript</bdi> ו-<bdi>Node.js</bdi>, מערכות עתירות מסדי נתונים וביצועים תחת עומס בזמן אמת.</p><a class="ev" href="#">דוגמה: פלטפורמת הזמנות בזמן אמת</a></li>
+    <li><h3>הטמעה ואספקה</h3><p>הובלת מערכות מהדרישות ועד שימוש יומיומי, בעבודה עם ההנהלה, הספקים והאנשים שמשתמשים בהן.</p><a class="ev" href="#work">דוגמה: כ-50 משתמשים יומיים</a></li>
+  </ul>
+  <p class="stack"><b>טכנולוגיות</b></p>
+  <p class="stack stack-ltr" dir="ltr" lang="en">TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; ElasticSearch; Docker, CI/CD; Priority ERP; Claude, MCP</p>
+</section>
+
+<!-- 6. How I work -->
+<section class="section wrap ruled" id="how" aria-labelledby="how-title">
+  <div class="sheet-head">
+    <p class="sheet mono">גיליון 06 &nbsp; איך אני עובד</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="how-title">אני מבין את המערכת לפני שאני משנה אותה.</h2>
+  </div>
+  <div class="principles">
+    <ol>
+      <li><h3>הבנה לפני שינוי</h3><p>רוב המערכות אינן חדשות. לפני שאני נוגע, אני לומד איך המערכת מתנהגת היום ואילו תהליכים חשובים ביותר.</p></li>
+      <li><h3>התנהגות לפני אלגנטיות</h3><p>נכונות ויציבות חשובות יותר מאלגנטיות קוד. קוד נקי חשוב כאשר הוא תומך באמינות.</p></li>
+      <li><h3><bdi>Refactoring</bdi> הדרגתי ובטוח</h3><p>לכידת ההתנהגות הקיימת, הוספת מנגנוני הגנה, ואז צעדים קטנים וברי חזרה, ללא פגיעה בסביבת הייצור.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. About -->
+<section class="section wrap ruled" id="about" aria-labelledby="about-title">
+  <div class="sheet-head">
+    <p class="sheet mono">גיליון 07 &nbsp; אודות</p>
+    <!-- NEW COPY: owner to approve (translated from owner-supplied English) -->
+    <h2 id="about-title">אני אוהב להבין איך דברים עובדים. במיוחד כשהם לא.</h2>
+  </div>
+  <!-- NEW COPY: owner to approve (translated from owner-supplied English) -->
+  <div class="about-text">
+    <p>אני אבי, מהנדס תוכנה עם <bdi dir="ltr">9+</bdi> שנות ניסיון בבנייה, בחיבור ובתחזוקה של מערכות שעסקים תלויים בהן. הגעתי לתחום דרך התמיכה: שש שנים בהלפדסק וב-<bdi>IT</bdi>, שבהן דאגתי שהמערכות האלה ימשיכו לעבוד, ואז עברתי לפיתוח ב-2017 באותה חברה.</p>
+    <p>העבודה תמיד הייתה יותר מקוד. אני עובד עם בעלי עסקים, מפעילים ברצפת הייצור, מנהלים, מפתחים וספקים חיצוניים כדי להבין איך תהליך באמת עובד, איפה הוא נשבר ומה באמת יעזור. לאחרונה זה היה חידוש התפעול של מפעל בן כ-50 שנה, חיבור מערכת ה-<bdi>ERP</bdi> שלו ואוטומציה של עבודה שנמשכה שעות.</p>
+    <p>אני אוהב לקחת אחריות על בעיה מהשיחה הראשונה ועד הפרודקשן, בין אם אני עובד לבד, בין צוותים או כשאני מנחה מפתחים אחרים. לפני ההייטק הייתי מדריך סדר בצה״ל, ושם למדתי להסביר דברים בבהירות. עברית ואנגלית ברמת שפת אם, צרפתית ברמת שיחה.</p>
+    <p>כרגע אני מחפש תפקידי <bdi>Backend</bdi>, אינטגרציה והטמעה שמשלבים פיתוח מעשי עם פתרון בעיות ועבודה עם אנשים.</p>
+  </div>
+</section>
+
+<!-- 8. Contact -->
+<section class="section wrap ruled" id="contact" aria-labelledby="contact-title">
+  <div class="sheet-head">
+    <p class="sheet mono">גיליון 08 &nbsp; יצירת קשר</p>
+    <h2 id="contact-title">בואו נתחבר</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="c-text">
+      <p>אם תרצו לשוחח על תפקיד או על שיתוף פעולה אפשרי, אפשר לפנות אליי במייל, בלינקדאין, בוואטסאפ או בטלפון. בדרך כלל אני חוזר תוך 24 שעות.</p>
+    </div>
+    <ul class="contact-list">
+      <li><span class="k">דוא״ל</span><a href="mailto:owner@avi-koenig.dev"><bdi dir="ltr">owner@avi-koenig.dev</bdi></a></li>
+      <li><span class="k">לינקדאין</span><a href="https://www.linkedin.com/in/avi-koenig/"><bdi dir="ltr">in/avi-koenig</bdi></a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/Avi-E-Koenig"><bdi dir="ltr">Avi-E-Koenig</bdi></a></li>
+      <li><span class="k">WhatsApp</span><a href="https://wa.me/972546912072"><bdi dir="ltr">+972 54-691-2072</bdi></a></li>
+      <li><span class="k">טלפון</span><a href="tel:+972546912072"><bdi dir="ltr">+972 54-691-2072</bdi></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap"><span>אבי קוניג</span><span class="mono" dir="ltr" lang="en">avi-koenig.dev</span></div>
+</footer>
+</body>
+</html>

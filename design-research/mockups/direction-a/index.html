@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avi Koenig, Senior Backend-Oriented Full-Stack Developer</title>
+<script>
+  // Before first paint: saved choice, otherwise the OS setting
+  (() => {
+    let t; try { t = localStorage.getItem('theme') } catch {}
+    document.documentElement.classList.add(t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.theme { display: none }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Avi Koenig</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="https://avi-koenig.dev/services">Services</a>
+      <a href="https://avi-koenig.dev/case-studies">Case Studies</a>
+      <a href="https://avi-koenig.dev/mindset">Mindset</a>
+      <a href="https://avi-koenig.dev/resume">Resume</a>
+      <a href="https://avi-koenig.dev/contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" type="button" aria-label="Switch between light and dark theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <span aria-current="true">EN</span>
+      <a href="index.he.html" hreflang="he" aria-label="עברית" lang="he">HE</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="https://avi-koenig.dev/services">Services</a></li>
+        <li><a href="https://avi-koenig.dev/case-studies">Case Studies</a></li>
+        <li><a href="https://avi-koenig.dev/mindset">Mindset</a></li>
+        <li><a href="https://avi-koenig.dev/resume">Resume</a></li>
+        <li><a href="https://avi-koenig.dev/contact">Contact</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap">
+<section class="hero">
+  <p class="hero-id"><strong>Avi Koenig</strong> Senior Backend-Oriented <span class="nw">Full-Stack</span> Developer</p>
+  <img class="portrait" src="profile-pic.jpg" width="400" height="400" alt="Portrait of Avi Koenig">
+  <div class="hero-main">
+    <!-- NEW COPY: owner to approve -->
+    <h1>I understand existing systems quickly and improve them safely.</h1>
+    <p class="intro">I build and evolve production systems with a focus on correctness, maintainability, and predictable delivery under real-world constraints.</p>
+    <p>8+ years across product teams and consulting, focused on internal systems and legacy modernization.</p>
+    <div class="actions">
+      <a class="btn" href="https://avi-koenig.dev/resume">Résumé</a>
+      <a class="link" href="https://avi-koenig.dev/services">Work with me</a>
+    </div>
+  </div>
+</section>
+<!-- NEW COPY: owner to approve -->
+<dl class="figures">
+  <div><dt>months as a factory's only developer</dt><dd><bdi dir="ltr">~18</bdi></dd></div>
+  <div><dt>people on the platform I built</dt><dd><bdi dir="ltr">~50</bdi></dd></div>
+  <div><dt>modules in production</dt><dd><bdi dir="ltr">~20</bdi></dd></div>
+  <div><dt>automated test files, from unit to end-to-end</dt><dd><bdi dir="ltr">200+</bdi></dd></div>
+</dl>
+
+<section class="section compact" aria-labelledby="cs">
+  <div class="section-head">
+    <h2 id="cs">Case Studies</h2>
+    <a class="link" href="https://avi-koenig.dev/case-studies">View all</a>
+  </div>
+  <article>
+    <div class="case-parent split">
+      <div>
+        <h3 class="case-title">Digitized a <span class="nw">50-year-old</span> factory, single-handed</h3>
+        <p class="case-role">Sole developer, end-to-end owner</p>
+      </div>
+      <div>
+        <h4 class="label">Situation</h4>
+        <p>A 50-year metal-cladding and CNC manufacturer ran production and inventory on manual, disconnected processes. The production data that existed was effectively trapped. There was no engineering team; I was the only developer.</p>
+      </div>
+    </div>
+    <ol class="thread">
+      <li class="approach">
+        <div class="split">
+          <div>
+            <h4 class="label">Approach</h4>
+            <p class="lead">Roughly 18 months, as the sole engineer</p>
+          </div>
+          <div>
+            <p>I built a Priority-ERP-integrated Manufacturing Execution System: a Next.js/React management app, a real-time Vue 3 shop-floor PWA, and typed Node/Express services over SQL Server.</p>
+            <ul class="stack" dir="ltr"><li>Next.js</li><li>React</li><li>Vue 3</li><li>Node/Express</li><li>TypeScript</li><li>MS SQL Server</li><li>Priority ERP</li><li>Python/FastAPI</li><li>React Native</li><li>Docker</li></ul>
+          </div>
+        </div>
+      </li>
+      <li class="outcome">
+        <div class="panel split">
+          <div>
+            <h4 class="label">Outcome</h4>
+            <p class="lead">Adopted across the entire company</p>
+          </div>
+          <div>
+            <p>Roughly 50 people, from management and planners to inventory managers and the shop floor (everyone but accounting). It became the single system of record that made production and inventory measurable and actionable for the first time.</p>
+            <!-- NEW COPY: owner to approve -->
+            <a class="link" href="case-study.html">Read the Case Study</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </article>
+  <ul class="more">
+    <li><a href="https://avi-koenig.dev/case-studies#realtime-orders"><strong>Kept a high-volume order platform fast under real-time load</strong> <span>Backend / Integrations Developer</span></a></li>
+    <li><a href="https://avi-koenig.dev/case-studies#legacy-dotnet-to-node"><strong>Led a national telecom off legacy C#/.NET + PL/SQL onto Node.js</strong> <span>Full-Stack Tech Lead</span></a></li>
+  </ul>
+</section>
+
+<div class="section pair">
+  <section>
+    <h2>How I Work</h2>
+    <ul class="principles">
+      <li><strong>Understand system behavior before refactoring</strong></li>
+      <li><strong>Improve incrementally with safeguards</strong> <span>Tests, documentation, controlled change</span></li>
+      <li><strong>Balance technical quality with delivery constraints</strong> <span>And long-term maintainability</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Quick Snapshot</h2>
+    <dl class="spec">
+      <div><dt>TypeScript / Node.js</dt><dd>NestJS, REST, GraphQL</dd></div>
+      <div><dt>Database-heavy systems</dt><dd>Oracle PL/SQL, MSSQL, MongoDB</dd></div>
+      <div><dt>Internal products</dt><dd>CRMs, dashboards, operational tools</dd></div>
+    </dl>
+  </section>
+</div>
+
+<div class="section">
+  <div class="doors">
+    <section>
+      <h2>What I'm Looking For</h2>
+      <ul class="dots">
+        <li>Senior backend or backend-leaning full-stack roles</li>
+        <li>Teams working with existing systems, integrations, or operational complexity</li>
+        <li>Remote-friendly environments with clear ownership and collaboration</li>
+      </ul>
+      <a class="link" href="https://avi-koenig.dev/contact">Get in touch</a>
+    </section>
+    <section>
+      <h2>What I can help you with</h2>
+      <ul class="dots">
+        <li>Custom business applications</li>
+        <li>Integrations and automation</li>
+        <li>Priority ERP and manufacturing software</li>
+        <li>Existing systems and legacy modernization</li>
+      </ul>
+      <a class="link" href="https://avi-koenig.dev/services">Services</a>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Let's connect!</strong> I usually respond within 24 hours.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/avi-koenig/">LinkedIn</a></li>
+      <li><a href="https://github.com/Avi-E-Koenig">GitHub</a></li>
+      <li><a href="https://wa.me/972546912072">WhatsApp</a></li>
+      <li><a href="mailto:owner@avi-koenig.dev"><bdi dir="ltr">owner@avi-koenig.dev</bdi></a></li>
+      <li><a href="tel:+972546912072"><bdi dir="ltr">+972 54-691-2072</bdi></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting optimization on the factory floor · Avi Koenig</title>
+<script>
+(() => { try { const t = localStorage.getItem('wd-theme'); if (t) document.documentElement.classList.add(t) } catch {} })()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Avi Koenig</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="#">Services</a>
+      <a href="index.html#how">Mindset</a>
+      <a href="#">Résumé</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <span aria-current="true">EN</span><a href="index.he.html" lang="he" hreflang="he" aria-label="עברית">HE</a>
+      <button type="button" hidden data-theme-switch aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="cs-hero wrap">
+  <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#work">Work</a><span aria-hidden="true">/</span><span>Cutting optimization</span></p>
+  <div class="cs-grid">
+    <div class="cs-title">
+      <p class="sheet-label">Sheet 04.1 &nbsp; Case study, manufacturing</p>
+      <!-- NEW COPY: owner to approve -->
+      <h1>Cutting optimization on the factory floor</h1>
+      <!-- NEW COPY: owner to approve -->
+      <p class="lead">At a metal-cladding and CNC manufacturer, production data goes to an external nesting engine, and operators get the optimized cutting layout by scanning an order number.</p>
+    </div>
+    <dl class="cs-facts">
+      <!-- NEW COPY: owner to approve -->
+      <div><dt>Client</dt><dd>A ~50-year-old metal-cladding and CNC manufacturer</dd></div>
+      <!-- NEW COPY: owner to approve -->
+      <div><dt>Part of</dt><dd>Manufacturing systems and Priority ERP, ~18 months</dd></div>
+      <div><dt>Role</dt><dd>Technical owner, end to end</dd></div>
+      <div><dt>Team</dt><dd>Led a junior developer; coordinated Priority ERP developers</dd></div>
+      <div><dt>Used by</dt><dd>Operators, on factory-floor tablets</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="impact" aria-labelledby="res-title">
+  <div class="wrap">
+    <h2 id="res-title" class="sheet-label">Results</h2>
+    <dl class="metrics cs-metrics">
+      <div class="metric">
+        <dt class="what">less material waste</dt>
+        <dd class="num">12–17%</dd>
+        <dd class="q">Measured after optimized layouts reached the floor.<span class="mono">measured</span></dd>
+      </div>
+      <div class="metric">
+        <dt class="what">saved per month</dt>
+        <dd class="num"><bdi>₪20,000–30,000</bdi></dd>
+        <dd class="q">Management's estimate of the monthly saving in material.<span class="mono">management estimate</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="fig-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Detail A</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="fig-title">What the operator sees: parts nested on a sheet</h2>
+  </div>
+  <figure class="cs-figure">
+    <span class="stamp mono">Illustrative — not project data</span>
+    <svg class="cutsheet" viewBox="0 0 1000 490" role="img" aria-label="Illustration: rectangular parts nested on a stock sheet to minimise offcut, with the remaining offcut outlined">
+      <path class="dim" d="M20 40 H980 M20 32 V48 M980 32 V48"/>
+      <text x="30" y="28">stock sheet</text>
+      <path class="dim" d="M992 60 V450 M984 60 H1000 M984 450 H1000"/>
+      <rect class="stock" x="20" y="60" width="960" height="390"/>
+      <rect class="part" x="30" y="70" width="320" height="180"/>
+      <rect class="part" x="358" y="70" width="210" height="180"/>
+      <rect class="part" x="576" y="70" width="280" height="112"/>
+      <rect class="part" x="576" y="190" width="280" height="60"/>
+      <rect class="part" x="864" y="70" width="106" height="250"/>
+      <rect class="part" x="30" y="258" width="180" height="182"/>
+      <rect class="part" x="218" y="258" width="350" height="86"/>
+      <rect class="part" x="218" y="352" width="350" height="88"/>
+      <rect class="part" x="576" y="258" width="280" height="182"/>
+      <rect class="waste" x="864" y="328" width="106" height="112"/>
+      <path class="dim" d="M917 440 V474 H850"/>
+      <text x="790" y="478">offcut</text>
+    </svg>
+    <p class="legend mono"><span><i class="part"></i>part</span><span><i class="waste"></i>offcut</span></p>
+    <!-- NEW COPY: owner to approve -->
+    <figcaption>The real screen shows the layout for the scanned order on a visual canvas. This drawing only explains the idea; shapes, sizes and the offcut are invented.</figcaption>
+  </figure>
+</section>
+
+<section class="section wrap ruled" aria-labelledby="how-title">
+  <div class="sheet-head">
+    <p class="sheet mono">Detail B</p>
+    <!-- NEW COPY: owner to approve -->
+    <h2 id="how-title">How a cutting plan reaches the floor</h2>
+  </div>
+  <!-- NEW COPY: owner to approve -->
+  <ol class="steps">
+    <li><span class="sn mono">1</span><h3>Production data</h3><p>The order's production data is sent from the manufacturing system.</p></li>
+    <li><span class="sn mono">2</span><h3>Nesting engine</h3><p>An external nesting and optimization engine returns a cutting plan.</p></li>
+    <li><span class="sn mono">3</span><h3>Order scan</h3><p>At the machine, the operator scans the order number on a tablet.</p></li>
+    <li><span class="sn mono">4</span><h3>Visual canvas</h3><p>The optimized layout for that order appears on screen.</p></li>
+    <li><span class="sn mono">5</span><h3>ERP sync</h3><p>Results go back to Priority ERP, and ERP changes flow in.</p></li>
+  </ol>
+</section>
+
+<section class="section wrap ruled">
+  <div class="prose-grid">
+    <h2>What I built</h2>
+    <div>
+      <!-- NEW COPY: owner to approve -->
+      <p>The integration around the nesting engine: sending production data out, bringing cutting plans back, and keeping both in step with Priority ERP in both directions. And the factory-floor screen where an operator scans an order and sees its plan.</p>
+    </div>
+  </div>
+  <div class="prose-grid">
+    <h2>Role and team</h2>
+    <div>
+      <!-- NEW COPY: owner to approve (spec section C copy fix) -->
+      <p>I owned the technical work end to end: architecture, backend, integrations and delivery. I led a junior developer, coordinated the Priority ERP developers, and worked with external IT and web providers and with management.</p>
+    </div>
+  </div>
+  <div class="prose-grid">
+    <h2>About the numbers</h2>
+    <div>
+      <!-- NEW COPY: owner to approve -->
+      <p>The 12–17% reduction in material waste is measured. The ₪20,000–30,000 per month is management's estimate of what that saves.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap ruled" style="padding-block:56px">
+  <div class="next">
+    <a class="btn btn-secondary" href="index.html#work">Back to work</a>
+    <!-- NEW COPY: owner to approve -->
+    <p>Next: <a href="index.html#work">Supplier documents, read into the ERP</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap"><span>Avi Koenig</span><span class="mono">avi-koenig.dev</span></div>
+</footer>
+</body>
+</html>

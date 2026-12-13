@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אבי קוניג, מפתח Full-Stack בכיר עם התמחות ב-Backend</title>
+<script>
+  // Before first paint: saved choice, otherwise the OS setting
+  (() => {
+    let t; try { t = localStorage.getItem('theme') } catch {}
+    document.documentElement.classList.add(t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.theme { display: none }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.he.html">אבי קוניג</a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="index.he.html" aria-current="page">בית</a>
+      <a href="https://avi-koenig.dev/he/services">שירותים</a>
+      <a href="https://avi-koenig.dev/he/case-studies">עבודות</a>
+      <a href="https://avi-koenig.dev/he/mindset">גישה</a>
+      <a href="https://avi-koenig.dev/he/resume">קורות חיים</a>
+      <a href="https://avi-koenig.dev/he/contact">יצירת קשר</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" type="button" aria-label="מעבר בין מצב בהיר לכהה">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      <span aria-current="true">HE</span>
+    </div>
+    <details class="menu">
+      <summary>תפריט</summary>
+      <ul>
+        <li><a href="index.he.html" aria-current="page">בית</a></li>
+        <li><a href="https://avi-koenig.dev/he/services">שירותים</a></li>
+        <li><a href="https://avi-koenig.dev/he/case-studies">עבודות</a></li>
+        <li><a href="https://avi-koenig.dev/he/mindset">גישה</a></li>
+        <li><a href="https://avi-koenig.dev/he/resume">קורות חיים</a></li>
+        <li><a href="https://avi-koenig.dev/he/contact">יצירת קשר</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap">
+<section class="hero">
+  <p class="hero-id"><strong>אבי קוניג</strong> מפתח Full-Stack בכיר עם התמחות ב-Backend</p>
+  <img class="portrait" src="profile-pic.jpg" width="400" height="400" alt="תמונת דיוקן של אבי קוניג">
+  <div class="hero-main">
+    <!-- NEW COPY: owner to approve -->
+    <h1>אני מבין מערכות קיימות במהירות ומשפר אותן באופן בטוח.</h1>
+    <p class="intro">אני מפתח ומשפר מערכות ייצור, עם דגש על נכונות לוגית, תחזוקה לטווח ארוך ואספקה אמינה גם תחת אילוצים מציאותיים.</p>
+    <p><bdi dir="ltr">8+</bdi> שנים בצוותי מוצר וייעוץ, עם התמקדות במערכות פנימיות ומודרניזציה של מערכות legacy.</p>
+    <div class="actions">
+      <a class="btn" href="https://avi-koenig.dev/he/resume">קורות חיים</a>
+      <a class="link" href="https://avi-koenig.dev/he/services">בואו נעבוד יחד</a>
+    </div>
+  </div>
+</section>
+<!-- NEW COPY: owner to approve -->
+<dl class="figures">
+  <div><dt>חודשים כמפתח היחיד במפעל</dt><dd><bdi dir="ltr">~18</bdi></dd></div>
+  <div><dt>אנשים שמשתמשים בפלטפורמה שבניתי</dt><dd><bdi dir="ltr">~50</bdi></dd></div>
+  <div><dt>מודולים <span class="nw">ב-Production</span></dt><dd><bdi dir="ltr">~20</bdi></dd></div>
+  <div><dt>קובצי בדיקות אוטומטיות, מבדיקות יחידה ועד קצה-לקצה</dt><dd><bdi dir="ltr">200+</bdi></dd></div>
+</dl>
+
+<section class="section compact" aria-labelledby="cs">
+  <div class="section-head">
+    <h2 id="cs">עבודות</h2>
+    <a class="link" href="https://avi-koenig.dev/he/case-studies">לכל העבודות</a>
+  </div>
+  <article>
+    <div class="case-parent split">
+      <div>
+        <h3 class="case-title">דיגיטציה של מפעל בן 50 שנה, לבד</h3>
+        <p class="case-role">מפתח יחיד, אחריות מקצה לקצה</p>
+      </div>
+      <div>
+        <h4 class="label">המצב</h4>
+        <p>יצרן מתכת ו-CNC בן 50 שנה ניהל את הייצור והמלאי בתהליכים ידניים ומנותקים. נתוני הייצור שכבר נאספו היו, למעשה, לכודים. לא הייתה קיימת קבוצת פיתוח; הייתי המפתח היחיד.</p>
+      </div>
+    </div>
+    <ol class="thread">
+      <li class="approach">
+        <div class="split">
+          <div>
+            <h4 class="label">הגישה</h4>
+            <p class="lead">כ-18 חודשים, כמהנדס יחיד</p>
+          </div>
+          <div>
+            <p>בניתי מערכת Manufacturing Execution System המשולבת <span class="nw">ב-Priority ERP</span>: אפליקציית ניהול <span class="nw">ב-Next.js/React</span>, ‏PWA בזמן אמת לרצפת הייצור <span class="nw">ב-Vue 3</span>, ושירותי Node/Express מוקלדים מעל SQL Server.</p>
+            <ul class="stack" dir="ltr"><li>Next.js</li><li>React</li><li>Vue 3</li><li>Node/Express</li><li>TypeScript</li><li>MS SQL Server</li><li>Priority ERP</li><li>Python/FastAPI</li><li>React Native</li><li>Docker</li></ul>
+          </div>
+        </div>
+      </li>
+      <li class="outcome">
+        <div class="panel split">
+          <div>
+            <h4 class="label">התוצאה</h4>
+            <p class="lead">המערכת אומצה בכל החברה</p>
+          </div>
+          <div>
+            <p>כ-50 אנשים, מהנהלה ומתכננים ועד מנהלי מלאי ורצפת הייצור (כולם חוץ מהנהלת חשבונות). היא הפכה למערכת הרישום היחידה שהפכה את הייצור והמלאי למדידים ולניתנים לפעולה בפעם הראשונה.</p>
+            <!-- NEW COPY: owner to approve -->
+            <a class="link" href="case-study.html">לקריאת העבודה המלאה</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </article>
+  <ul class="more">
+    <li><a href="https://avi-koenig.dev/he/case-studies#realtime-orders"><strong>שמירה על ביצועים גבוהים בפלטפורמת הזמנות בזמן אמת</strong> <span>מפתח Backend / אינטגרציות</span></a></li>
+    <li><a href="https://avi-koenig.dev/he/case-studies#legacy-dotnet-to-node"><strong>הובלת מעבר של חברת תקשורת ארצית מ-<bdi dir="ltr">C#/.NET + PL/SQL</bdi> אל Node.js</strong> <span>ראש צוות Full-Stack</span></a></li>
+  </ul>
+</section>
+
+<div class="section pair">
+  <section>
+    <h2>איך אני עובד</h2>
+    <ul class="principles">
+      <li><strong>מבין את התנהגות המערכת לפני ביצוע Refactoring</strong></li>
+      <li><strong>מבצע שיפורים הדרגתיים עם מנגנוני הגנה</strong> <span>בדיקות, תיעוד, שינוי מבוקר</span></li>
+      <li><strong>מאזן בין איכות הנדסית לבין אילוצי אספקה</strong> <span>ותחזוקה לטווח ארוך</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>סקירה קצרה</h2>
+    <dl class="spec">
+      <div><dt><bdi dir="ltr">TypeScript / Node.js</bdi></dt><dd><bdi dir="ltr">NestJS, REST, GraphQL</bdi></dd></div>
+      <div><dt>מערכות עתירות מסדי נתונים</dt><dd><bdi dir="ltr">Oracle PL/SQL, MSSQL, MongoDB</bdi></dd></div>
+      <div><dt>מוצרים פנימיים</dt><dd>מערכות CRM, לוחות בקרה וכלים תפעוליים</dd></div>
+    </dl>
+  </section>
+</div>
+
+<div class="section">
+  <div class="doors">
+    <section>
+      <h2>מה אני מחפש</h2>
+      <ul class="dots">
+        <li>תפקידי Backend בכירים או Full-Stack עם נטייה מובהקת <span class="nw">ל-Backend</span></li>
+        <li>צוותים העובדים עם מערכות קיימות, אינטגרציות או מורכבות תפעולית</li>
+        <li>סביבות עבודה תומכות עבודה מרחוק, עם אחריות ברורה ושיתוף פעולה</li>
+      </ul>
+      <a class="link" href="https://avi-koenig.dev/he/contact">יצירת קשר</a>
+    </section>
+    <section>
+      <h2>במה אני יכול לעזור</h2>
+      <ul class="dots">
+        <li>אפליקציות עסקיות מותאמות</li>
+        <li>אינטגרציות ואוטומציה</li>
+        <li>Priority ERP ותוכנה לייצור</li>
+        <li>מערכות קיימות ומודרניזציה של מערכות Legacy</li>
+      </ul>
+      <a class="link" href="https://avi-koenig.dev/he/services">שירותים</a>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>בואו נתחבר</strong> בדרך כלל אני חוזר תוך 24 שעות.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/avi-koenig/">לינקדאין</a></li>
+      <li><a href="https://github.com/Avi-E-Koenig">GitHub</a></li>
+      <li><a href="https://wa.me/972546912072">WhatsApp</a></li>
+      <li><a href="mailto:owner@avi-koenig.dev"><bdi dir="ltr">owner@avi-koenig.dev</bdi></a></li>
+      <li><a href="tel:+972546912072"><bdi dir="ltr">+972 54-691-2072</bdi></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
