@@ -10,7 +10,7 @@ import {
   offeringOrder,
   type TitledText,
 } from '@/content/services'
-import { localeAlternates } from '@/lib/seo'
+import { pageAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -26,7 +26,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: localeAlternates('/services', locale),
+    alternates: pageAlternates('/services'),
     openGraph: { title, description, type: 'website', siteName: 'Avi Koenig' },
     twitter: { card: 'summary', title, description },
   }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { localeAlternates } from '@/lib/seo'
+import { pageAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -16,7 +16,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: localeAlternates('/resume', locale),
+    alternates: pageAlternates('/resume'),
     openGraph: { title, description, type: 'website', siteName: 'Avi Koenig' },
     twitter: { card: 'summary', title, description },
   }

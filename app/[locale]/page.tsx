@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation'
 import FadeInImage from '@/components/FadeInImage'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 // import { localizedCaseStudies } from '@/content/case-studies'
-import { localeAlternates } from '@/lib/seo'
+import { pageAlternates } from '@/lib/seo'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/avi-koenig'
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: localeAlternates('', locale),
+    alternates: pageAlternates(''),
     openGraph: { title, description, type: 'website', siteName: 'Avi Koenig' },
     twitter: { card: 'summary', title, description },
   }
