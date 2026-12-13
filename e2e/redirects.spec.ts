@@ -44,3 +44,47 @@ test('a path that only starts with the letters is not a locale', async ({ reques
   const res = await request.get('/enx', { maxRedirects: 0 })
   expect(res.status()).toBe(404)
 })
+
+// The old site's routes (#43, Avi 2026-12-13): one hop from every form, prefixed or slashed.
+// 307 where the real page may come back, 308 where the move is final (lib/redirects.ts).
+const legacyRoutes = [
+  ['/resume', '/resume.pdf', 308],
+  ['/services', '/', 307],
+  ['/mindset', '/#how', 307],
+  ['/contact', '/#contact', 307],
+  ['/case-studies', '/#work', 308],
+] as const
+
+for (const [old, to, status] of legacyRoutes) {
+  for (const from of [old, `${old}/`, `/en${old}`, `/he${old}/`]) {
+    test(`${from} → one ${status} to ${to}`, async ({ request, baseURL }) => {
+      const res = await request.get(from, { maxRedirects: 0 })
+      expect(res.status()).toBe(status)
+      expect(new URL(res.headers()['location']!, baseURL).href).toBe(new URL(to, baseURL).href)
+
+      const next = await request.get(to, { maxRedirects: 0 })
+      expect(next.status()).toBe(200)
+    })
+  }
+}
+
+test('an old route keeps its query string', async ({ request, baseURL }) => {
+  const res = await request.get('/Mindset/?ref=cv', { maxRedirects: 0 })
+  expect(res.status()).toBe(307)
+  expect(new URL(res.headers()['location']!, baseURL).href).toBe(
+    new URL('/?ref=cv#how', baseURL).href,
+  )
+})
+
+// The fragment rides in the Location header; each engine must keep it and land on the section.
+for (const [old, hash] of [
+  ['/mindset', 'how'],
+  ['/contact', 'contact'],
+  ['/case-studies', 'work'],
+] as const) {
+  test(`${old} lands on Home's #${hash}`, async ({ page, baseURL }) => {
+    await page.goto(old)
+    expect(page.url()).toBe(new URL(`/#${hash}`, baseURL).href)
+    await expect(page.locator(`#${hash}`)).toBeInViewport()
+  })
+}
