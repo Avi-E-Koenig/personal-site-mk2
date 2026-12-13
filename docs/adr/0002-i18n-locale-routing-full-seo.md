@@ -1,6 +1,6 @@
 # Bilingual i18n uses [locale] path routing with full per-locale SEO
 
-**Status:** accepted
+**Status:** superseded in part by [0005](0005-rebuild-from-scratch-on-a-wiped-branch.md)
 
 We replaced mk2's cookie-based, no-URL-segment i18n (both languages served at the same URL) with idiomatic Next.js / next-intl **`[locale]` path routing**: English is the **unprefixed default** (`/`, `/case-studies`) and Hebrew is served under **`/he`** (`/he`, `/he/case-studies`). Both locales are server-rendered; the previous custom server-side translation hybrid is removed in favour of next-intl's server APIs, keeping client components to a minimum (RSC-first).
 

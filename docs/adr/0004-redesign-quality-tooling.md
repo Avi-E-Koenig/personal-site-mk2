@@ -1,6 +1,6 @@
 # Redesign quality tooling: Vitest, Playwright + axe, sweep and a pre-push gate
 
-**Status:** accepted
+**Status:** superseded in part by [0005](0005-rebuild-from-scratch-on-a-wiped-branch.md)
 
 The redesign ("H · Working Drawing") is built phase by phase into `experimental/redesign`, and each phase must pass the quality bar in `design-research/build-briefing.md`. The checks live in the repo so every phase, and every reviewer, runs the same ones:
 
