@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { fontVariables } from '@/app/fonts'
+import { RouteFocus } from '@/components/RouteFocus/RouteFocus'
 import { SiteFooter } from '@/components/SiteFooter/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader'
 import { SkipLink } from '@/components/SkipLink/SkipLink'
@@ -30,6 +31,7 @@ export async function SiteShell({ locale, children }: { locale: string; children
           {children}
         </main>
         <SiteFooter locale={locale} />
+        <RouteFocus />
       </body>
     </html>
   )
