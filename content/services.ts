@@ -41,8 +41,8 @@ type OfferingKey = keyof ServicesLocaleContent['offerings']
 
 /** Case Studies that back each offering, linked from its "Delivered" note. */
 const offeringCaseStudies: Record<OfferingKey, string[]> = {
-  production: [],
-  ai: [],
+  production: ['manufacturing-systems', 'cutting-optimization', 'supplier-documents'],
+  ai: ['management-reports'],
   integrations: [],
   training: [],
 }
