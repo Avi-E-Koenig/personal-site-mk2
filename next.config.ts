@@ -2,8 +2,11 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 // Vercel's preview toolbar (vercel.live) is only injected on preview deployments.
+// Sources per directive from https://vercel.com/docs/vercel-toolbar/managing-toolbar;
+// production gets none of them.
 const isPreview = process.env.VERCEL_ENV === 'preview'
-const vercelLive = isPreview ? ' https://vercel.live' : ''
+const toolbar = (...sources: string[]) => (isPreview ? ` ${sources.join(' ')}` : '')
+const vercelLive = toolbar('https://vercel.live')
 
 // Everything is same-origin. 'unsafe-inline' scripts are required because pages
 // are statically prerendered (no per-request nonce) and Next/next-themes inline
@@ -12,9 +15,9 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${vercelLive}`,
   `style-src 'self' 'unsafe-inline'${vercelLive}`,
-  `img-src 'self' data: blob:${vercelLive}`,
-  `font-src 'self'${vercelLive}`,
-  `connect-src 'self'${vercelLive}`,
+  `img-src 'self' data: blob:${toolbar('https://vercel.live', 'https://vercel.com')}`,
+  `font-src 'self'${toolbar('https://vercel.live', 'https://assets.vercel.com')}`,
+  `connect-src 'self'${toolbar('https://vercel.live', 'wss://ws-us3.pusher.com')}`,
   // Résumé page embeds /resume.pdf in an iframe.
   `frame-src 'self'${vercelLive}`,
   "frame-ancestors 'self'",
