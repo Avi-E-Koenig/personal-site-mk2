@@ -75,6 +75,7 @@ jobs:
       matrix:
         include:
           - { path: /, slug: home }
+          - { path: /no-such-page, slug: not-found }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
