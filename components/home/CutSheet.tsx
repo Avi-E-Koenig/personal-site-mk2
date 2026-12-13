@@ -8,9 +8,18 @@ import styles from './CutSheet.module.css'
 // width: labels are HTML (design-review-v3 P2).
 const { stock, parts, offcut: waste } = checkCutSheet(cutSheet)
 
-type Props = { caption: string; stamp: string; label: string; part: string; offcut: string }
+type Props = {
+  caption: string
+  stamp: string
+  label: string
+  part: string
+  offcut: string
+  /** the case study's full-width figure: also names the stock sheet in the legend, and
+   *  draws heavier lines that keep their width however far the drawing is scaled */
+  stock?: string
+}
 
-export function CutSheet({ caption, stamp, label, part, offcut }: Props) {
+export function CutSheet({ caption, stamp, label, part, offcut, stock: stockLabel }: Props) {
   return (
     <>
       <p className={styles.head}>
@@ -18,7 +27,7 @@ export function CutSheet({ caption, stamp, label, part, offcut }: Props) {
         <span className={styles.stamp}>{stamp}</span>
       </p>
       <svg
-        className={styles.sheet}
+        className={`${styles.sheet} ${stockLabel ? styles.large : ''}`}
         viewBox={`0 0 ${stock.w} ${stock.h}`}
         role="img"
         aria-label={label}
@@ -43,6 +52,12 @@ export function CutSheet({ caption, stamp, label, part, offcut }: Props) {
         />
       </svg>
       <p className={diagram.legend}>
+        {stockLabel && (
+          <span>
+            <i className={diagram.stock} aria-hidden="true" />
+            {stockLabel}
+          </span>
+        )}
         <span>
           <i className={diagram.part} aria-hidden="true" />
           {part}
