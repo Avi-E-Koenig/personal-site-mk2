@@ -1,0 +1,7 @@
+/* The page column: content up to --max wide, with px side margins (they must not grow with
+   the text size). Shared by the header, footer and page sections through `composes`. */
+.wrap {
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
