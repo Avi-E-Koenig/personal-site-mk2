@@ -1,0 +1,169 @@
+/* Ported from the prototype's hero. Small screens: one column, the title block's actions
+   on their own row. From 900px (56.25em): portrait beside both rows. From 1100px
+   (68.75em): text and map side by side on the 12-column grid. */
+
+.hero {
+  composes: wrap from '../../styles/layout.module.css';
+  padding-block: 32px 56px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.text {
+  padding-block-start: 8px;
+}
+
+.title {
+  max-width: 20ch;
+}
+
+.lead {
+  composes: lead from '../../styles/type.module.css';
+  margin-block: 24px 32px;
+}
+
+/* ---- title block: the drawing's title block, ruled cells ---- */
+.titleBlock {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  max-width: 560px;
+  border: 1px solid var(--line);
+}
+
+.titleBlock > * {
+  padding: 16px;
+}
+
+.portrait {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
+}
+
+.portrait img {
+  width: 88px;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.id {
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  font: 600 1.25rem/1.25 var(--sans);
+}
+
+.role {
+  margin-block-start: 2px;
+  color: var(--forest-ink);
+  font: 500 0.9375rem/1.4 var(--sans);
+}
+
+.tagline {
+  max-width: 44ch;
+  margin-block-start: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.years {
+  margin-block-start: 6px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buttons > * {
+  flex: 1 1 auto;
+}
+
+.cv {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.map {
+  margin-block-start: 40px;
+}
+
+@media (width > 56.25em) {
+  .hero {
+    padding-block: 48px 72px;
+  }
+
+  .map {
+    max-width: 820px;
+  }
+
+  .titleBlock {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .portrait {
+    grid-row: span 2;
+    border-bottom: 0;
+  }
+
+  .portrait img {
+    width: 112px;
+  }
+
+  .years {
+    font-size: 0.875rem;
+  }
+
+  .actions {
+    grid-column: auto;
+    align-items: flex-start;
+    border-top: 0;
+  }
+
+  .buttons > * {
+    flex: 0 1 auto;
+  }
+}
+
+@media (width > 68.75em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .text {
+    grid-column: 1 / 7;
+  }
+
+  .title {
+    max-width: 16ch;
+  }
+
+  .map {
+    grid-column: 7 / 13;
+    max-width: none;
+    margin-block-start: 0;
+  }
+}

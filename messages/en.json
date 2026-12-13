@@ -15,7 +15,81 @@
   "home": {
     "metaTitle": "Avi Koenig, Backend & Integration Engineer",
     "metaDescription": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
-    "heading": "Avi Koenig"
+    "hero": {
+      "title": "I connect the systems a business already runs on.",
+      "lead": "Built, shipped and kept running. Most recently: the ERP-connected production systems of a metal-cladding and CNC manufacturer, used every day by ~50 people.",
+      "portraitAlt": "Avi Koenig",
+      "name": "Avi Koenig",
+      "role": "Backend & Integration Engineer",
+      "tagline": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
+      "years": "9+ years building production systems",
+      "viewWork": "View work",
+      "contact": "Contact",
+      "resume": "Résumé (PDF)"
+    },
+    "map": {
+      "title": "Sheet 01   System map, metal-cladding and CNC manufacturer",
+      "nodes": {
+        "erp": {
+          "name": "Priority ERP",
+          "sub": "company ERP"
+        },
+        "mgmt": {
+          "name": "Management app",
+          "sub": "office, managers"
+        },
+        "hub": {
+          "name": "Backend / API services",
+          "sub": "integration layer"
+        },
+        "db": {
+          "name": "Manufacturing database",
+          "sub": "production data"
+        },
+        "nest": {
+          "name": "Nesting engine",
+          "sub": "third-party"
+        },
+        "floor": {
+          "name": "Factory-floor UI",
+          "sub": "tablets, operators"
+        }
+      },
+      "edges": {
+        "erp": ["orders, stock", "write-back to ERP"],
+        "mgmt": ["production status", "stock"],
+        "db": ["production status", "stock levels"],
+        "nest": ["production data", "cutting plans"],
+        "floor": ["cutting plans", "order scans"]
+      },
+      "legend": {
+        "hub": "integration layer",
+        "company": "company system",
+        "external": "third-party service"
+      },
+      "captions": {
+        "erp": {
+          "title": "Priority ERP ⇄ backend.",
+          "text": "Orders and stock come in; production results are written back."
+        },
+        "db": {
+          "title": "Manufacturing database.",
+          "text": "Production status and stock levels."
+        },
+        "nest": {
+          "title": "Third-party nesting engine.",
+          "text": "Production data goes out; cutting plans come back."
+        },
+        "floor": {
+          "title": "Factory floor.",
+          "text": "Operators scan an order number and get its cutting plan."
+        },
+        "mgmt": {
+          "title": "Management app.",
+          "text": "Production status and stock for the office."
+        }
+      }
+    }
   },
   "notFound": {
     "metaTitle": "Page not found · Avi Koenig",

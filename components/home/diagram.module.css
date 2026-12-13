@@ -1,0 +1,32 @@
+/* The line language shared by the drawings on Home: legend rows and their swatches. */
+
+.legend {
+  composes: mono from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  color: var(--soft);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* swatches: --line passes 3:1 on the surface, --forest too (ADR 0008 contrast table) */
+.legend i {
+  display: inline-block;
+  width: 20px;
+  height: 12px;
+  border: 1.25px solid var(--line);
+}
+
+.legend .fill {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+
+.legend .dash {
+  border-style: dashed;
+}
