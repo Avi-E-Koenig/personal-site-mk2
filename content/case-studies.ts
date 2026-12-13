@@ -1,123 +1,295 @@
 /**
- * Case Studies — the site's primary proof-of-work unit.
- * Each is anonymized (no employer names) and follows the shape
- * Headline → Situation → Approach → Outcome → Stack.
+ * Case Studies: the site's proof of work, from the approved prototype
+ * (design-research/mockups/direction-h-en). Anonymized: the client is never named.
  *
- * Bilingual by construction: the `en`/`he` fields are both required by the
- * type, so a Case Study can't ship half-translated.
+ * Facts come only from the prototype and the owner's answers (build brief, "Owner decisions").
+ * Every metric carries a qualifier saying how the number is known; the type requires it.
  */
 
-export interface CaseStudyLocaleContent {
-  headline: string
-  role: string
-  situation: string
-  approach: string
-  outcome: string
+/** How a number is known, shown next to it: "measured", "approximate", … */
+export type Qualifier = string
+
+export interface Metric {
+  value: string
+  label: string
+  detail: string
+  qualifier: Qualifier
 }
 
-export interface CaseStudy {
+/** The diagram drawn for a case study (inline SVG, rendered from data). */
+export type Visual = 'schematic' | 'cut-sheet' | 'ocr-flow' | 'ai-flow'
+
+/** A one-line result; the emphasized part is drawn in the outcome colour. */
+export interface Outcome {
+  emphasis?: string
+  text: string
+}
+
+/** One box in a flow diagram (OCR, AI), read top to bottom. */
+export interface FlowStep {
+  label: string
+  note?: string
+}
+
+/** One step of the case-study process strip. */
+export interface ProcessStep {
+  title: string
+  text: string
+  by: 'me' | 'third-party'
+}
+
+export interface TitledText {
+  title: string
+  text: string
+}
+
+interface CaseStudyBase {
   slug: string
-  featured?: boolean
-  stack: string[]
-  en: CaseStudyLocaleContent
-  he: CaseStudyLocaleContent
+  /** Card tag, e.g. "Manufacturing". */
+  sector: string
+  title: string
+  visual: Visual
+  /** True when the visual is a drawing of the idea, not project data. */
+  illustrative: boolean
 }
 
-export const caseStudies: CaseStudy[] = [
+/** The featured engagement; the other case studies are parts of it. */
+export interface Flagship extends CaseStudyBase {
+  kind: 'flagship'
+  summary: string
+  ownership: string
+  client: string
+  period: string
+  role: string
+  users: string
+  team: string
+  areas: TitledText[]
+}
+
+/** A piece of the flagship system, shown as a card; some have their own page. */
+export interface Part extends CaseStudyBase {
+  kind: 'part'
+  partOf: string
+  outcome: Outcome
+  visualCaption: string
+  flow?: FlowStep[]
+  /** Present when the part has its own case-study page. */
+  page?: CaseStudyPage
+}
+
+export interface CaseStudyPage {
+  problem: string
+  approach: string
+  client: string
+  partOf: string
+  role: string
+  team: string
+  usedBy: string
+  process: ProcessStep[]
+  operatorView: { caption: string; note: string }
+  myRole: string[]
+  teamText: string
+  results: Metric[]
+}
+
+export type CaseStudy = Flagship | Part
+
+const client = 'A ~50-year-old metal-cladding and CNC manufacturer'
+const role = 'Full-Stack Engineer & Technical Lead'
+const period = '2025 – September 2026'
+const ownership =
+  'I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations.'
+
+export const flagship: Flagship = {
+  kind: 'flagship',
+  slug: 'manufacturing-systems',
+  sector: 'Manufacturing',
+  title: 'Manufacturing systems and Priority ERP',
+  visual: 'schematic',
+  illustrative: false,
+  summary:
+    'For a metal-cladding and CNC manufacturer, I built and connected the software production ran on: ERP integrations, factory-floor apps, cutting optimization and supplier-document automation.',
+  ownership,
+  client,
+  period,
+  role,
+  users: '~50 people daily, across manufacturing, administration and management',
+  team: 'Led a junior developer; coordinated Priority ERP developers, website and IT providers',
+  areas: [
+    {
+      title: 'ERP integration',
+      text: 'Orders, stock and production status kept in step with Priority ERP.',
+    },
+    {
+      title: 'Factory-floor apps',
+      text: 'Tablet screens for operators, a management app for the office.',
+    },
+    {
+      title: 'Cutting optimization',
+      text: 'Third-party nesting plans delivered to the floor by order number.',
+    },
+    {
+      title: 'Supplier documents',
+      text: 'OCR extraction, validated and submitted to the ERP automatically.',
+    },
+  ],
+}
+
+export const parts: Part[] = [
   {
-    slug: 'factory-mes',
-    featured: true,
-    stack: [
-      'Next.js',
-      'React',
-      'Vue 3',
-      'Node/Express',
-      'TypeScript',
-      'MS SQL Server',
-      'Priority ERP',
-      'Python/FastAPI',
-      'React Native',
-      'Docker',
+    kind: 'part',
+    slug: 'cutting-optimization',
+    sector: 'Manufacturing',
+    title: 'Cutting optimization on the factory floor',
+    partOf: flagship.slug,
+    visual: 'cut-sheet',
+    illustrative: true,
+    visualCaption: 'operator tablet, one order',
+    outcome: {
+      emphasis: '12–17% less material waste',
+      text: 'measured. Operators scan an order and see a third-party optimized layout, synced with the ERP.',
+    },
+    page: {
+      problem:
+        'Most offcuts from a stock sheet get reused; the ones too small to use are waste the factory paid for. The problem was getting an optimized cutting layout for each order to the operator at the machine, and keeping it in step with the ERP.',
+      approach:
+        'The nesting engine is third-party. I built everything around it: the data integrations, two-way Priority ERP sync, the operator interface, layout rendering and the production workflow.',
+      client,
+      partOf: `Manufacturing systems and Priority ERP, ${period}`,
+      role,
+      team: 'Led a junior developer; coordinated Priority ERP developers',
+      usedBy: 'Operators, on factory-floor tablets',
+      process: [
+        {
+          title: 'Order data',
+          text: "Production data for the order is pulled from the company's systems.",
+          by: 'me',
+        },
+        {
+          title: 'Third-party optimization',
+          text: 'An external nesting engine calculates the layout.',
+          by: 'third-party',
+        },
+        {
+          title: 'Cutting layout',
+          text: 'The result is turned into a layout the floor can use.',
+          by: 'me',
+        },
+        {
+          title: 'Operator tablet',
+          text: 'The operator scans the order number and sees the layout on a visual canvas.',
+          by: 'me',
+        },
+        {
+          title: 'ERP sync',
+          text: 'Results go back to Priority ERP, and ERP changes flow in.',
+          by: 'me',
+        },
+      ],
+      operatorView: {
+        caption: 'operator tablet, one order',
+        note: 'The real screen shows the layout for the scanned order. This drawing only explains the idea; shapes, sizes and the offcut are invented.',
+      },
+      myRole: [
+        'Architecture',
+        'Integrations',
+        'ERP synchronization',
+        'Operator UI',
+        'Delivery',
+        'Production support',
+      ],
+      teamText: ownership,
+      results: [
+        {
+          value: '12–17%',
+          label: 'less material waste',
+          detail: 'Measured after optimized layouts reached the floor.',
+          qualifier: 'measured',
+        },
+        {
+          value: '₪20,000–30,000',
+          label: 'saved per month',
+          detail: 'Monthly saving in material, from the reduced waste.',
+          qualifier: 'estimated by company management',
+        },
+      ],
+    },
+  },
+  {
+    kind: 'part',
+    slug: 'supplier-documents',
+    sector: 'Manufacturing',
+    title: 'Supplier documents, read into the ERP',
+    partOf: flagship.slug,
+    visual: 'ocr-flow',
+    illustrative: false,
+    visualCaption: 'dozens to hundreds of line items',
+    outcome: {
+      emphasis: 'Seconds per document',
+      text: 'previously up to half a day of manual entry and cross-checking.',
+    },
+    flow: [
+      { label: 'Supplier document' },
+      { label: 'OCR extraction' },
+      { label: 'Validation', note: 'application + Priority' },
+      { label: 'Priority ERP record', note: 'submitted automatically' },
+      { label: 'Manager review', note: 'afterwards, flags issues' },
     ],
-    en: {
-      headline: 'Digitized a 50-year-old factory, single-handed',
-      role: 'Sole developer — end-to-end owner',
-      situation:
-        'A 50-year metal-cladding and CNC manufacturer ran production and inventory on manual, disconnected processes. Business data lived in a Priority ERP on SQL Server, but the production data that existed was effectively trapped — there was no way to use it to actually run the floor. There was no engineering team; I was the only developer.',
-      approach:
-        'Over roughly 18 months I built a Priority-ERP-integrated Manufacturing Execution System as the sole engineer: a Next.js/React management app, a real-time Vue 3 shop-floor PWA (live station monitoring, offline support, full Hebrew/RTL for factory tablets), and typed Node/Express services over SQL Server. I led a full JavaScript → TypeScript modernization, integrated CNC sheet-nesting optimization with automated write-back into the ERP, and shipped supporting services — a Python/FastAPI OCR microservice and a React Native barcode-scanner app — plus end-to-end auth/RBAC and Docker + GitHub Actions CI/CD.',
-      outcome:
-        'Adopted across the entire company — roughly 50 people, from management and planners to inventory managers and the shop floor (everyone but accounting). It became the single system of record that made production and inventory measurable and actionable for the first time: live order status, real inventory counts, traceability, and material/CNC visibility the business simply could not see before.',
-    },
-    he: {
-      headline: 'דיגיטציה של מפעל בן 50 שנה, לבד',
-      role: 'מפתח יחיד — אחריות מקצה לקצה',
-      situation:
-        'יצרן מתכת ו-CNC בן 50 שנה ניהל את הייצור והמלאי בתהליכים ידניים ומנותקים. נתוני העסק ישבו במערכת Priority ERP על SQL Server, אך נתוני הייצור שכבר נאספו היו, למעשה, לכודים — לא היה שום דרך להשתמש בהם כדי לנהל בפועל את רצפת הייצור. לא הייתה קיימת קבוצת פיתוח; הייתי המפתח היחיד.',
-      approach:
-        'במהלך כ-18 חודשים בניתי, כמהנדס יחיד, מערכת Manufacturing Execution System המשולבת ב-Priority ERP: אפליקציית ניהול ב-Next.js/React, PWA בזמן אמת לרצפת הייצור ב-Vue 3 (מעקב חי אחר תחנות, תמיכה במצב לא מקוון, Hebrew/RTL מלא לטאבלטים במפעל), ושירותי Node/Express מוקלדים מעל SQL Server. הובלתי מודרניזציה מלאה מ-JavaScript ל-TypeScript, שילבתי אופטימיזציית ניסור (nesting) ל-CNC עם כתיבה חוזרת אוטומטית אל ה-ERP, ופיתחתי שירותים תומכים — מיקרו-שירות OCR ב-Python/FastAPI ואפליקציית סריקת ברקוד ב-React Native — לצד אימות/הרשאות (auth/RBAC) מקצה לקצה ו-CI/CD עם Docker ו-GitHub Actions.',
-      outcome:
-        'המערכת אומצה בכל החברה — כ-50 אנשים, מהנהלה ומתכננים ועד מנהלי מלאי ורצפת הייצור (כולם חוץ מהנהלת חשבונות). היא הפכה למערכת הרישום היחידה שהפכה את הייצור והמלאי למדידים ולניתנים לפעולה בפעם הראשונה: סטטוס הזמנות בזמן אמת, ספירות מלאי אמיתיות, מעקב (traceability), ונראות חומרים/CNC שהעסק פשוט לא יכול היה לראות קודם.',
-    },
   },
   {
-    slug: 'realtime-orders',
-    stack: ['Node.js', 'TypeScript', 'MongoDB', 'ElasticSearch', 'API integrations'],
-    en: {
-      headline: 'Kept a high-volume order platform fast under real-time load',
-      role: 'Backend / Integrations Developer',
-      situation:
-        'A real-time order-management platform for a high-volume food-ordering business had to ingest and reconcile data from many disparate sources while staying responsive under heavy order traffic. Manual data-synchronization steps were slow and error-prone, and query/API latency directly affected the live ordering experience.',
-      approach:
-        'Built scalable backend services in Node.js and TypeScript, using MongoDB as the operational store and ElasticSearch for fast lookup, engineered to hold up under load. Designed integrations that kept orders and their supporting data consistent across systems in real time, profiled and optimized the hot database queries and API workflows, and automated data-synchronization tasks that had been manual.',
-      outcome:
-        'Lower response times on the optimized paths, and a recurring source of manual, error-prone work removed through automation.',
+    kind: 'part',
+    slug: 'management-reports',
+    sector: 'Applied AI',
+    title: 'Dynamic reports for management, from a Claude assistant',
+    partOf: flagship.slug,
+    visual: 'ai-flow',
+    illustrative: false,
+    visualCaption: 'question in, report back',
+    outcome: {
+      text: 'A production-grade Claude assistant. Managers ask a question and get a report built from live data, through a read-only MCP server.',
     },
-    he: {
-      headline: 'שמירה על ביצועים גבוהים בפלטפורמת הזמנות בזמן אמת',
-      role: 'מפתח Backend / אינטגרציות',
-      situation:
-        'פלטפורמת ניהול הזמנות בזמן אמת עבור עסק הזמנות מזון בנפח גבוה נדרשה לקלוט ולתאם נתונים ממקורות רבים ושונים, תוך שמירה על זמינות תחת עומס הזמנות כבד. שלבי סנכרון נתונים ידניים היו איטיים ורגישים לטעויות, וזמני תגובה של שאילתות/API השפיעו ישירות על חוויית ההזמנה בזמן אמת.',
-      approach:
-        'בניתי שירותי Backend הניתנים להרחבה ב-Node.js וב-TypeScript, תוך שימוש ב-MongoDB כמאגר הנתונים התפעולי וב-ElasticSearch לחיפוש מהיר, מתוכננים לעמוד בעומס. תכננתי אינטגרציות ששמרו על עקביות ההזמנות והנתונים הנלווים בין המערכות בזמן אמת, ביצעתי פרופיילינג ואופטימיזציה לשאילתות ולתהליכי API הקריטיים, ואוטמתי משימות סנכרון נתונים שהיו ידניות.',
-      outcome:
-        'זמני תגובה נמוכים יותר בנתיבים שעברו אופטימיזציה, וסילוק מקור חוזר של עבודה ידנית ורגישה לטעויות באמצעות אוטומציה.',
-    },
-  },
-  {
-    slug: 'legacy-dotnet-to-node',
-    stack: ['Node.js', 'Docker', 'CI/CD', 'Oracle PL/SQL', 'C#/.NET (migrated from)'],
-    en: {
-      headline: 'Led a national telecom off legacy C#/.NET + PL/SQL onto Node.js',
-      role: 'Full-Stack Tech Lead',
-      situation:
-        'A national telecom operator ran core services on C#/.NET with heavy business logic locked inside Oracle PL/SQL. The tightly-coupled stored-procedure logic made services hard to change and slow to onboard new engineers onto, and the delivery process around them was dated.',
-      approach:
-        'As tech lead, migrated C#/.NET + Oracle PL/SQL services to Node.js — deliberately decoupling business logic out of the database rather than lifting it as-is — and standardized the stack on Node.js and Docker for reproducible builds. Introduced Agile and CI/CD to tighten the delivery loop.',
-      outcome:
-        'Better service performance and a codebase the team could onboard into and change more easily, on a more consistent, automated delivery pipeline.',
-    },
-    he: {
-      headline: 'הובלת מעבר של חברת תקשורת ארצית מ-C#/.NET + PL/SQL אל Node.js',
-      role: 'ראש צוות Full-Stack',
-      situation:
-        'ספקית תקשורת ארצית הפעילה שירותי ליבה ב-C#/.NET עם לוגיקה עסקית כבדה נעולה בתוך Oracle PL/SQL. הלוגיקה, הכבולה חזק לתוך פרוצדורות מאוחסנות, הקשתה על ביצוע שינויים בשירותים והאטה את קליטת מפתחים חדשים, ותהליך האספקה סביבם היה מיושן.',
-      approach:
-        'כראש צוות, הובלתי מעבר של שירותי C#/.NET ו-Oracle PL/SQL אל Node.js — תוך ניתוק מכוון של הלוגיקה העסקית ממסד הנתונים במקום העברתה כמות שהיא — ותקננתי את המחסנית סביב Node.js ו-Docker לבנייה שחוזרת על עצמה. הטמעתי Agile ו-CI/CD כדי לחזק את מעגל האספקה.',
-      outcome:
-        'ביצועי שירות טובים יותר ובסיס קוד שהצוות יכול היה להיכנס אליו ולשנות בקלות רבה יותר, על גבי תהליך אספקה עקבי ואוטומטי יותר.',
-    },
+    flow: [
+      { label: 'Management question' },
+      { label: 'Claude assistant' },
+      { label: 'MCP server', note: 'guardrailed; read-only, queries only' },
+      { label: 'SQL database' },
+      { label: 'Dynamic report', note: 'back to management' },
+    ],
   },
 ]
 
-export const featuredCaseStudies = caseStudies.filter((c) => c.featured)
+/** The home page's "Selected impact" sheet, in display order. */
+export const selectedImpact: Metric[] = [
+  {
+    value: '~50',
+    label: 'people used it daily',
+    detail:
+      'Across manufacturing, administration and management, at a metal-cladding and CNC manufacturer.',
+    qualifier: 'approximate',
+  },
+  {
+    value: '12–17%',
+    label: 'less material waste from cutting optimization',
+    detail: 'Measured after optimized cutting layouts reached the factory floor.',
+    qualifier: 'measured',
+  },
+  {
+    value: 'Seconds',
+    label: 'per supplier document, previously up to half a day',
+    detail:
+      'OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.',
+    qualifier: 'process time, before and after',
+  },
+]
 
-export function localizedCaseStudies(locale: string) {
-  const lang = locale === 'he' ? 'he' : 'en'
-  return caseStudies.map((cs) => ({
-    slug: cs.slug,
-    featured: cs.featured,
-    stack: cs.stack,
-    ...cs[lang],
-  }))
+export const caseStudies: CaseStudy[] = [flagship, ...parts]
+
+/** Looks a case study up by slug; undefined when there is none. */
+export function findCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((cs) => cs.slug === slug)
+}
+
+/** Parts that have their own case-study page. */
+export function partsWithPage(): (Part & { page: CaseStudyPage })[] {
+  return parts.filter((part): part is Part & { page: CaseStudyPage } => Boolean(part.page))
 }

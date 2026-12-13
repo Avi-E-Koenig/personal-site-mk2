@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import ContactLinks from '@/components/ContactLinks'
 import SectionHeadingMarker from '@/components/SectionHeadingMarker'
-import { localizedCaseStudies } from '@/content/case-studies'
+import { caseStudies } from '@/content/case-studies'
 import {
   services,
   offeringCaseStudySlugs,
@@ -80,9 +80,7 @@ export default async function Services({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'services' })
   const content = services
-  const caseStudyHeadlines = new Map(
-    localizedCaseStudies(locale).map((cs) => [cs.slug, cs.headline]),
-  )
+  const caseStudyTitles = new Map(caseStudies.map((cs) => [cs.slug, cs.title]))
 
   return (
     <div className="section">
@@ -138,7 +136,7 @@ export default async function Services({ params }: { params: Promise<{ locale: s
                                 href={`/case-studies#${slug}`}
                                 className="link text-sm font-medium"
                               >
-                                {t('caseStudyLink')}: {caseStudyHeadlines.get(slug)} →
+                                {t('caseStudyLink')}: {caseStudyTitles.get(slug)} →
                               </Link>
                             </li>
                           ))}

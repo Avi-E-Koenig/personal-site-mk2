@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { localizedCaseStudies } from '@/content/case-studies'
+import { caseStudies, type CaseStudy } from '@/content/case-studies'
 import { pageAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
@@ -21,12 +21,14 @@ export async function generateMetadata({
   }
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+// Interim list until phase 4 builds the case-study pages from the design.
+function Summary({ cs }: { cs: CaseStudy }) {
+  if (cs.kind === 'flagship') return <>{cs.summary}</>
   return (
-    <div>
-      <p className="eyebrow mb-1.5">{label}</p>
-      <p className="text-text-secondary leading-relaxed">{children}</p>
-    </div>
+    <>
+      {cs.outcome.emphasis && <strong>{cs.outcome.emphasis}, </strong>}
+      {cs.outcome.text}
+    </>
   )
 }
 
@@ -34,8 +36,6 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'caseStudiesPage' })
-  const tc = await getTranslations({ locale, namespace: 'common' })
-  const caseStudies = localizedCaseStudies(locale)
 
   return (
     <div className="section">
@@ -49,30 +49,11 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
         <div className="space-y-6">
           {caseStudies.map((cs) => (
             <article key={cs.slug} id={cs.slug} className="card p-6 sm:p-8 scroll-mt-24">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                {cs.featured && (
-                  <span className="chip border-accent-500/40 text-accent-600 dark:text-accent-400">
-                    {tc('flagship')}
-                  </span>
-                )}
-                <span className="text-xs font-medium text-text-muted">{cs.role}</span>
-              </div>
-
-              <h2 className="text-h2 md:text-h2-md text-text-primary mb-6">{cs.headline}</h2>
-
-              <div className="space-y-5">
-                <Field label={t('fields.situation')}>{cs.situation}</Field>
-                <Field label={t('fields.approach')}>{cs.approach}</Field>
-                <Field label={t('fields.outcome')}>{cs.outcome}</Field>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-border-subtle flex flex-wrap gap-1.5">
-                {cs.stack.map((tech) => (
-                  <span key={tech} className="chip">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <p className="eyebrow mb-3">{cs.sector}</p>
+              <h2 className="text-h2 md:text-h2-md text-text-primary mb-4">{cs.title}</h2>
+              <p className="text-text-secondary leading-relaxed">
+                <Summary cs={cs} />
+              </p>
             </article>
           ))}
         </div>
