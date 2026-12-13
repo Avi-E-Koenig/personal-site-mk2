@@ -20,6 +20,23 @@ npm start       # serve the production build
 npm run lint    # ESLint (next core-web-vitals + typescript)
 ```
 
+### Checks
+
+`npm ci` installs a pre-push hook that runs commit-audit, lint, Stylelint, typecheck, Vitest and Prettier.
+Browser checks run on every PR into `experimental/redesign` (GitHub Actions). Why and how: [ADR 0004](docs/adr/0004-redesign-quality-tooling.md).
+
+```bash
+npm run lint:css        # Stylelint
+npm run typecheck       # tsc --noEmit
+npm test                # Vitest (unit + integration, jsdom)
+npm run test:e2e        # Playwright journeys + axe, against next build && next start
+npm run format:check    # Prettier
+node scripts/sweep.mjs http://localhost:3100/ 'main > *'      # responsive sweep, 3 engines
+node scripts/axe.mjs http://localhost:3100/ --theme=dark       # axe on one page/state
+node scripts/figma-diff.mjs http://localhost:3100 --pages=home # pixel diff vs the prototype
+node scripts/commit-audit.mjs                                  # commit granularity
+```
+
 ### Environment
 
 | Variable               | Purpose                                                    | Default                |
