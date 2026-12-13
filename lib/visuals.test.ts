@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aiFlow, cutSheet, ocrFlow, type CutSheetData } from '@/content/visuals'
+import { aiFlow, cutSheet, cuttingProcess, ocrFlow, type CutSheetData } from '@/content/visuals'
 import en from '@/messages/en.json'
 import { buildFlow, checkCutSheet } from './visuals'
 
@@ -49,6 +49,22 @@ describe('process flows', () => {
       label: 'SQL database',
       rail: { kind: 'gate', label: 'read-only, queries only' },
     })
+  })
+
+  it('resolves the case study strip, with the third-party nesting engine dashed', () => {
+    const steps = buildFlow(cuttingProcess, en.cutting.process.steps)
+
+    expect(steps.map((s) => s.label)).toEqual([
+      'Order data',
+      'Third-party optimization',
+      'Cutting layout',
+      'Operator tablet',
+      'ERP sync',
+    ])
+    expect(steps.filter((s) => s.kind === 'dashed').map((s) => s.label)).toEqual([
+      'Third-party optimization',
+    ])
+    expect(steps.every((s) => s.note)).toBe(true)
   })
 
   it('rejects a step whose words are missing', () => {

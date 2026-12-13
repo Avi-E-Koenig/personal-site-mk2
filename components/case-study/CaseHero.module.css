@@ -1,0 +1,116 @@
+/* Ported from the prototype's .cs-hero, .crumb, .cs-grid and .cs-facts. Small screens: one
+   column, the facts below the text. From 900px: text in columns 1–7, facts in 9–12. */
+
+.hero {
+  composes: wrap from '../../styles/layout.module.css';
+  padding-block: 48px 72px;
+}
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-end: 24px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* the separator is drawing, not text: a screen reader hears the list, not "slash" */
+.crumb li + li::before {
+  margin-inline: 8px;
+  content: '/' / '';
+}
+
+/* 44px targets (our own bar) */
+.crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px 24px; /* the prototype's 24px gap plus the facts' 32px margin when stacked */
+}
+
+.sheet {
+  composes: mono from '../../styles/type.module.css';
+  margin-block-end: 32px;
+  color: var(--soft);
+}
+
+/* 38px at 375px wide → 56px from 1200px (the prototype's case-study h1, smaller than Home's) */
+.title h1 {
+  max-width: 16ch;
+  font-size: clamp(2.375rem, 1.864rem + 2.182vw, 3.5rem);
+}
+
+.lead {
+  composes: lead from '../../styles/type.module.css';
+  margin-block-start: 24px;
+}
+
+.scope {
+  max-width: 56ch;
+  margin-block-start: 16px;
+}
+
+.facts {
+  align-self: end;
+  border: 1px solid var(--line);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr); /* 88px at default text, grows with it */
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts div:last-child {
+  border-bottom: 0;
+}
+
+.facts dt {
+  padding-block-start: 2px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-size: 0.9688rem;
+  line-height: 1.5;
+}
+
+/* very large text: term above value, so neither column gets squeezed to a few letters */
+@media (width < 20em) {
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@media (width > 56.25em) {
+  .crumb {
+    font-size: 0.875rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .title {
+    grid-column: 1 / 8;
+  }
+
+  .facts {
+    grid-column: 9 / 13;
+  }
+
+  .facts dt {
+    font-size: 0.875rem;
+  }
+}

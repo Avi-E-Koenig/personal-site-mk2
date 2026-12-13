@@ -17,6 +17,15 @@ describe('metrics', () => {
     ])
   })
 
+  it('gives every case study metric its qualifier', () => {
+    const metrics = buildMetrics(['waste', 'savings'], en.cutting.results)
+
+    expect(metrics.map((m) => [m.value, m.qualifier])).toEqual([
+      ['12–17%', 'measured'],
+      ['₪20,000–30,000', 'estimated by company management'],
+    ])
+  })
+
   it('rejects a metric whose qualifier is empty', () => {
     const text = { ...en.home.impact, waste: { ...en.home.impact.waste, qualifier: '  ' } }
 

@@ -39,3 +39,7 @@
 .legend .waste {
   border: 1.25px dashed var(--soft);
 }
+
+.legend .stock {
+  background: var(--paper);
+}

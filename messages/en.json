@@ -365,6 +365,100 @@
       }
     }
   },
+  "cutting": {
+    "metaTitle": "Cutting optimization on the factory floor · Avi Koenig",
+    "metaDescription": "Case study: getting optimized cutting layouts to operators at the machine, in step with Priority ERP. 12–17% less material waste, measured.",
+    "crumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "work": "Work",
+      "current": "Cutting optimization"
+    },
+    "sheet": "Sheet 04.1   Case study, manufacturing",
+    "title": "Cutting optimization on the factory floor",
+    "problem": "Most offcuts from a stock sheet get reused; the ones too small to use are waste the factory paid for. The problem was getting an optimized cutting layout for each order to the operator at the machine, and keeping it in step with the ERP.",
+    "scope": "The nesting engine is third-party. I built everything around it: the data integrations, two-way Priority ERP sync, the operator interface, layout rendering and the production workflow.",
+    "facts": {
+      "client": {
+        "term": "Client",
+        "value": "A ~50-year-old metal-cladding and CNC manufacturer"
+      },
+      "partOf": {
+        "term": "Part of",
+        "value": "Manufacturing systems and Priority ERP, 2025 – September 2026"
+      },
+      "role": {
+        "term": "Role",
+        "value": "Full-Stack Engineer & Technical Lead"
+      },
+      "team": {
+        "term": "Team",
+        "value": "Led a junior developer; coordinated Priority ERP developers"
+      },
+      "users": {
+        "term": "Used by",
+        "value": "Operators, on factory-floor tablets"
+      }
+    },
+    "process": {
+      "sheet": "Detail A",
+      "title": "How a cutting layout reaches the floor",
+      "steps": {
+        "order": "Order data",
+        "orderNote": "Production data for the order is pulled from the company's systems.",
+        "engine": "Third-party optimization",
+        "engineNote": "An external nesting engine calculates the layout.",
+        "layout": "Cutting layout",
+        "layoutNote": "The result is turned into a layout the floor can use.",
+        "tablet": "Operator tablet",
+        "tabletNote": "The operator scans the order number and sees the layout on a visual canvas.",
+        "sync": "ERP sync",
+        "syncNote": "Results go back to Priority ERP, and ERP changes flow in."
+      },
+      "built": "built by me",
+      "external": "third-party"
+    },
+    "figure": {
+      "sheet": "Detail B",
+      "title": "What the operator sees",
+      "caption": "operator tablet, one order",
+      "stamp": "illustrative, not project data",
+      "label": "Illustration: rectangular parts nested on a stock sheet to minimise offcut, with the remaining offcut outlined",
+      "stock": "stock sheet",
+      "part": "part",
+      "offcut": "offcut",
+      "note": "The real screen shows the layout for the scanned order. This drawing only explains the idea; shapes, sizes and the offcut are invented."
+    },
+    "role": {
+      "title": "My role",
+      "items": {
+        "architecture": "Architecture",
+        "integrations": "Integrations",
+        "erp": "ERP synchronization",
+        "ui": "Operator UI",
+        "delivery": "Delivery",
+        "support": "Production support"
+      },
+      "teamTitle": "Team",
+      "team": "I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations."
+    },
+    "results": {
+      "sheet": "Results",
+      "waste": {
+        "value": "12–17%",
+        "label": "less material waste",
+        "detail": "Measured after optimized layouts reached the floor.",
+        "qualifier": "measured"
+      },
+      "savings": {
+        "value": "₪20,000–30,000",
+        "label": "saved per month",
+        "detail": "Monthly saving in material, from the reduced waste.",
+        "qualifier": "estimated by company management"
+      }
+    },
+    "back": "Back to work"
+  },
   "notFound": {
     "metaTitle": "Page not found · Avi Koenig",
     "heading": "Page not found",

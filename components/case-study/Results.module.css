@@ -1,0 +1,44 @@
+/* Ported from the prototype's .impact with .cs-metrics. Small screens: metrics stacked, a
+   rule above the second. From 900px: two columns, a rule between them. */
+
+.results {
+  padding-block: 56px;
+  border-block: 1px solid var(--rule);
+}
+
+.wrap {
+  composes: wrap from '../../styles/layout.module.css';
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.metrics > * + * {
+  padding-block-start: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (width > 56.25em) {
+  .results {
+    padding-block: 72px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 0;
+  }
+
+  .metrics > * + * {
+    padding-block-start: 0;
+    padding-inline-start: 32px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .metrics > :first-child {
+    padding-inline-end: 32px;
+  }
+}

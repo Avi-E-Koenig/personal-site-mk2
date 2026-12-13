@@ -102,6 +102,12 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* A heading or section focused after a client-side navigation (components/RouteFocus): a
+   reading position, not a control, so no ring, like <main> under the skip link. */
+[data-route-focus]:focus {
+  outline: none;
+}
+
 @media (width > 56.25em) {
   body {
     font-size: 1.0625rem;

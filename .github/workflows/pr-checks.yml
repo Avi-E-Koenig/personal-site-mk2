@@ -75,6 +75,7 @@ jobs:
       matrix:
         include:
           - { path: /, slug: home }
+          - { path: /case-studies/cutting-optimization, slug: case-study }
           - { path: /no-such-page, slug: not-found }
     steps:
       - uses: actions/checkout@v7

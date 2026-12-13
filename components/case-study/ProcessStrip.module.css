@@ -1,0 +1,127 @@
+/* Ported from the prototype's .strip. Small screens: steps stacked, box beside its note,
+   arrows pointing down. From 900px: five columns, arrows pointing across. Below 420px (or at
+   large text sizes) the note goes under its box. */
+
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.strip li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.strip h3 {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+/* third-party: the same dashed outline as the nesting engine on the system map */
+.ext h3 {
+  border-style: dashed;
+}
+
+.strip p {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* the arrow to the next step: a line (::after) and its head (::before), drawn down the
+   gap from the box's left edge */
+.strip li:not(:last-child)::after,
+.strip li:not(:last-child)::before {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 24px;
+  content: '';
+}
+
+.strip li:not(:last-child)::after {
+  height: 20px;
+  border-inline-start: 1.5px solid var(--line);
+}
+
+.strip li:not(:last-child)::before {
+  top: calc(100% + 12px);
+  inset-inline-start: 20.5px;
+  border-inline: 4.5px solid transparent;
+  border-block-start: 8px solid var(--line);
+}
+
+.legend {
+  margin-block-start: 24px;
+}
+
+@media (width > 26.25em) {
+  .strip li {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (width > 56.25em) {
+  .strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .strip li {
+    display: block;
+  }
+
+  .strip h3 {
+    min-height: 72px;
+  }
+
+  .strip p {
+    margin-block-start: 10px;
+  }
+
+  .strip li:not(:last-child)::after {
+    top: 36px;
+    inset-inline: auto -20px;
+    width: 20px;
+    height: 0;
+    border-inline-start: 0;
+    border-top: 1.5px solid var(--line);
+  }
+
+  .strip li:not(:last-child)::before {
+    top: 31.75px;
+    inset-inline: auto -20px;
+    border-block: 4.5px solid transparent;
+    border-inline-start: 8px solid var(--line);
+    border-inline-end: 0;
+  }
+}
+
+@media (width > 68.75em) {
+  .strip {
+    gap: 28px;
+  }
+
+  .strip h3 {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .strip li:not(:last-child)::after {
+    inset-inline-end: -28px;
+    width: 28px;
+  }
+
+  .strip li:not(:last-child)::before {
+    inset-inline-end: -28px;
+  }
+}

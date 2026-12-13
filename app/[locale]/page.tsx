@@ -8,15 +8,16 @@ import { Hero } from '@/components/home/Hero'
 import { HowIWork } from '@/components/home/HowIWork'
 import { Impact } from '@/components/home/Impact'
 import { MoreWork } from '@/components/home/MoreWork'
+import { pageMetadata } from '@/lib/metadata'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'home' })
-  return {
+  return pageMetadata({
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: '/' },
-  }
+    path: '/',
+  })
 }
 
 /** Home: the prototype's eight sheets in order, each its own section component. */

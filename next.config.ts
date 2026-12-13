@@ -35,6 +35,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // proxy.ts strips trailing slashes itself, in the same single 308 as the legacy /en and /he
+  // prefixes; Next's own redirect would run first and make /en/ two hops.
+  skipTrailingSlashRedirect: true,
   experimental: {
     // app/global-not-found.tsx answers every unmatched URL. Next's documented fix when the
     // root layout sits under a dynamic segment (app/[locale]/layout.tsx): a not-found page

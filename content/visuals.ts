@@ -54,3 +54,13 @@ export const aiFlow: FlowStepData[] = [
   { label: 'database', rail: { kind: 'gate', label: 'gate' } },
   { label: 'report', note: 'reportNote', kind: 'strong' },
 ]
+
+/** The case study's process strip (Detail A); words in messages/en.json under
+ *  cutting.process.steps. The nesting engine is third-party, so its step is dashed. */
+export const cuttingProcess: FlowStepData[] = [
+  { label: 'order', note: 'orderNote' },
+  { label: 'engine', note: 'engineNote', kind: 'dashed' },
+  { label: 'layout', note: 'layoutNote' },
+  { label: 'tablet', note: 'tabletNote' },
+  { label: 'sync', note: 'syncNote' },
+]

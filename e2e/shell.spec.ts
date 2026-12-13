@@ -1,15 +1,18 @@
 import { expect, test } from '@playwright/test'
 import { notFoundPath, pages } from './pages'
 
-for (const path of [...pages.map((p) => p.path), notFoundPath]) {
+for (const { path, current } of [...pages, { path: notFoundPath, current: undefined }]) {
   test(`${path}: skip link, header, nav and footer`, async ({ page, browserName }) => {
     await page.goto(path)
 
     const nav = page.getByRole('navigation', { name: 'Main' })
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Mindset', 'Résumé', 'Contact'])
     await expect(nav.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume.pdf')
-    // Home and the 404 aren't in the nav, so nothing is marked current there.
-    await expect(nav.locator('[aria-current]')).toHaveCount(0)
+    // Home and the 404 aren't in the nav, so nothing is marked current there; a case study
+    // marks Work as the current section ("true"), never as this page.
+    await expect(nav.locator('[aria-current]')).toHaveText(current ? [current] : [])
+    if (current)
+      await expect(nav.getByRole('link', { name: current })).toHaveAttribute('aria-current', 'true')
     await expect(page.getByRole('link', { name: 'Avi Koenig' })).toHaveAttribute('href', '/')
     await expect(page.getByRole('contentinfo')).toContainText('avi-koenig.dev')
 
