@@ -2,11 +2,8 @@
    highlighting and swaps the drawing for flow cards on small screens. */
 
 .map {
-  margin: 0;
-}
-
-.frame {
   position: relative;
+  margin: 0;
   padding: 16px;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -103,7 +100,7 @@
 }
 
 @media (width > 56.25em) {
-  .frame {
+  .map {
     padding: 16px 16px 8px;
   }
 

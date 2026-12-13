@@ -38,78 +38,75 @@ export async function SystemMap({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'home.map' })
 
   return (
-    <figure className={styles.map} aria-labelledby="map-title">
-      <div className={styles.frame}>
-        <p className={styles.title} id="map-title">
-          {t('title')}
-        </p>
-        {/* One image with a name; the captions below carry the same facts as text. */}
-        <svg className={styles.svg} viewBox="0 0 600 470" role="img" aria-labelledby="map-title">
-          <defs>
-            <marker
-              id="map-arrow"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path d="M0,1.5 L9,5 L0,8.5 z" className={styles.arrow} />
-            </marker>
-          </defs>
-          {edges.map((e) => (
-            <g key={e.id} className={styles.edge}>
-              <path d={e.d} className={e.oneWay ? styles.oneWay : undefined} />
-              {[0, 1].map((line) => (
-                <text
-                  key={line}
-                  className={styles.edgeLabel}
-                  x={e.label.x}
-                  y={e.label.y + line * 16}
-                  textAnchor={e.label.end ? 'end' : undefined}
-                >
-                  {t(`edges.${e.id}.${line}`)}
-                </text>
-              ))}
-            </g>
-          ))}
-          {nodes.map((n) => (
-            <g key={n.id} className={`${styles.node} ${n.kind ? styles[n.kind] : ''}`}>
-              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="2" />
-              <text className={styles.nodeName} x={n.x + 14} y={n.y + (n.kind === 'hub' ? 30 : 26)}>
-                {t(`nodes.${n.id}.name`)}
+    // The figcaption names the figure natively; the SVG gets its own short name, and the
+    // caption list below carries every connection as text.
+    <figure className={styles.map}>
+      <figcaption className={styles.title}>{t('title')}</figcaption>
+      <svg className={styles.svg} viewBox="0 0 600 470" role="img" aria-label={t('svgLabel')}>
+        <defs>
+          <marker
+            id="map-arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0,1.5 L9,5 L0,8.5 z" className={styles.arrow} />
+          </marker>
+        </defs>
+        {edges.map((e) => (
+          <g key={e.id} className={styles.edge}>
+            <path d={e.d} className={e.oneWay ? styles.oneWay : undefined} />
+            {[0, 1].map((line) => (
+              <text
+                key={line}
+                className={styles.edgeLabel}
+                x={e.label.x}
+                y={e.label.y + line * 16}
+                textAnchor={e.label.end ? 'end' : undefined}
+              >
+                {t(`edges.${e.id}.${line}`)}
               </text>
-              <text className={styles.nodeSub} x={n.x + 14} y={n.y + (n.kind === 'hub' ? 50 : 44)}>
-                {t(`nodes.${n.id}.sub`)}
-              </text>
-            </g>
-          ))}
-        </svg>
+            ))}
+          </g>
+        ))}
+        {nodes.map((n) => (
+          <g key={n.id} className={`${styles.node} ${n.kind ? styles[n.kind] : ''}`}>
+            <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="2" />
+            <text className={styles.nodeName} x={n.x + 14} y={n.y + (n.kind === 'hub' ? 30 : 26)}>
+              {t(`nodes.${n.id}.name`)}
+            </text>
+            <text className={styles.nodeSub} x={n.x + 14} y={n.y + (n.kind === 'hub' ? 50 : 44)}>
+              {t(`nodes.${n.id}.sub`)}
+            </text>
+          </g>
+        ))}
+      </svg>
 
-        <p className={`${diagram.legend} ${styles.legend}`}>
-          <span>
-            <i className={diagram.fill} aria-hidden="true" />
-            {t('legend.hub')}
-          </span>
-          <span>
-            <i aria-hidden="true" />
-            {t('legend.company')}
-          </span>
-          <span>
-            <i className={diagram.dash} aria-hidden="true" />
-            {t('legend.external')}
-          </span>
-        </p>
+      <p className={`${diagram.legend} ${styles.legend}`}>
+        <span>
+          <i className={diagram.fill} aria-hidden="true" />
+          {t('legend.hub')}
+        </span>
+        <span>
+          <i aria-hidden="true" />
+          {t('legend.company')}
+        </span>
+        <span>
+          <i className={diagram.dash} aria-hidden="true" />
+          {t('legend.external')}
+        </span>
+      </p>
 
-        <ul className={styles.captions}>
-          {captionOrder.map((id) => (
-            <li key={id}>
-              <b>{t(`captions.${id}.title`)}</b> {t(`captions.${id}.text`)}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className={styles.captions}>
+        {captionOrder.map((id) => (
+          <li key={id}>
+            <b>{t(`captions.${id}.title`)}</b> {t(`captions.${id}.text`)}
+          </li>
+        ))}
+      </ul>
     </figure>
   )
 }

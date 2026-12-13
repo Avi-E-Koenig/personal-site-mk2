@@ -29,6 +29,7 @@
     },
     "map": {
       "title": "Sheet 01   System map, metal-cladding and CNC manufacturer",
+      "svgLabel": "Diagram: five systems around the integration layer, each connection listed below",
       "nodes": {
         "erp": {
           "name": "Priority ERP",
