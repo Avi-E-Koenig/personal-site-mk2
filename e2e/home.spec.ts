@@ -45,7 +45,6 @@ test('the nav and hero links land on their sections', async ({ page }) => {
 
 test('outbound links: case study, résumé and the five contact channels', async ({ page }) => {
   await page.goto('/')
-  // The case study arrives in phase 4: until then both links point at its final URL.
   const caseStudy = page.getByRole('link', { name: 'Read the case study' })
   await expect(caseStudy).toHaveCount(2)
   for (const link of await caseStudy.all()) {
