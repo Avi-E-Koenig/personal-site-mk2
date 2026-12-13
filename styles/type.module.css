@@ -1,0 +1,27 @@
+/* Text styles the prototype reuses across sections, composed into component modules. */
+
+/* .lead: 17px → 19px, soft, short measure */
+.lead {
+  max-width: 56ch;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* .mono: sheet numbers and metadata. 15px on small screens (design-review-v3 P2:
+   metadata never below 15px on mobile), 12.5px from 900px. */
+.mono {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+
+@media (width > 56.25em) {
+  .lead {
+    font-size: 1.1875rem;
+  }
+
+  .mono {
+    font-size: 0.7813rem;
+  }
+}
