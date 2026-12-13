@@ -15,6 +15,10 @@
   color: var(--soft);
 }
 
+.drawing {
+  display: none;
+}
+
 .svg {
   width: 100%;
   height: auto;
@@ -145,9 +149,142 @@
   }
 }
 
+/* Flow cards (prototype .flow): ERP, the hub, then the other systems branching off one
+   rail. The rails are borders on pseudo-elements, drawing only. */
+.flow {
+  /* the rail's indent: halved when large text leaves a narrow screen only ~10em wide */
+  --rail: 24px;
+}
+
+@media (width < 20em) {
+  .flow {
+    --rail: 12px;
+  }
+}
+
+.card {
+  position: relative;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.card.ext {
+  border-style: dashed;
+}
+
+.card.hub {
+  margin-block: 20px 12px;
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+.card.hub::before,
+.card.hub::after {
+  position: absolute;
+  inset-inline-start: var(--rail);
+  border-inline-start: 1.5px solid var(--line);
+  content: '';
+}
+
+.card.hub::before {
+  inset-block-end: 100%;
+  height: 20px;
+}
+
+.card.hub::after {
+  inset-block-start: 100%;
+  height: 12px;
+}
+
+.cardName {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.cardName span {
+  display: block;
+  color: var(--soft);
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+
+.io {
+  margin-block-start: 4px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.verbed {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+/* the prototype's 3.6em verb column; when the text can't keep 6em beside it (large text
+   on a narrow screen) the text wraps under the verb instead of breaking every word */
+.verb {
+  flex: 0 0 3.6em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.verbed > :last-child {
+  flex: 1 1 6em;
+  min-width: 0;
+}
+
+/* the prototype's #d8e8e0 is 3.76:1 on the dark forest; white passes (4.77:1) */
+.hub .cardName span,
+.hub .io {
+  color: var(--on-forest);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-inline-start: var(--rail);
+  padding-inline-start: var(--rail);
+}
+
+.branches > li::before,
+.branches > li::after {
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--rail) - 1px);
+  content: '';
+}
+
+.branches > li::before {
+  inset-block-start: 22px;
+  width: var(--rail);
+  border-block-start: 1.5px solid var(--line);
+}
+
+.branches > li::after {
+  inset-block: -13px -1px;
+  border-inline-start: 1.5px solid var(--line);
+}
+
+.branches > li:last-child::after {
+  inset-block-end: auto;
+  height: 36px;
+}
+
 @media (width > 56.25em) {
   .map {
     padding: 16px 16px 8px;
+  }
+
+  .drawing {
+    display: block;
+  }
+
+  .flow {
+    display: none;
   }
 
   .captions {
