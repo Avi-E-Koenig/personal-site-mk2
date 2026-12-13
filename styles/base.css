@@ -21,6 +21,10 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.6 var(--sans);
+
+  /* At 200% text on a 320px screen a long word ("understanding" in a heading) is wider
+     than the column: break it rather than scroll sideways (WCAG 1.4.10) */
+  overflow-wrap: break-word;
 }
 
 h1,
