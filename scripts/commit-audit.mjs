@@ -1,7 +1,6 @@
 // Commit check: one concern per commit, each with a "why" body (build brief, Guidelines E6).
 // Usage: node scripts/commit-audit.mjs [repo=.] [base] [tip=HEAD]
-//   base defaults to origin/main, the branch PRs go into (ADR 0011). Until the cutover,
-//   origin/rebuild is used instead when it is nearer (fewer commits to the tip).
+//   base defaults to origin/main, the branch PRs go into (ADR 0011).
 // Flags (exit 1 on any):
 //   NO-BODY   no body besides trailers (Co-Authored-By, Claude-Session, Signed-off-by); chore is exempt
 //   LIST      the subject lists several things ("a, b and c", "a and b and c")
@@ -22,12 +21,7 @@ const verify = (ref) => {
   }
 }
 
-// the candidate the tip is fewest commits ahead of; after the cutover that's always main
-const ahead = (ref) => Number(git('rev-list', '--count', `${ref}..${tip}`))
-const nearest = ['origin/main', 'origin/rebuild']
-  .filter(verify)
-  .sort((a, b) => ahead(a) - ahead(b))[0]
-const base = baseArg || (nearest ? verify(nearest) : '')
+const base = baseArg || verify('origin/main')
 const range = base ? `${base}..${tip}` : tip
 const shas = git('rev-list', '--reverse', range).split('\n').filter(Boolean)
 if (shas.length === 0) {
