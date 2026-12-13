@@ -38,7 +38,7 @@ const pairs = [
   ['soft', 'surface', 4.5, 'secondary text on cards'],
   ['forest-ink', 'paper', 4.5, 'links'],
   ['forest-ink', 'surface', 4.5, 'links on cards'],
-  ['on-forest', 'forest', 4.5, 'primary button text, hub node text'],
+  ['on-forest', 'forest', 4.5, 'primary button text, hub node and hub flow card text'],
   ['signal', 'paper', 4.5, 'metrics, outcome phrases'],
   ['signal', 'surface', 4.5, 'outcome phrases on cards'],
   ['signal', 'paper', 3, 'focus ring (1.4.11)'],
