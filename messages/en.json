@@ -15,7 +15,308 @@
   "home": {
     "metaTitle": "Avi Koenig, Backend & Integration Engineer",
     "metaDescription": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
-    "heading": "Avi Koenig"
+    "hero": {
+      "title": "I connect the systems a business already runs on.",
+      "lead": "Built, shipped and kept running. Most recently: the ERP-connected production systems of a metal-cladding and CNC manufacturer, used every day by ~50 people.",
+      "name": "Avi Koenig",
+      "role": "Backend & Integration Engineer",
+      "tagline": "Backend-leaning software engineer focused on business systems, integrations, and practical automation.",
+      "years": "9+ years building production systems",
+      "viewWork": "View work",
+      "contact": "Contact",
+      "resume": "Résumé (PDF)"
+    },
+    "map": {
+      "title": "Sheet 01   System map, metal-cladding and CNC manufacturer",
+      "svgLabel": "Diagram: five systems around the integration layer, each connection listed below",
+      "nodes": {
+        "erp": {
+          "name": "Priority ERP",
+          "sub": "company ERP"
+        },
+        "mgmt": {
+          "name": "Management app",
+          "sub": "office, managers"
+        },
+        "hub": {
+          "name": "Backend / API services",
+          "sub": "integration layer"
+        },
+        "db": {
+          "name": "Manufacturing database",
+          "sub": "production data"
+        },
+        "nest": {
+          "name": "Nesting engine",
+          "sub": "third-party"
+        },
+        "floor": {
+          "name": "Factory-floor UI",
+          "sub": "tablets, operators"
+        }
+      },
+      "edges": {
+        "erp": ["orders, stock", "write-back to ERP"],
+        "mgmt": ["production status", "stock"],
+        "db": ["production status", "stock levels"],
+        "nest": ["production data", "cutting plans"],
+        "floor": ["cutting plans", "order scans"]
+      },
+      "legend": {
+        "hub": "integration layer",
+        "company": "company system",
+        "external": "third-party service"
+      },
+      "captions": {
+        "erp": {
+          "title": "Priority ERP ⇄ backend.",
+          "text": "Orders and stock come in; production results are written back."
+        },
+        "db": {
+          "title": "Manufacturing database.",
+          "text": "Production status and stock levels."
+        },
+        "nest": {
+          "title": "Third-party nesting engine.",
+          "text": "Production data goes out; cutting plans come back."
+        },
+        "floor": {
+          "title": "Factory floor.",
+          "text": "Operators scan an order number and get its cutting plan."
+        },
+        "mgmt": {
+          "title": "Management app.",
+          "text": "Production status and stock for the office."
+        }
+      }
+    },
+    "impact": {
+      "sheet": "Sheet 02   Selected impact",
+      "people": {
+        "value": "~50",
+        "label": "people used it daily",
+        "detail": "Across manufacturing, administration and management, at a metal-cladding and CNC manufacturer.",
+        "qualifier": "approximate"
+      },
+      "waste": {
+        "value": "12–17%",
+        "label": "less material waste from cutting optimization",
+        "detail": "Measured after optimized cutting layouts reached the factory floor.",
+        "qualifier": "measured"
+      },
+      "documents": {
+        "value": "Seconds",
+        "label": "per supplier document, previously up to half a day",
+        "detail": "OCR and validation replace manual entry and cross-checking. A manager reviews the ERP record afterwards.",
+        "qualifier": "process time, before and after"
+      }
+    },
+    "featured": {
+      "sheet": "Sheet 03   Featured case study",
+      "title": "Manufacturing systems and Priority ERP",
+      "lead": "For a metal-cladding and CNC manufacturer, I built and connected the software production ran on: ERP integrations, factory-floor apps, cutting optimization and supplier-document automation.",
+      "body": "I owned the technical work end to end. I led a junior developer, oversaw the external Priority ERP developers and the website and IT providers, and worked with management and operations.",
+      "facts": {
+        "client": {
+          "term": "Client",
+          "value": "A ~50-year-old metal-cladding and CNC manufacturer"
+        },
+        "dates": {
+          "term": "Dates",
+          "value": "2025 – September 2026"
+        },
+        "role": {
+          "term": "Role",
+          "value": "Full-Stack Engineer & Technical Lead"
+        },
+        "users": {
+          "term": "Users",
+          "value": "~50 people daily, across manufacturing, administration and management"
+        },
+        "team": {
+          "term": "Team",
+          "value": "Led a junior developer; coordinated Priority ERP developers, website and IT providers"
+        }
+      },
+      "parts": {
+        "erp": {
+          "title": "ERP integration",
+          "text": "Orders, stock and production status kept in step with Priority ERP."
+        },
+        "floor": {
+          "title": "Factory-floor apps",
+          "text": "Tablet screens for operators, a management app for the office."
+        },
+        "cutting": {
+          "title": "Cutting optimization",
+          "text": "Third-party nesting plans delivered to the floor by order number."
+        },
+        "documents": {
+          "title": "Supplier documents",
+          "text": "OCR extraction, validated and submitted to the ERP automatically."
+        }
+      },
+      "cta": "Read the case study"
+    },
+    "more": {
+      "sheet": "Sheet 04   More work",
+      "title": "Three pieces of the same system",
+      "cut": {
+        "number": "04.1",
+        "tag": "Manufacturing",
+        "title": "Cutting optimization on the factory floor",
+        "outcome": "12–17% less material waste",
+        "rest": ", measured. Operators scan an order and see a third-party optimized layout, synced with the ERP.",
+        "visual": {
+          "caption": "operator tablet, one order",
+          "stamp": "illustrative",
+          "label": "Illustration: parts nested on a stock sheet, with a small offcut left over",
+          "part": "part",
+          "offcut": "offcut"
+        },
+        "link": "Read the case study"
+      },
+      "ocr": {
+        "number": "04.2",
+        "tag": "Manufacturing",
+        "title": "Supplier documents, read into the ERP",
+        "outcome": "Seconds per document",
+        "rest": ", previously up to half a day of manual entry and cross-checking.",
+        "visual": {
+          "caption": "dozens to hundreds of line items",
+          "label": "Supplier document flow",
+          "document": "Supplier document",
+          "ocr": "OCR extraction",
+          "validation": "Validation",
+          "validationNote": "application + Priority",
+          "record": "Priority ERP record",
+          "recordNote": "submitted automatically",
+          "review": "Manager review",
+          "reviewNote": "afterwards, flags issues"
+        }
+      },
+      "ai": {
+        "number": "04.3",
+        "tag": "Applied AI",
+        "title": "Dynamic reports for management, from a Claude assistant",
+        "rest": "A production-grade Claude assistant. Managers ask a question and get a report built from live data, through a read-only MCP server.",
+        "visual": {
+          "caption": "question in, report back",
+          "label": "Management asks the assistant; the assistant queries the SQL database through a read-only, guardrailed MCP server; a report goes back",
+          "question": "Management question",
+          "assistant": "Claude assistant",
+          "mcp": "MCP server",
+          "mcpNote": "guardrailed",
+          "gate": "read-only, queries only",
+          "database": "SQL database",
+          "report": "Dynamic report",
+          "reportNote": "back to management"
+        }
+      }
+    },
+    "experience": {
+      "sheet": "Sheet 05   Experience",
+      "title": "Five roles since 2017",
+      "roles": {
+        "manufacturer": {
+          "dates": "2025 – Sep 2026",
+          "role": "Full-Stack Engineer & Technical Lead",
+          "org": "Metal-cladding and CNC manufacturer",
+          "line": "Business-critical systems, Priority ERP, factory operations, optimization, OCR, AI, infrastructure and technical leadership."
+        },
+        "flare": {
+          "dates": "2023 – 2024",
+          "role": "Backend Infrastructure Developer",
+          "org": "FLARE",
+          "line": "NestJS and GraphQL; direct NetSuite APIs; financial audit workflows for pre-IPO readiness, with Deloitte representatives."
+        },
+        "tictuk": {
+          "dates": "2021 – 2022",
+          "role": "Backend / Integrations Developer",
+          "org": "Tictuk",
+          "line": "Maintained Node.js and TypeScript services for sync, validation and data transfer, on MongoDB, Elasticsearch, Kafka and RabbitMQ."
+        },
+        "partner": {
+          "dates": "2020 – 2021",
+          "role": "Full-Stack Tech Lead",
+          "org": "Partner Telecom",
+          "line": "Modernization and developer enablement."
+        },
+        "eden": {
+          "dates": "2017 – 2020",
+          "role": "Full-Stack Developer",
+          "org": "Eden Internet Systems",
+          "line": "ERP dispatch and quoting workflows; legacy modernization."
+        }
+      },
+      "fit": {
+        "title": "Where I fit",
+        "integration": {
+          "title": "Integration",
+          "text": "ERPs, apps, databases and external services connected, with data that stays correct in both directions."
+        },
+        "backend": {
+          "title": "Backend",
+          "text": "TypeScript and Node.js services on database-heavy systems, built to be maintained by the next person."
+        },
+        "delivery": {
+          "title": "Implementation and delivery",
+          "text": "From requirements to daily use, working directly with management, providers and the people on the floor."
+        }
+      },
+      "stack": {
+        "label": "Stack.",
+        "text": "TypeScript / Node.js (NestJS, REST, GraphQL); Oracle PL/SQL, MSSQL, MongoDB; Elasticsearch; Kafka, RabbitMQ; Docker, CI/CD; Priority ERP, NetSuite APIs; Claude and MCP."
+      }
+    },
+    "how": {
+      "sheet": "Sheet 06   How I work",
+      "title": "I understand the system before I change it.",
+      "operation": {
+        "title": "Understand the operation",
+        "text": "I talk with the people who use a system and learn the real workflow before I change it."
+      },
+      "people": {
+        "title": "Build for the people using it",
+        "text": "Software should be useful where it is used: at the machine, in the office, in a manager's report."
+      },
+      "outcome": {
+        "title": "Own the outcome",
+        "text": "I deliver, then stay with it: monitoring, supporting and refining systems in production."
+      }
+    },
+    "about": {
+      "sheet": "Sheet 07   About",
+      "title": "I like understanding how things work. Especially when they don't.",
+      "support": "I came to software through support: six years in helpdesk and IT, from 2011, keeping business systems running. In 2017 I moved into development at the same company, and I still start where support taught me to, with how a system actually behaves.",
+      "instructor": "Before tech I was an IDF drill instructor, which taught me to explain things clearly. I use that every day with operators, managers and other developers. Hebrew and English native, French conversational."
+    },
+    "contact": {
+      "sheet": "Sheet 08   Contact",
+      "title": "Let's connect",
+      "looking": "Right now I'm looking for backend, integration and implementation roles that combine hands-on development with problem-solving and working with people.",
+      "reach": "If you'd like to discuss a role or collaboration, you can reach me via email, LinkedIn, WhatsApp, or phone. I usually respond within 24 hours.",
+      "email": {
+        "label": "Email",
+        "text": "owner@avi-koenig.dev"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "text": "in/avi-koenig"
+      },
+      "github": {
+        "label": "GitHub",
+        "text": "Avi-E-Koenig"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "text": "+972 54-691-2072"
+      },
+      "phone": {
+        "label": "Phone",
+        "text": "+972 54-691-2072"
+      }
+    }
   },
   "notFound": {
     "metaTitle": "Page not found · Avi Koenig",

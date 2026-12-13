@@ -15,7 +15,9 @@ Phase 1 of the rebuild lays down what every page shares, ported from the approve
 - **Mobile first, breakpoints in em.** The prototype is written desktop-first with `max-width` queries at 1100px and 900px. Here the base is the small-screen layout, and `(width > 56.25em)` / `(width > 68.75em)` add the wider ones. Range syntax keeps the prototype's boundaries exact (900px itself is still the small layout), and em follows the browser's text size.
 - **Fluid headings.** h1 and h2 scale with `clamp()` between the prototype's mobile size at 375px and its desktop size at 1200px (h1 38 → 64px, h2 30 → 40px), and stop there. The prototype steps at breakpoints instead, so between 375px and 1200px heading sizes differ from it on purpose (spec #33: fluid type, capped). Smaller text keeps the prototype's two steps, in rem.
 - **px where text size must not change them:** page margins (`--margin` 20 → 48px), button and header padding. At 200% text on a 320px screen, rem margins would squeeze the content.
-- **Fonts** come through `next/font/google`, self-hosted at build: Frank Ruhl Libre 500, IBM Plex Sans 400/500/600, IBM Plex Mono 400, Latin subset, `display: swap` with Next's metric-adjusted fallbacks. Google serves Plex Sans as one variable file, so three preloaded files cover every weight. Lighthouse measures CLS 0.
+- **Fonts** are self-hosted through next/font: Frank Ruhl Libre 500, IBM Plex Sans 400/500/600, IBM Plex Mono 400, Latin subset, `display: swap` with metric-adjusted fallbacks. Three preloaded files cover every weight. Lighthouse measures CLS 0.
+  - Frank Ruhl Libre and Plex Mono come from `next/font/google`, which downloads them at build time.
+  - **Plex Sans is a committed file loaded with `next/font/local`** (`app/fonts/`, OFL licence beside it), added in phase 2. Google picks the file by user agent, and next/font asks as Chrome 104. It gets a compatibility build whose 500 and 600 weights Chromium draws about 5% wider than the current file; Firefox and WebKit draw both alike. Bold lines then wrapped differently from the prototype (Experience 22px taller at 1440). The committed file is the one Google serves a current Chrome (v23, one variable file for weights 400–600), so all three engines match the prototype. Update it by fetching the Latin file from Google's CSS with a current browser user agent.
 - **Focus.** One rule for everything: a 2px `--signal` outline, offset 2px (3px on links). Every hover effect also applies on `:focus-visible`. Inside the dark band, `--signal` is swapped for `--signal-deep`, so the ring passes 3:1 there too. `<main>` (the skip link's target, `tabindex="-1"`) shows no ring because it isn't a control.
 - **The header nav has four items: Work, Mindset, Résumé, Contact** (Avi). Services stays hidden until its page exists. Linking it to an unrelated section would say the wrong thing about where it goes (WCAG 2.4.4). Résumé links to `/resume.pdf`, which the phase 4 route handler serves; until then it returns 404. Work is marked `aria-current="page"` on case studies. On Home the items are section links, so none is current.
 - **Shared shell.** `app/SiteShell.tsx` renders the document (fonts, theme script, skip link, header, `<main id="main">`, footer) for both the `[locale]` layout and the global 404, which bypasses that layout. It lives under `app/` because it renders `<html>` and `<head>`.
@@ -24,30 +26,30 @@ Phase 1 of the rebuild lays down what every page shares, ported from the approve
 
 ## Contrast (both themes)
 
-Measured with `node scripts/contrast.mjs`, which reads `styles/tokens.css`, so the table can't drift from the stylesheet. The band values come from the prototype's `.band` rule until its CSS module exists (phase 2).
+Measured with `node scripts/contrast.mjs`, which reads `styles/tokens.css`, so the table can't drift from the stylesheet. The band's own colours are the `--band-*` tokens (phase 2); `components/home/Featured.module.css` redefines the colour tokens with them inside the band.
 
-| Pair                      | Use                                                           | Min   | Light                     | Dark                      |
-| ------------------------- | ------------------------------------------------------------- | ----- | ------------------------- | ------------------------- |
-| `ink` on `paper`          | body text                                                     | 4.5:1 | 14.25 (#1a2122 / #eef0ec) | 14.76 (#e5ebe8 / #121917) |
-| `ink` on `surface`        | text on cards and figures                                     | 4.5:1 | 15.47 (#1a2122 / #f8f9f6) | 13.03 (#e5ebe8 / #1b2522) |
-| `soft` on `paper`         | secondary text, metadata                                      | 4.5:1 | 7.03 (#475254 / #eef0ec)  | 8.51 (#a9b6b2 / #121917)  |
-| `soft` on `surface`       | secondary text on cards                                       | 4.5:1 | 7.63 (#475254 / #f8f9f6)  | 7.51 (#a9b6b2 / #1b2522)  |
-| `forest-ink` on `paper`   | links                                                         | 4.5:1 | 7.04 (#1f5a43 / #eef0ec)  | 9.61 (#8ecbaf / #121917)  |
-| `forest-ink` on `surface` | links on cards                                                | 4.5:1 | 7.64 (#1f5a43 / #f8f9f6)  | 8.48 (#8ecbaf / #1b2522)  |
-| `on-forest` on `forest`   | primary button text, hub node text                            | 4.5:1 | 8.07 (#fff / #1f5a43)     | 4.77 (#fff / #338061)     |
-| `signal` on `paper`       | metrics, outcome phrases                                      | 4.5:1 | 5.17 (#b23c0a / #eef0ec)  | 6.17 (#f0743a / #121917)  |
-| `signal` on `surface`     | outcome phrases on cards                                      | 4.5:1 | 5.61 (#b23c0a / #f8f9f6)  | 5.44 (#f0743a / #1b2522)  |
-| `signal` on `paper`       | focus ring (1.4.11)                                           | 3:1   | 5.17 (#b23c0a / #eef0ec)  | 6.17 (#f0743a / #121917)  |
-| `signal` on `surface`     | focus ring on cards (1.4.11)                                  | 3:1   | 5.61 (#b23c0a / #f8f9f6)  | 5.44 (#f0743a / #1b2522)  |
-| `line` on `paper`         | diagram lines, node borders, hover/focus card border (1.4.11) | 3:1   | 3.83 (#6f7b78 / #eef0ec)  | 5.16 (#7f8d89 / #121917)  |
-| `line` on `surface`       | diagram lines on figures (1.4.11)                             | 3:1   | 4.16 (#6f7b78 / #f8f9f6)  | 4.55 (#7f8d89 / #1b2522)  |
-| `forest` on `surface`     | hub node, legend swatch (1.4.11)                              | 3:1   | 7.64 (#1f5a43 / #f8f9f6)  | 3.30 (#338061 / #1b2522)  |
-| `deep-ink` on `deep`      | band: text                                                    | 4.5:1 | 13.15 (#e5ebe8 / #12261e) | 10.81 (#e5ebe8 / #1a362c) |
-| `deep-soft` on `deep`     | band: secondary text                                          | 4.5:1 | 8.05 (#a9bdb5 / #12261e)  | 6.61 (#a9bdb5 / #1a362c)  |
-| `bandLink` on `deep`      | band: links                                                   | 4.5:1 | 8.56 (#8ecbaf / #12261e)  | 7.03 (#8ecbaf / #1a362c)  |
-| `signal-deep` on `deep`   | band: focus ring (1.4.11)                                     | 3:1   | 5.50 (#f0743a / #12261e)  | 4.52 (#f0743a / #1a362c)  |
-| `deep-line` on `deep`     | band: lines (1.4.11)                                          | 3:1   | 3.01 (#5d7068 / #12261e)  | 3.49 (#6f8a7f / #1a362c)  |
-| `deep-ink` on `bandPaper` | band: text on node cards                                      | 4.5:1 | 11.93 (#e5ebe8 / #182e25) | 11.93 (#e5ebe8 / #182e25) |
+| Pair                       | Use                                                           | Min   | Light                     | Dark                      |
+| -------------------------- | ------------------------------------------------------------- | ----- | ------------------------- | ------------------------- |
+| `ink` on `paper`           | body text                                                     | 4.5:1 | 14.25 (#1a2122 / #eef0ec) | 14.76 (#e5ebe8 / #121917) |
+| `ink` on `surface`         | text on cards and figures                                     | 4.5:1 | 15.47 (#1a2122 / #f8f9f6) | 13.03 (#e5ebe8 / #1b2522) |
+| `soft` on `paper`          | secondary text, metadata                                      | 4.5:1 | 7.03 (#475254 / #eef0ec)  | 8.51 (#a9b6b2 / #121917)  |
+| `soft` on `surface`        | secondary text on cards                                       | 4.5:1 | 7.63 (#475254 / #f8f9f6)  | 7.51 (#a9b6b2 / #1b2522)  |
+| `forest-ink` on `paper`    | links                                                         | 4.5:1 | 7.04 (#1f5a43 / #eef0ec)  | 9.61 (#8ecbaf / #121917)  |
+| `forest-ink` on `surface`  | links on cards                                                | 4.5:1 | 7.64 (#1f5a43 / #f8f9f6)  | 8.48 (#8ecbaf / #1b2522)  |
+| `on-forest` on `forest`    | primary button text, hub node text                            | 4.5:1 | 8.07 (#fff / #1f5a43)     | 4.77 (#fff / #338061)     |
+| `signal` on `paper`        | metrics, outcome phrases                                      | 4.5:1 | 5.17 (#b23c0a / #eef0ec)  | 6.17 (#f0743a / #121917)  |
+| `signal` on `surface`      | outcome phrases on cards                                      | 4.5:1 | 5.61 (#b23c0a / #f8f9f6)  | 5.44 (#f0743a / #1b2522)  |
+| `signal` on `paper`        | focus ring (1.4.11)                                           | 3:1   | 5.17 (#b23c0a / #eef0ec)  | 6.17 (#f0743a / #121917)  |
+| `signal` on `surface`      | focus ring on cards (1.4.11)                                  | 3:1   | 5.61 (#b23c0a / #f8f9f6)  | 5.44 (#f0743a / #1b2522)  |
+| `line` on `paper`          | diagram lines, node borders, hover/focus card border (1.4.11) | 3:1   | 3.83 (#6f7b78 / #eef0ec)  | 5.16 (#7f8d89 / #121917)  |
+| `line` on `surface`        | diagram lines on figures (1.4.11)                             | 3:1   | 4.16 (#6f7b78 / #f8f9f6)  | 4.55 (#7f8d89 / #1b2522)  |
+| `forest` on `surface`      | hub node, legend swatch (1.4.11)                              | 3:1   | 7.64 (#1f5a43 / #f8f9f6)  | 3.30 (#338061 / #1b2522)  |
+| `deep-ink` on `deep`       | band: text                                                    | 4.5:1 | 13.15 (#e5ebe8 / #12261e) | 10.81 (#e5ebe8 / #1a362c) |
+| `deep-soft` on `deep`      | band: secondary text                                          | 4.5:1 | 8.05 (#a9bdb5 / #12261e)  | 6.61 (#a9bdb5 / #1a362c)  |
+| `band-link` on `deep`      | band: links                                                   | 4.5:1 | 8.56 (#8ecbaf / #12261e)  | 7.03 (#8ecbaf / #1a362c)  |
+| `signal-deep` on `deep`    | band: focus ring (1.4.11)                                     | 3:1   | 5.50 (#f0743a / #12261e)  | 4.52 (#f0743a / #1a362c)  |
+| `deep-line` on `deep`      | band: lines (1.4.11)                                          | 3:1   | 3.01 (#5d7068 / #12261e)  | 3.49 (#6f8a7f / #1a362c)  |
+| `deep-ink` on `band-paper` | band: text on node cards                                      | 4.5:1 | 11.93 (#e5ebe8 / #182e25) | 11.93 (#e5ebe8 / #182e25) |
 
 All pairs pass.
 

@@ -1,0 +1,40 @@
+/* Ported from the prototype's .btn. 44px tall at any text size (min-height, not height);
+   side padding in px so it doesn't swell at 200% text. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--forest);
+  border-radius: 2px;
+  font: 500 0.9375rem/1.2 var(--sans);
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline-offset: 3px;
+}
+
+.primary {
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: color-mix(in srgb, var(--forest) 86%, #000);
+}
+
+/* --ink and --line are redefined inside the dark band, so the same rule works there */
+.secondary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}

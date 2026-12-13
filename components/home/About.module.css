@@ -1,0 +1,25 @@
+/* Ported from the prototype's .about-text: from 900px, columns 4–10 of the 12. */
+
+.section {
+  composes: section ruled from '../../styles/layout.module.css';
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 24px;
+}
+
+.text p {
+  max-width: 62ch;
+}
+
+@media (width > 56.25em) {
+  .text {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .text p {
+    grid-column: 4 / 11;
+  }
+}

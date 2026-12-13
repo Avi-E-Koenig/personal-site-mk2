@@ -24,6 +24,11 @@
   --signal: #b23c0a;
   --signal-deep: #f0743a;
 
+  /* inside the dark band only (same in both themes): node-card fill, hairlines, links */
+  --band-paper: #182e25;
+  --band-rule: #2b3d35;
+  --band-link: #8ecbaf;
+
   /* next/font sets --font-* on <html>; the named fallbacks cover a failed font load */
   --serif: var(--font-serif), 'Times New Roman', serif;
   --sans: var(--font-sans), arial, sans-serif;
