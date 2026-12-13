@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/SectionHeader/SectionHeader'
+import { aiFlow, ocrFlow } from '@/content/visuals'
 import { caseStudyPath } from '@/lib/site'
+import { buildFlow } from '@/lib/visuals'
 import { CutSheet } from './CutSheet'
 import { ProcessFlow } from './ProcessFlow'
 import styles from './MoreWork.module.css'
@@ -60,22 +62,7 @@ export async function MoreWork({ locale }: { locale: string }) {
             <p className={styles.visualHead}>{t('ocr.visual.caption')}</p>
             <ProcessFlow
               label={t('ocr.visual.label')}
-              steps={[
-                { label: t('ocr.visual.document') },
-                { label: t('ocr.visual.ocr') },
-                { label: t('ocr.visual.validation'), note: t('ocr.visual.validationNote') },
-                {
-                  label: t('ocr.visual.record'),
-                  note: t('ocr.visual.recordNote'),
-                  kind: 'strong',
-                },
-                {
-                  label: t('ocr.visual.review'),
-                  note: t('ocr.visual.reviewNote'),
-                  kind: 'dashed',
-                  rail: { kind: 'dashed' },
-                },
-              ]}
+              steps={buildFlow(ocrFlow, t.raw('ocr.visual') as Record<string, string>)}
             />
           </div>
         </article>
@@ -93,16 +80,7 @@ export async function MoreWork({ locale }: { locale: string }) {
             <p className={styles.visualHead}>{t('ai.visual.caption')}</p>
             <ProcessFlow
               label={t('ai.visual.label')}
-              steps={[
-                { label: t('ai.visual.question') },
-                { label: t('ai.visual.assistant') },
-                { label: t('ai.visual.mcp'), note: t('ai.visual.mcpNote') },
-                {
-                  label: t('ai.visual.database'),
-                  rail: { kind: 'gate', label: t('ai.visual.gate') },
-                },
-                { label: t('ai.visual.report'), note: t('ai.visual.reportNote'), kind: 'strong' },
-              ]}
+              steps={buildFlow(aiFlow, t.raw('ai.visual') as Record<string, string>)}
             />
           </div>
         </article>
