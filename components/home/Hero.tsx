@@ -22,7 +22,7 @@ export async function Hero({ locale }: { locale: string }) {
             <div className={styles.portrait}>
               {/* alt="": the name is the very next text, so a name here would be read twice
                   (WAI images tutorial, redundant images). Above the fold: load it now. */}
-              <Image src={portrait} alt="" sizes="112px" loading="eager" />
+              <Image src={portrait} alt="" sizes="(width > 56.25em) 112px, 88px" loading="eager" />
             </div>
             <div className={styles.id}>
               <p className={styles.name}>{t('name')}</p>

@@ -1,6 +1,7 @@
-/* Ported from the prototype's hero. Small screens: one column, the title block's actions
-   on their own row. From 900px (56.25em): portrait beside both rows. From 1100px
-   (68.75em): text and map side by side on the 12-column grid. */
+/* Ported from the prototype's hero; the title block is open (no ruled box). Small screens:
+   one column, the actions on their own row under portrait and name. From 900px (56.25em):
+   actions under the name, beside the portrait. From 1100px (68.75em): text and map side by
+   side on the 12-column grid. */
 
 .hero {
   composes: wrap from '../../styles/layout.module.css';
@@ -27,33 +28,31 @@
   margin-block: 24px 32px;
 }
 
-/* ---- title block: the drawing's title block, ruled cells ---- */
+/* ---- title block: open, no ruled cells (Adina's review 2026-12-15) so it reads as one
+   introduction with the headline and lead. The portrait keeps the photo's square ratio. ---- */
 .titleBlock {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
+  gap: 20px 18px;
+  align-items: start;
   max-width: 560px;
-  border: 1px solid var(--line);
-}
-
-.titleBlock > * {
-  padding: 16px;
 }
 
 .portrait {
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-  border-inline-end: 1px solid var(--line);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
 }
 
 .portrait img {
-  width: 88px;
+  display: block;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
 }
 
 .id {
-  border-bottom: 1px solid var(--line);
+  align-self: center;
 }
 
 .name {
@@ -85,7 +84,6 @@
   flex-direction: column;
   align-items: stretch;
   gap: 6px;
-  border-top: 1px solid var(--line);
 }
 
 .buttons {
@@ -124,23 +122,13 @@
     grid-template-columns: 112px minmax(0, 1fr);
   }
 
-  .portrait {
-    grid-row: span 2;
-    border-bottom: 0;
-  }
-
-  .portrait img {
-    width: 112px;
-  }
-
   .years {
     font-size: 0.875rem;
   }
 
   .actions {
-    grid-column: auto;
+    grid-column: 2;
     align-items: flex-start;
-    border-top: 0;
   }
 
   .buttons > * {
